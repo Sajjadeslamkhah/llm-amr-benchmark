@@ -59,3 +59,39 @@ Anyone can regenerate it and check the hash:
 
 Still true at the time of this addendum: no agent prediction has been compared with a reference
 phenotype, and no accuracy, error rate or hallucination count has been computed.
+
+## Reconciliation, 2026-12-23
+
+Running the verification command today reports five mismatches. That is expected and is
+not evidence against the freeze; each changed file changed under a dated entry in
+PROTOCOL.md section 12, and the files that carry the study's independence from its own
+results are all unchanged.
+
+Unchanged since the freeze, verified today:
+
+| File | What it fixes in place |
+|---|---|
+| `prompts/task_prompt.md` | the task statement both agents received |
+| `scripts/01_fetch_amr.py` | how the phenotype records were retrieved |
+| `scripts/02_select_isolates.py` | which isolates entered, and the selection seed |
+| `scripts/03_fetch_genomes.py` | which assemblies were downloaded |
+| `scripts/05_run_agent.py` | how an arm was invoked |
+| `scripts/make_subset.py` | how the reproducibility subset was drawn |
+| `data/selection/reproducibility_subset.txt` | the 40 isolates in that subset |
+
+Changed since the freeze, each with the deviation that changed it:
+
+| File | Changed | Deviation |
+|---|---|---|
+| `PROTOCOL.md` | repeatedly | the deviation log is appended to this file by design; section 12 is the log |
+| `scripts/reference_rule.md` | 2026-11-16 | append-only: the rule's ampicillin failure was recorded rather than revised. The rule text itself is unchanged |
+| `scripts/04_reference_arm.py` | 2026-11-15 | the implementation read AMRFinderPlus 3.x column names against 4.x output and called every isolate susceptible; the reference arm was rerun from cached reports. The rule did not change |
+| `scripts/metrics.py` | 2026-11-21 | three entries: scoring only the pairs the agents were given, separating accuracy from willingness to call, and stating the very major error criterion as two confidence limits |
+| `scripts/hallucination_audit.py` | 2026-11-23, 2026-11-24 | the screen rewrite and the three H3 context corrections, all found by the two readers rather than by the authors |
+
+Freeze commits: `0a4fde0` carries eleven of the twelve files at their recorded content, and
+`07efa7e`, the same-day addendum, carries the reproducibility subset. The tag
+`protocol-v1.0` that section 7 names was not created at the time; when it is created it
+names `07efa7e` and establishes nothing about when the freeze happened. What does that is
+this file's hashes together with the commit history. The pre-registration carries no
+third-party timestamp and is self-certified; a deposit with one is outstanding.
