@@ -22,24 +22,29 @@
 
 ## Abstract
 
-Agentic command-line assistants can select and run bioinformatics tools without
-step-by-step instruction, but it is not known whether such an agent can read a bacterial
-genome and return a clinically usable susceptibility call, nor whether that question can
-be answered stably enough to be worth asking. Under a protocol frozen before any scored
-run, two agentic assistants were each given 118 assembled *Escherichia coli* genomes and
-six antibiotics, one per class, with no tool named and no method prescribed. A rule
-mapping AMRFinderPlus determinant classes to categories, also frozen in advance, served as
-a non-agentic reference. On 552 isolate–antibiotic pairs carrying a laboratory category,
-categorical agreement was 95.3% for the first agent, 92.2% for the second and 86.6% for
-the rule. No arm met the FDA criteria for a susceptibility test device. The two agents
-differed by 3.08 percentage points on the primary analysis and showed no detected
-difference on the pairs both called, the gap being one agent's 16 abstentions. Neither
-agent reported a determinant absent from its own tool output. One agent's replicates moved
-on eight pairs within six days behind an unchanged version string; a control run
-attributes at most one of those to session context. Of the pairs missed as resistant, most
-were isolates whose own tool output named a relevant determinant. Benchmarking an agentic
-tool proved harder than benchmarking a model, and the reliability question for this class
-of tool concerns knowing what was measured at least as much as how well it performed.
+**Background/Objectives:** Agentic command-line assistants can select and run
+bioinformatics tools without step-by-step instruction. Whether such an agent can read a
+bacterial genome and return a clinically usable antimicrobial susceptibility call is
+unknown, and so is whether that question can be answered stably enough to be worth
+asking. **Methods:** Under a protocol frozen before any scored run, two agentic
+assistants were each given 118 assembled *Escherichia coli* genomes and six antibiotics,
+one per class, with no tool named and no method prescribed, and returned a susceptible
+call, a resistant call or a no-call per pair. A rule mapping AMRFinderPlus determinant
+classes to categories, frozen in advance, served as a non-agentic reference. Outcomes
+were categorical agreement, very major error and major error against the laboratory
+category, evaluated against FDA criteria for susceptibility test devices. Because 552
+pairs come from 118 isolates, intervals are reported over pairs and over isolates.
+**Results:** Categorical agreement was 95.3% for the first agent, 92.2% for the second
+and 86.6% for the rule, and no arm met the FDA criteria. The agents differed by 3.08
+percentage points on the primary analysis and showed no detected difference on the pairs
+both called, the gap being one agent's 16 abstentions. Neither agent reported a
+determinant absent from its own tool output. One agent's replicates moved on eight pairs
+within six days behind an unchanged version string, and a control run attributes at most
+one of those to session context. Most resistance missed by either agent occurred in
+isolates whose own tool output named a relevant determinant. **Conclusions:** Both agents
+outperformed the frozen rule without fabricating tool output, yet remain far outside
+clinical error limits. Benchmarking an agentic tool proved harder than benchmarking a
+model.
 
 **Keywords:** antimicrobial resistance; whole-genome sequencing; large language models;
 agentic systems; benchmarking; *Escherichia coli*
