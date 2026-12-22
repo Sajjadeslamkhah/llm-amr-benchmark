@@ -165,8 +165,11 @@ case "${1:-}" in
   resfinder)
     # fourth arm, post hoc: ResFinder 4.0's own phenotype prediction.
     # Install once:  pip install resfinder   (databases follow its README)
-    # Per isolate:   resfinder -ifa data/genomes/ISO_###.fna -s "Escherichia coli" \
-    #                          -acq -c -o results/resfinder/ISO_###/
+    # Per assembly, from the files as downloaded, named by BV-BRC genome id:
+    #   for f in data/genomes_raw/*.fasta; do
+    #     g=$(basename "$f" .fasta)
+    #     resfinder -ifa "$f" -s "Escherichia coli" -acq -c -o results/resfinder/"$g"/
+    #   done
     shift
     python3 scripts/06_resfinder_arm.py --resfinder results/resfinder \
             --out runs/resfinder/rep1 "$@"
