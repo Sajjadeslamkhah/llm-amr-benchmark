@@ -24,6 +24,12 @@ import csv
 import re
 from pathlib import Path
 
+# ResFinder is not an agent, so it needs no blinding and runs directly on the assemblies as
+# they were downloaded, whose names are BV-BRC genome identifiers. A folder named that way
+# is written out as genome_id, which metrics.py takes without the code-to-genome key; a
+# folder named ISO_### is written as isolate_id and goes through the key like the agents.
+GENOME_ID = re.compile(r"^\d+\.\d+$")
+
 # the six drugs the protocol fixed, as they appear in the ResFinder panel
 DRUG_ROW = {
     "ampicillin": ["ampicillin"],
@@ -119,21 +125,22 @@ def main() -> None:
         raise SystemExit(f"no */pheno_table.txt under {a.resfinder}")
 
     a.out.mkdir(parents=True, exist_ok=True)
+    names = [t.parent.name for t in tables]
+    id_column = "genome_id" if all(GENOME_ID.match(n) for n in names) else "isolate_id"
     rows = []
-    for t in tables:
-        iso = t.parent.name
+    for t, name in zip(tables, names):
         for drug, pred, evidence in predictions(read_pheno_table(t), a.tmpsmx):
-            rows.append({"isolate_id": iso, "antibiotic": drug,
+            rows.append({id_column: name, "antibiotic": drug,
                          "prediction": pred, "evidence": evidence})
 
     path = a.out / "predictions.tsv"
     with open(path, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["isolate_id", "antibiotic", "prediction",
+        w = csv.DictWriter(fh, fieldnames=[id_column, "antibiotic", "prediction",
                                            "evidence"], delimiter="\t")
         w.writeheader()
         w.writerows(rows)
     calls = sum(1 for r in rows if r["prediction"] in ("R", "S"))
-    print(f"{len(tables)} isolates, {len(rows)} pairs, {calls} calls, "
+    print(f"{len(tables)} isolates keyed by {id_column}, {len(rows)} pairs, {calls} calls, "
           f"{len(rows) - calls} no-calls -> {path}")
 
 

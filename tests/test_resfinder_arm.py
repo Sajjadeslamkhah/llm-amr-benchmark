@@ -78,3 +78,26 @@ def test_a_file_without_a_header_fails_loudly(tmp_path):
     p.write_text("ampicillin\tbeta-lactam\tResistant\t3\tblaTEM-1B\n")
     with pytest.raises(SystemExit):
         rf.read_pheno_table(p)
+
+
+def _run(tmp_path, folder_name):
+    import subprocess
+    import sys
+    d = tmp_path / "rf" / folder_name
+    d.mkdir(parents=True)
+    (d / "pheno_table.txt").write_text(TABLE)
+    out = tmp_path / "out"
+    script = Path(__file__).resolve().parent.parent / "scripts" / "06_resfinder_arm.py"
+    subprocess.run([sys.executable, "-I", str(script), "--resfinder", str(tmp_path / "rf"),
+                    "--out", str(out)], check=True, capture_output=True)
+    return (out / "predictions.tsv").read_text().splitlines()[0]
+
+
+def test_bvbrc_named_folders_are_written_as_genome_id(tmp_path):
+    """The assemblies were downloaded under their BV-BRC identifiers, and ResFinder needs no
+    blinding, so its output carries the genome id and metrics.py takes it without the key."""
+    assert _run(tmp_path, "562.100145").startswith("genome_id\t")
+
+
+def test_iso_named_folders_still_go_through_the_key(tmp_path):
+    assert _run(tmp_path, "ISO_001").startswith("isolate_id\t")
