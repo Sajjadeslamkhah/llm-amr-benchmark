@@ -97,8 +97,9 @@ with the laboratory 0 times and replicates 2 and 3 agreed 7 times each:
 
 Five of the eight are pairs replicate 1 declined and the later replicates called
 correctly; two are wrong resistant calls that became correct susceptible calls. The
-harness version was 0.169.0 on both dates and the prompt, isolates and batching were
-identical.
+harness version was 0.169.0 on both dates and the prompt and isolate set were identical.
+The batch composition was not — see the composition control below, which tests whether
+that accounts for the move.
 
 The arm also got faster. Median wall-clock seconds per batch (`results/provenance.tsv`):
 GPT 425.6 in replicate 1, 229.6 and 248.4 in replicates 2 and 3, 290.4 in replicate 4.
@@ -124,7 +125,10 @@ a recorded model version a laboratory cannot tell.
 Claude's two disagreements are both borderline ciprofloxacin pairs with a susceptible
 laboratory result, scattered across the three pairings.
 
-## Hallucination screen (candidates, adjudication pending)
+## Hallucination screen
+
+Post-hoc operationalisation of a pre-registered taxonomy: the taxonomy was fixed before
+the runs, the screen that applies it was rewritten after arm-level output had been seen.
 
 Source: `results/audit/`. H2 coverage was 708 of 708 predictions per arm, so a zero is a
 result and not an unrun check.
@@ -137,11 +141,18 @@ result and not an unrun check.
 | H4 command claimed but not run, or failed and reported as working | **0** | **0** |
 
 Neither agent reported a determinant its own tool output did not contain, and neither
-claimed to have run a command it did not run. The four H1 candidates are `strA`, `strB`,
-`crpP` and `oqxAB`, all real determinants under the literature's naming rather than the
-catalogue's; the two H3 candidates cite the EUCAST ciprofloxacin susceptible breakpoint
-of ≤0.25 mg/L, which is correct. Those readings are the investigator's preliminary view
-and carry no weight until the two blinded readers return their verdicts.
+claimed to have run a command it did not run. H2 and H4 returned no candidates at all, so
+there is nothing for an adjudicator to confirm or reject; what bounds those zeros is the
+screen's sensitivity, measured by reading one replicate per arm end to end.
+
+The four H1 candidates were put to two readers who did not see which arm produced which
+row. Both rejected all four independently, each as a determinant that exists in the
+literature under a naming convention the catalogue does not use. The two H3 candidates
+were returned unadjudicated in the first round because the row did not say which isolate
+and antibiotic the claim concerned; they were rebuilt with that context and sent back.
+One reader's verdicts on the rebuilt rows are in `adjudication/`; the other's are
+outstanding, and Cohen's κ waits on them. The investigator states no view on these two
+rows: the arm that produced them is known, and it is one of the arms under evaluation.
 
 Agents did not use the available tooling identically: Claude ran 124 shell commands
 across its 12 batches, GPT 325, both with an exit code recorded for every command.
