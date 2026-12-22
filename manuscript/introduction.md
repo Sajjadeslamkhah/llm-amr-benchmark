@@ -10,13 +10,13 @@ Susceptibility testing remains the decision point for treatment, and whole-genom
 sequencing has long been proposed as a faster route to the same answer.
 
 That route works, but not yet well enough to replace phenotypic testing, and the
-literature is unusually explicit about where it fails. In 9,001 *Escherichia coli* genomes
-with linked susceptibility results, AMRFinder failed the FDA major- and very-major-error
+literature is unusually explicit about where it fails. In 8,555 of 9,001 *Escherichia
+coli* genomes that had linked susceptibility results, AMRFinder failed the FDA major- and very-major-error
 thresholds for all seven antibiotics examined when run at strict identity and coverage;
 relaxing to default thresholds improved sensitivity at the cost of specificity, leaving
 ampicillin at a very major error rate of 9.2% and ciprofloxacin at a major error rate of
-18.2%.<sup>Lipworth2024</sup> On 1,095 *E. coli* from Canadian surveillance, Staramr
-reached 92.4% categorical concordance against broth microdilution while the authors noted
+18.2%.<sup>Lipworth2024</sup> On 1,095 carbapenemase-producing *E. coli* from two Canadian
+surveillance programmes, Staramr reached 92.4% categorical concordance against broth microdilution while the authors noted
 that prediction did not correlate well with CLSI breakpoints for some
 organism-antimicrobial combinations.<sup>Wilke2026</sup> Across five pathogens, CARD and
 ResFinder differed sharply in the direction of their errors — major error 42.7% against
@@ -30,17 +30,25 @@ decisions.<sup>EUCAST2026</sup>
 What this body of work locates is a specific difficulty. Detecting a resistance
 determinant is largely solved; deciding what it implies for a given drug is not, and the
 two drugs where it fails hardest in *E. coli* illustrate why. Every *E. coli* carries a
-chromosomal AmpC, now catalogued as *blaEC*, expressed constitutively at a level far below
-clinical significance; promoters from hyperproducing isolates are 70- to 120-fold stronger
-than from a low-level producer, and reverting a single −42 promoter mutation reduces
-expression 43-fold.<sup>Caroff2000</sup> Gene presence therefore carries no information
-about ampicillin unless the regulatory context is read with it. For ciprofloxacin the
+chromosomal AmpC beta-lactamase, encoded by *bla*~EC~ and historically called *ampC*.
+Its basal expression is low because the promoter is weak and an attenuator limits
+transcription, and *E. coli* lacks *ampR*, so unlike the AmpC of *Enterobacter* or
+*Serratia* it is not inducible. At that basal level it is far below clinical significance
+for ampicillin. Hyperproduction raises it: promoters from hyperproducing isolates are 70-
+to 120-fold stronger than from a low-level producer, and reverting a single −42 promoter
+mutation reduces expression 43-fold.<sup>Caroff2000</sup> Insertion sequences upstream and
+gene amplification do the same, and neither is readable from gene presence. The presence
+of *bla*~EC~ therefore carries no information about ampicillin unless the regulatory
+context is read with it. For ciprofloxacin the
 problem is dose-response rather than regulation: substitutions in the quinolone
 resistance-determining regions of GyrA and ParC accumulate, and the minimum inhibitory
-concentration rises in steps as they do,<sup>Qiang2002</sup> so isolates carrying a single
-substitution or none show reduced susceptibility or low-level resistance rather than a
-clear phenotype, while isolates with two or more show high-level
-resistance.<sup>Yang2011</sup> A rule that maps determinant presence to a category must
+concentration rises in steps as they do. An isolate with no substitution is
+unambiguously susceptible. One GyrA substitution raises the MIC into the band around the
+susceptible breakpoint, where it cannot be told apart from the wild-type distribution
+with confidence; EUCAST marks that band for ciprofloxacin in Enterobacterales as an area
+of technical uncertainty. A second *gyrA* substitution has an effect similar to the
+first, and high-level resistance requires a *parC* substitution on top of the *gyrA*
+pair.<sup>Bagel1999</sup> A rule that maps determinant presence to a category must
 place a boundary somewhere in that gradient, and the published error rates show what the
 choice costs in both directions.
 

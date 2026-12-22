@@ -59,8 +59,11 @@ From `results/mcnemar.tsv`:
 
 **The difference between the two agents is a difference in willingness to call, not in
 accuracy.** On the pre-registered primary analysis, which scores a no-call as an error,
-Claude is ahead by three points with p = 0.0005. On the 536 pairs both arms actually
-called, the two are indistinguishable (p = 0.73). Both remain far ahead of the rule.
+Claude is ahead by 3.08 points (isolate bootstrap 1.44 to 4.96) with p = 0.0005 by exact
+McNemar and p = 0.00055 by an isolate-level sign-flip test; the 23 discordant pairs come
+from 21 distinct isolates, so there is almost no clustering here to correct for. On the
+536 pairs both arms actually called, no difference was detected (p = 0.73). Both remain
+far ahead of the rule.
 
 Both results are reported together. Reporting only the first would say Claude is more
 accurate than GPT, which the second contradicts.
@@ -98,10 +101,19 @@ harness version was 0.169.0 on both dates and the prompt, isolates and batching 
 identical.
 
 The arm also got faster. Median wall-clock seconds per batch (`results/provenance.tsv`):
-GPT 449 in replicate 1, 231 and 265 in replicates 2 and 3. Claude shows no such shift
-(560, 547, 562). Accuracy alone could be chance at eight pairs; accuracy and speed moving
-together over six days, with the harness version unchanged, is harder to read as anything
-but a change behind the CLI.
+GPT 425.6 in replicate 1, 229.6 and 248.4 in replicates 2 and 3, 290.4 in replicate 4.
+Claude shows no such shift (544.3, 539.3, 555.2, 543.2).
+
+Replicates 1 and 4 are the matched pair: the same 118 isolates in the same twelve batches
+of mixed composition, six days apart. Replicates 2 and 3 have four subset-only batches, so
+the 425.6-against-229.6 comparison that an earlier draft made was not matched and is
+withdrawn. On the matched comparison GPT fell from 425.6 to 290.4 while Claude moved from
+544.3 to 543.2 on the same machine in the same overnight session, which rules out the
+hardware and the hour but not load on the vendor's side.
+
+Accuracy alone could be chance at eight pairs; accuracy and speed moving together over six
+days, with the harness version unchanged and the batch composition held constant, is
+harder to read as anything but a change behind the CLI.
 
 Two consequences. The primary analysis rests on replicate 1 and therefore understates
 the GPT arm as it behaved six days later. And the cause cannot be established, because
@@ -148,14 +160,17 @@ excludes from the primary analysis, so every call on that pair scored as an erro
 
 The two express doubt in different ways, and neither way helps where it matters most.
 
-**Claude flags calls it still makes.** Six of 553, of which five are correct and one is
+**Claude flags calls it still makes.** Six of 552, of which five are correct and one is
 wrong — ISO_103 ciprofloxacin, called resistant against a susceptible laboratory result.
 That same pair is one of the only two on which its replicates disagree. So the flag
 marked a call that was both wrong and unstable, while leaving all 16 very major errors
-unmarked. Error rate among flagged calls 16.7% (3.0–56.4) against 4.8% (3.3–6.9) among
-unflagged: the interval is far too wide at six calls to support a claim either way.
+unmarked. Error rate among flagged calls 16.7% (3.0–56.4) against 4.6% (3.1–6.7) among
+unflagged: the interval is far too wide at six calls to support a claim either way. Six
+flags is also too few to test calibration at all — under independence the expected number
+of very major errors among them is 0.17, so observing none is the likely outcome whatever
+the flags track.
 
-**GPT expresses doubt by declining.** It flagged none of the 537 calls it made; all six
+**GPT expresses doubt by declining.** It flagged none of the 536 calls it made; all six
 of its flagged pairs are ones it then abstained on. All six have a susceptible laboratory
 result, so calling susceptible would have been right on all six: the abstention cost six
 correct answers and averted no very major error among them. Of its 16 abstentions
@@ -164,6 +179,100 @@ overall, 2 are laboratory-resistant.
 **ISO_103 ciprofloxacin was flagged independently by both agents** — Claude called it
 wrongly, GPT declined it. The difficulty sits in the isolate, a borderline single-gyrA
 genotype, rather than in either agent.
+
+## Isolate-level inference
+
+`results/kumelenme.tsv`. 552 scored pairs come from 118 isolates, 4.68 each. Every
+interval below is a Wilson interval over pairs beside a percentile interval from
+resampling isolates, 2000 draws, seed 20261125; every arm comparison carries a sign-flip
+test that exchanges whole isolates beside the exact McNemar test.
+
+Intraclass correlation of correctness: Claude 0.088, GPT 0.132, rule 0.064.
+
+| Arm | Metric | Estimate | Wilson | Isolate bootstrap | Widening |
+|---|---|---|---|---|---|
+| Claude | CA | 95.3% | 93.2-96.8 | 92.9-97.3 | x1.22 |
+| Claude | VME | 6.7% | 4.2-10.6 | 2.9-12.2 | x1.44 |
+| Claude | ME | 3.2% | 1.7-5.8 | 1.4-5.1 | x0.92 |
+| GPT | CA | 92.2% | 89.7-94.2 | 89.4-94.7 | x1.17 |
+| GPT | VME | 5.5% | 3.2-9.1 | 1.7-11.0 | x1.57 |
+| GPT | ME | 4.5% | 2.7-7.3 | 2.2-7.0 | x1.03 |
+| Rule | CA | 86.6% | 83.5-89.2 | 83.6-89.5 | x1.04 |
+| Rule | VME | 5.5% | 3.2-9.1 | 2.2-9.8 | x1.29 |
+| Rule | ME | 19.4% | 15.4-24.2 | 15.6-23.1 | x0.86 |
+
+No FDA verdict changes. Claude's very major error interval widens to 2.9-12.2%, so its
+upper limit moves further above the 7.5% line while its lower limit stays above 1.5%,
+failing both parts as before.
+
+**Very major errors cluster by isolate; major errors do not.** The widening is large for
+VME in all three arms (x1.44, x1.57, x1.29) and about one or below for ME (x0.92, x1.03,
+x0.86). That is what the mechanisms predict: an undetectable mechanism such as porin loss
+or an *ampC* promoter change is a property of the isolate and spoils several drugs at
+once, while a false resistant call follows a single gene hit and stays drug-specific.
+
+Arm comparisons, with the number of distinct isolates behind the discordant pairs:
+
+| Comparison | Discordant | Isolates | McNemar (exact) | Sign-flip (isolate) | Paired difference |
+|---|---|---|---|---|---|
+| Claude - GPT | 23 (20/3) | 21 | 0.000488 | 0.00055 | +3.08 (+1.44, +4.96) |
+| Claude - rule | 68 (58/10) | 57 | 2.36e-09 | < 5e-05 | +8.70 (+5.85, +11.53) |
+| GPT - rule | 49 (40/9) | 40 | 9.26e-06 | < 5e-05 | +5.62 (+3.08, +8.20) |
+
+The two sign-flip values marked `<` are bounds: no draw of 20,000 reached the observed
+value, so the sample cannot resolve the p further.
+
+## Composition control for the drift observation
+
+`results/kompozisyon.tsv`. Replicate 1 is a slice of the full run, so each subset isolate
+sat in a batch of ten mixed with the other 78; replicates 2 and 3 ran the subset alone.
+Batch size was identical, membership was not, and an earlier draft stated that batching
+was identical. Replicate 4 restores replicate 1's composition and moves only the date.
+
+On the 168 subset pairs carrying a laboratory phenotype, GPT moved on 8 pairs between
+replicate 1 and replicates 2/3, from 8 distinct isolates — one pair each, so no clustering
+in this set either. Replicate 4 sides with replicates 2/3 on 6, with replicate 1 on 1
+(ISO_017 gentamicin, where replicates 2/3 abstained rather than called), and gives a third
+answer on 1 (ISO_057). On the full 240-pair grid the same pattern is larger: 15 moved
+pairs from 12 isolates, 13 of them with replicate 4 on the later side.
+
+Claude moved no pair in either scope.
+
+Composition accounts for at most one pair of the eight. Eight pairs and eight isolates
+support no test; this is a direction, not a demonstration.
+
+## What was detectable in the assembly at all
+
+`results/vme_mekanizma.tsv`, `results/meropenem_karbapenemaz.tsv`,
+`results/tmpsmx_dfr_sul.tsv`. For each pair scored as a very major error, whether
+AMRFinderPlus reported for that isolate any determinant whose class or subclass bears on
+that drug.
+
+| Arm | Nothing relevant reported | Something reported |
+|---|---|---|
+| Claude | 5 | 11 |
+| GPT | 5 | 8 |
+| Rule | 5 | 8 |
+
+**Meropenem.** Of the 20 meropenem-resistant isolates, 17 carried a carbapenemase: 12 a
+strong one (KPC, NDM, VIM, IMP), 4 another enzyme in the catalogue's carbapenem subclass,
+1 OXA-48-like. Three carried none; two of those three carried an ESBL or AmpC, and
+porin loss is not readable from an assembly. Claude's 7 meropenem very major errors are
+those 3 plus 4 isolates whose carbapenemase its own output named; GPT's 4 are the 3 plus
+1; the rule's 3 are the 3 it could not avoid.
+
+**Trimethoprim-sulfamethoxazole, and the rule's second degeneracy.** Phenotype by
+determinant carriage: *dfr* and *sul* together 39 R / 1 S; *dfr* only 4 R / 1 S; *sul*
+only 0 R / 5 S; neither 1 R / 21 S. The frozen rule requires both components, so it calls
+all five *dfr*-only isolates susceptible, four of them wrongly. Neither agent called any
+of those four susceptible; each agent's single very major error here is the isolate
+carrying neither determinant.
+
+**Gentamicin, and the rule's third degeneracy.** Both of the rule's gentamicin very major
+errors with a determinant present are 16S rRNA methyltransferases — ISO_118 carrying
+*rmtB1* and ISO_005 carrying *rmtC* — which confer pan-aminoglycoside resistance but sit
+in the generic aminoglycoside subclass that the rule's pre-specified decision discards.
+Neither agent made a gentamicin very major error.
 
 ## Sensitivity analyses
 

@@ -33,11 +33,13 @@ are laboratory-derived (`data/summary/evidence_survey_2026-11-14.txt`). Includin
 would have compared one prediction against another.
 
 The recorded susceptible/resistant call was used as reported, which means the reference
-standard here is a clinical-breakpoint category. The EUCAST subcommittee has recommended
-since 2017, and reaffirmed in its 2025 update, that epidemiological cut-off values rather
-than clinical breakpoints be the primary comparator when genotype–phenotype concordance is
-assessed, with clinical breakpoints secondary.<sup>EUCAST2017,EUCAST2026</sup> This study
-uses the secondary comparator, deliberately: the question asked is whether an agent
+standard here is a clinical-breakpoint category. The EUCAST subcommittee recommended in
+2017 that epidemiological cut-off values rather than clinical breakpoints be the primary
+comparator when genotype-phenotype concordance is assessed, with clinical breakpoints
+secondary.<sup>EUCAST2017</sup> Its 2025 update does not restate that ranking: it
+recommends comparative assessments that consider both the cut-off and the clinical
+breakpoint, and locates the progress made particularly where the two
+align.<sup>EUCAST2026</sup> This study uses the clinical category, deliberately: the question asked is whether an agent
 reproduces the call a laboratory would report, and that call is a clinical category. The
 consequence is that some disagreement counted here as error is disagreement with a
 breakpoint rather than with a wild-type boundary, and the figures are not comparable with
@@ -212,6 +214,17 @@ pairs per arm. Replicates ran one after another rather than concurrently, since 
 sharing four cores would make the wall-clock outcome incomparable, and the harness
 identity was recorded before each run.
 
+The three replicates share a prompt and an isolate set but not a batch composition: the
+first is a slice of the full run, so each subset isolate sits in a batch of ten mixed with
+the other 78, while the second and third run the subset alone. A fourth replicate was
+therefore added post hoc for each arm (`scripts/kompozisyon.sh`), restoring the first
+replicate's composition and moving only the date, so that a change over time can be
+separated from a change in what else was in the session. It enters no pre-registered
+analysis and is read only by `scripts/kompozisyon_analiz.py`. Per-batch wall-clock medians
+are compared only between replicates 1 and 4, which hold the same twelve batches of the
+same composition; the earlier comparison against the four subset-only batches of
+replicates 2 and 3 was not matched and is withdrawn.
+
 ### Hallucination taxonomy
 
 A hallucination here means the agent reported something that does not exist or did not
@@ -248,17 +261,51 @@ primary method. Candidates are shuffled into a single blinded sheet with the arm
 Two reviewers confirm or reject each one independently, with written instructions
 (`docs/ADJUDICATION.md`) that state what does not count as a hallucination. Agreement is
 reported as Cohen's κ, disagreements are resolved by discussion and the resolution
-recorded, and only then is the key opened. Only confirmed findings are counted. To
-estimate what the screen misses, one replicate per agent is additionally read end to end
-by a human. A reading by the other models is reported, if at all, as an exploratory
-comparison against the human verdicts. <mark>**[Pending: adjudication not yet performed.]**</mark>
+recorded. Only confirmed findings are counted. To estimate what the screen misses, one
+replicate per agent is additionally read end to end by a human. No model adjudicates:
+one of the arms under evaluation is a Claude model, so its reading of these candidates
+would not be independent of the result.
+
+The adjudication is blinded to the readers and not to the investigator. The readers never
+see which arm produced a row. The investigator could reconstruct it, because the screen's
+per-arm outputs report each arm's candidate counts, which is enough to attribute most
+rows; the key itself was in any case opened before the last rows were settled. The
+procedure is therefore described as reader-blinded throughout. Anyone repeating it should
+withhold the per-arm counts from whoever prepares the sheet.
+
+The sheet is the instrument, and two defects in it were found by the readers rather than
+by us. It first truncated a claim before its own conclusion, and it reported the sentence
+a threshold appeared in without saying which isolate and antibiotic the claim concerned,
+which both readers refused to adjudicate without. Each row now carries the isolate and
+antibiotic of the prediction a claim sits inside, where it sits inside one, and otherwise
+what the claim's own words name together with an explicit statement that nothing was
+inferred from surrounding text. Two earlier versions of that column inferred the drug from
+the nearest mention in the narrative and both inferred it wrongly, which would have sent a
+reader to the wrong breakpoint table; the column now reports absence instead of a guess.
+<mark>**[Pending: one reader's returned file for the two rebuilt rows, and Cohen's κ
+with it.]**</mark>
 
 ## Statistical analysis
 
 Proportions are reported with Wilson 95% confidence intervals, per antibiotic and pooled.
 The primary analysis uses one full run per agent. All pairwise comparisons among the arms
-are made on paired isolate–antibiotic correctness with McNemar's exact test, with Holm
+are made on paired isolate-antibiotic correctness with McNemar's exact test, with Holm
 correction across the comparisons.
+
+The unit of analysis is the isolate-antibiotic pair, and the pairs are not independent:
+552 scored pairs come from 118 isolates, 4.68 each, and an isolate's mechanisms act across
+several drugs at once. An interval or a test that treats them as independent draws is
+therefore anti-conservative. Beside each Wilson interval we report a percentile interval
+from resampling isolates with replacement, 2000 draws, all of a drawn isolate's pairs
+entering together; beside each exact McNemar test we report a permutation test that flips
+the sign of a whole isolate's contribution, the exchange the clustered paired design
+allows, enumerated exactly where few isolates differ and sampled otherwise. The intraclass
+correlation of correctness and the number of distinct isolates behind each discordant set
+are reported with every comparison, and each arm comparison is given as a paired
+difference with a cluster interval, because an interval says what the data exclude where a
+p-value does not. This analysis was added post hoc on 2026-11-25
+(`scripts/kumelenme.py`); it does not replace the pre-registered intervals and tests,
+which are reported beside it. It changes no verdict.
 
 Two analyses were added beside the pre-registered ones on 2026-11-21, neither replacing
 them. First, McNemar restricted to the pairs on which both arms made a call. The primary

@@ -54,22 +54,30 @@ effects of −42 and −32 *ampC* promoter mutations in clinical isolates of *Es
 hyperproducing *ampC*. *J Antimicrob Chemother* 2000;45(6):783–788.
 doi:10.1093/jac/45.6.783 · PMID 10837430
 
-**Qiang2002** — Qiang YZ, Qin T, Fu W, Cheng WP, Li YS, Yi G. Use of a rapid mismatch PCR
-method to detect *gyrA* and *parC* mutations in ciprofloxacin-resistant clinical isolates
-of *Escherichia coli*. *J Antimicrob Chemother* 2002;49(3):549–552.
-doi:10.1093/jac/49.3.549 · PMID 11864958
+**Bagel1999** — Bagel S, Hüllen V, Wiedemann B, Heisig P. Impact of *gyrA* and *parC*
+mutations on quinolone resistance, doubling time, and supercoiling degree of *Escherichia
+coli*. *Antimicrob Agents Chemother* 1999;43(4):868–875. doi:10.1128/AAC.43.4.868 ·
+PMID 10103193. Verified against the abstract: high-level fluoroquinolone resistance
+(ciprofloxacin MIC > 4 µg/mL) required the *gyrA* double mutation together with one *parC*
+mutation (S80I or E84K), and the *gyrA* double mutation alone had an effect similar to a
+single mutation. The per-strain MIC values are in the paper's tables, which were not
+retrieved; no figure from them is quoted.
 
-**Yang2011** — Yang J, Luo Y, Cui S, Wang W, Han L. Diverse phenotypic and genotypic
-characterization among clinical *Klebsiella pneumoniae* and *Escherichia coli* isolates
-carrying plasmid-mediated quinolone resistance determinants. *Microb Drug Resist*
-2011;17(3):363–367. doi:10.1089/mdr.2011.0034 · PMID 21563956
+Two references previously cited for the ciprofloxacin gradient were withdrawn on
+2026-11-22 because neither establishes it. Qiang et al. 2002 (*J Antimicrob Chemother*
+49:549, doi:10.1093/jac/49.3.549) is a rapid mismatch-PCR method paper, and Yang et al.
+2011 (*Microb Drug Resist* 17:363, doi:10.1089/mdr.2011.0034) concerns plasmid-mediated
+quinolone resistance determinants in *K. pneumoniae* and *E. coli*. Both are real and
+correctly cited; neither supports the stepwise MIC claim they were attached to.
 
 **Giske2024** — Giske CG, Bressan M, Fiechter F, Hinic V, Mancini S, Nolte O, Egli A.
 GPT-4-based AI agents — the new expert system for detection of antimicrobial resistance
 mechanisms? *J Clin Microbiol* 2024;62(11):e0068924. doi:10.1128/jcm.00689-24 ·
-PMID 39417635. Preprint: bioRxiv 2024.05.06.592800, 6 May 2024.
-<mark>**[Pending: bioRxiv gives the first author as "Gieske, C. G." and PubMed as "Giske,
-Christian G."; one is wrong. Confirm from the journal PDF before submission.]**</mark>
+PMID 39417635. Preprint: bioRxiv 2024.05.06.592800, 6 May 2024. The bioRxiv spelling
+"Gieske, C. G." is the error: PubMed gives "Giske, Christian G.", and the same author
+appears under that spelling on the 2025 EUCAST subcommittee report. Note that the PubMed
+record for that 2025 report itself carries a typo in the forename, so cite it from the
+journal.
 
 **DeVito2025a** — De Vito A, Geremia N, Marino A, et al. Comparing large language models
 for antibiotic prescribing in different clinical scenarios: which performs better? *Clin
