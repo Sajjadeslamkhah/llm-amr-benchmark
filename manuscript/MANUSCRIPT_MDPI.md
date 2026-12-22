@@ -2,21 +2,13 @@
 
 # Agentic Command-Line Assistants Predicting Antimicrobial Susceptibility from *Escherichia coli* Genomes: Accuracy, Drift Within Six Days, and the Difficulty of Measuring Either
 
-**Sajjad Eslamkhah <sup>1,2,\*</sup>, Hakan Gülmez <sup>3</sup> and Neslihan Taşkale Karatuğ <sup>1</sup>**
+**Sajjad Eslamkhah <sup>1,2,\*</sup>, Hakan Gülmez <sup>1</sup> and Neslihan Taşkale Karatuğ <sup>1</sup>**
 
 <sup>1</sup> Advanced Technology Application and Research Center (BAMER), Biruni University, Istanbul, Türkiye
 
 <sup>2</sup> Pathology Laboratory Techniques Programme, Vocational School, Biruni University, Istanbul, Türkiye
 
-<sup>3</sup> [Affiliation to be completed]
-
 <sup>\*</sup> Correspondence: mtaghizad@biruni.edu.tr
-
-> Draft prepared for submission to an MDPI journal; *Antibiotics* is the intended venue.
-> Items still outstanding are marked **[Pending]** where they occur and are listed in
-> `manuscript/PENDING.md`. Every figure in this manuscript is produced by the committed
-> analysis scripts and recorded in `manuscript/results_notes.md` beside the file it comes
-> from.
 
 ---
 
@@ -707,7 +699,7 @@ have read and agreed to the published version of the manuscript.
 
 ## Funding
 
-**[Pending.]**
+This research received no external funding.
 
 ## Institutional Review Board Statement
 
@@ -727,18 +719,26 @@ agent runs continue and are released with the archive deposit. **[Pending: DOI.]
 ## Use of Artificial Intelligence
 
 The subject of this study is agentic AI assistants, and such assistants were also used in
-conducting it. Two of the three evaluated arms are commercial AI coding assistants. An AI
-assistant was additionally used to write analysis code and to draft and revise this
-manuscript. All numerical results are produced by the committed analysis scripts, and no
+conducting it. Two of the three evaluated arms are commercial AI coding assistants. Claude (Anthropic), in the Claude Code command-line
+harness, was additionally used to write the analysis and screening code and to draft and
+revise this manuscript; the prompts and session records are archived with the analysis
+code. All numerical results are produced by the committed analysis scripts, and no
 figure reported here was entered by hand. Because one evaluated arm is a Claude model, no
 model adjudicated the hallucination candidates, and the Claude instance assisting the
 analysis took no part in interpreting the two candidate rows it had itself produced once
-their arm of origin became known. The authors are responsible for the content of this
-article.
+their arm of origin became known. The authors reviewed and edited all AI-assisted output and take full
+responsibility for the content of this article. No AI tool is listed as an author.
 
 ## Conflicts of Interest
 
-**[Pending.]**
+The authors declare no conflict of interest. No vendor of any evaluated product funded,
+commissioned or reviewed this study, and the runs were performed on the first author's own
+consumer subscriptions, which set the sample size through their rate limits. Two matters are
+stated here because a reader could otherwise meet them first in the Methods: H.G. and
+N.T.K., who adjudicated the candidates returned by this study's own screen, are authors of
+this manuscript and so are not independent of the author group, and the assistant used to
+write the analysis code and draft this manuscript is a product of the vendor of the arm
+that performed best.
 
 ## References
 
