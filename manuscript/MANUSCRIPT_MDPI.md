@@ -315,6 +315,12 @@ which would have directed a reader to the wrong breakpoint table.
 
 ### 2.7. Statistical Analysis
 
+This study is reported against TRIPOD-LLM as the primary guideline, the index tests being
+large language models in a health task, and against STARD 2015 as a secondary guideline for
+the accuracy architecture. Both completed checklists are supplied as Tables S2 and S3, with
+items that are not reported marked as such.
+
+
 Proportions are reported with Wilson 95% confidence intervals. Pairwise comparisons among
 arms use paired isolate–antibiotic correctness with McNemar's exact test and Holm
 correction.
@@ -748,6 +754,16 @@ and both had passed the screen's own regression suite. Two attempts to supply th
 context by inferring it from nearby text inferred it wrongly, in the direction that would
 have inflated the study's own headline finding.
 
+A last obstacle is contractual rather than technical. Independent evaluation of commercial
+AI systems runs against the terms under which those systems are sold, and the terms of
+major providers have been shown to create uncertainty for legitimate research use [20]; a
+broad call for a legal safe harbour for evaluation and red teaming rests on the same
+difficulty [21]. The consumer terms under which the two arms here were run carry no
+restriction on publishing evaluation results, which we checked rather than assumed, but
+the check had to be made, and the sample size in this study was set by subscription rate
+limits rather than by a precision calculation. Both are ways in which the conditions of
+sale, and not the science, decided what could be measured.
+
 ### 4.5. Limitations
 
 Phenotypes come from different testing methods and standards and are used as reported,
@@ -819,8 +835,12 @@ performed.
 
 ## Supplementary Materials
 
-The protocol, the deviation log, the analysis code, the agents' predictions and command
-logs, the per-isolate determinant reports and every results table are available in the
+The following are available as supplementary material: Table S1, the task prompt as given
+to each agent arm; Table S2, a completed STARD 2015 checklist; Table S3, a completed
+TRIPOD-LLM checklist; Table S4, every deviation from the frozen protocol with its date and
+whether it was made before or after outcome data had been seen, generated from the log
+itself. The protocol, the deviation log, the analysis code, the agents' predictions and
+command logs, the per-isolate determinant reports and every results table are in the
 project repository with a checksum manifest. **[Pending: archive deposit and DOI.]**
 
 ## Author Contributions
@@ -878,6 +898,26 @@ this manuscript and so are not independent of the author group, and the assistan
 write the analysis code and draft this manuscript is a product of the vendor of the arm
 that performed best.
 
+## Abbreviations
+
+The following abbreviations are used in this manuscript:
+
+| | |
+|---|---|
+| AMR | antimicrobial resistance |
+| AST | antimicrobial susceptibility testing |
+| ATU | area of technical uncertainty |
+| CA | categorical agreement |
+| CI | confidence interval |
+| ESBL | extended-spectrum β-lactamase |
+| FDA | United States Food and Drug Administration |
+| ICC | intraclass correlation coefficient |
+| LLM | large language model |
+| ME | major error, a laboratory-susceptible pair called resistant |
+| MIC | minimum inhibitory concentration |
+| QRDR | quinolone resistance-determining region |
+| VME | very major error, a laboratory-resistant pair called susceptible |
+
 ## References
 
 1. World Health Organization. *WHO Bacterial Priority Pathogens List, 2024*; World Health Organization: Geneva, Switzerland, 2024. **[Pending: cite the report with its own publication date and ISBN rather than the news release.]**
@@ -899,3 +939,5 @@ that performed best.
 17. De Vito, A.; Geremia, N.; Russo, A.; Colpani, A.; Vaira, L.A.; Madeddu, G. Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: a proof-of-concept experimental study. *Int. J. Antimicrob. Agents* **2026**, *67*, 107881. https://doi.org/10.1016/j.ijantimicag.2026.107881
 18. Liu, X.; Yang, X.; Li, Z.; Li, P.; He, R. AgentHallu: benchmarking automated hallucination attribution of LLM-based agents. *arXiv* **2026**, arXiv:2601.06818.
 19. Wittenbach, J.D.; Conwill, A.; Sansum, H.; Gassett, A.; Gardner, A.; Brookhart, A.; Hollowell, T.; Knysh, P.; Worley, N.B.; Billings, N.; Herriott, I.C.; Shimabukuro, J.A.; Quan, K.A.; Madey, K.M.; Huang, S.S.; Sater, M.R.A.; Bittencourt, C.E.; Huntley, M.H. Evaluation of a machine learning system for genomic antimicrobial susceptibility determination on a clinically representative test set. *Microbiol. Spectr.* **2026**, *14*, e0056425. https://doi.org/10.1128/spectrum.00564-25
+20. Davidson, B.I.; Muir, K.; Burnat, F.A.D.; Joinson, A.N. Regulatory gray areas of LLM terms. *arXiv* **2026**, arXiv:2601.08415.
+21. Longpre, S.; Kapoor, S.; Klyman, K.; Ramaswami, A.; Bommasani, R.; Blili-Hamelin, B.; Huang, Y.; Skowron, A.; Yong, Z.-X.; Kotha, S.; Zeng, Y.; Shi, W.; Yang, X.; Southen, R.; Robey, A.; Chao, P.; Yang, D.; Jia, R.; Kang, D.; Pentland, S.; Narayanan, A.; Liang, P.; Henderson, P. A safe harbor for AI evaluation and red teaming. *arXiv* **2024**, arXiv:2403.04893.

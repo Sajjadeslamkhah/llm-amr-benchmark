@@ -146,8 +146,35 @@ def build(md: str) -> str:
     out, i, in_refs = [], 0, False
     while i < len(lines):
         line = lines[i].rstrip()
-        if not line.strip() or line.startswith(">") or line.strip() == "---":
+        if not line.strip() or line.strip() == "---":
             i += 1
+            continue
+
+        if line.startswith(">"):
+            # a quoted block is content here, not an aside: the task prompt is reproduced
+            # as one, so its paragraphs and its fenced code are both kept
+            block, fenced = [], False
+            while i < len(lines) and lines[i].startswith(">"):
+                text = re.sub(r"^>\s?", "", lines[i])
+                if text.strip().startswith("```"):
+                    fenced = not fenced
+                    block.append(("", None))
+                else:
+                    block.append((text, fenced))
+                i += 1
+            buf, mono = [], False
+            for text, in_code in block:
+                if text.strip() and in_code == mono:
+                    buf.append(text if mono else text.strip())
+                    continue
+                if buf:
+                    joined = "\n".join(buf) if mono else " ".join(buf)
+                    out.append(para("MDPI32textnoindent",
+                                    f"`{joined}`" if mono else joined))
+                buf, mono = ([text] if text.strip() else []), bool(in_code)
+            if buf:
+                joined = "\n".join(buf) if mono else " ".join(buf)
+                out.append(para("MDPI32textnoindent", f"`{joined}`" if mono else joined))
             continue
 
         if line.startswith("*Article*"):
