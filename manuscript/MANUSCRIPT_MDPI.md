@@ -255,6 +255,19 @@ isolate–antibiotic pairs from 118 isolates.
 All values are percentages. Claude Code called every pair it was given and never abstained,
 so its primary and calls-made-only rows are identical.
 
+![Agreement and error rates by arm](results/figures/figure1.png)
+
+**Figure 1.** Both agents agreed with the laboratory category more often than the frozen
+rule, and no arm met the FDA criteria. Point estimates are shown with the 95% confidence
+interval over the 552 isolate–antibiotic pairs (thin line, Wilson) and over the 118
+isolates (pale band, cluster bootstrap, 2000 draws). Dashed lines mark the FDA Class II
+Special Controls criteria for antimicrobial susceptibility test systems: categorical
+agreement above 89.9% (**a**), a very major error rate whose upper 95% confidence limit is
+below 7.5% (**b**), and a major error rate below 3% (**c**). Very major errors are counted
+over the 238 pairs resistant in the laboratory and major errors over the 314 susceptible
+pairs. Codex CLI is shown on its primary analysis, in which its 16 abstentions count as
+errors.
+
 No arm met the FDA criteria. Both agents cleared the agreement criterion and the rule did
 not; all three failed both error criteria. The major error rate for Claude Code was 3.18%
 against a 3% limit, a verdict that one call in 314 would reverse and an interval that
@@ -300,6 +313,15 @@ resistance clusters by isolate; false resistance does not. This is what the mech
 predict, since an undetectable mechanism such as porin loss or an *ampC* promoter change is
 a property of the isolate and affects several drugs at once, whereas a false resistant call
 follows a single gene hit and remains drug-specific.
+
+![Effect of clustering, and paired differences](results/figures/figure2.png)
+
+**Figure 2.** Resampling isolates rather than pairs widens the interval for missed
+resistance but not the interval for falsely called resistance. (**a**) Width of the 95%
+interval over isolates divided by its width over pairs, by arm and outcome; the dashed line
+at 1.0 is the value expected if the pairs from one isolate carried independent information.
+(**b**) Paired differences in categorical agreement, each with its 95% interval over
+isolates. 552 pairs from 118 isolates throughout.
 
 ### 3.4. Reproducibility, and a Change Within Six Days
 
@@ -428,6 +450,19 @@ involve 16S rRNA methyltransferases, one isolate carrying *rmtB1* and one *rmtC*
 confer resistance to all aminoglycosides including gentamicin but sit in the generic
 aminoglycoside subclass that the rule's pre-specified decision discards. Neither agent made
 a gentamicin very major error.
+
+![Laboratory category by determinant class](results/figures/figure3.png)
+
+**Figure 3.** Meropenem resistance tracked carbapenemase carriage closely, whereas for
+trimethoprim/sulfamethoxazole the two folate determinants behaved differently. (**a**)
+Meropenem category against carbapenemase status; 17 of the 20 resistant isolates carried a
+carbapenemase, and 2 of the 48 isolates carrying only an ESBL or AmpC enzyme were
+resistant. (**b**) Trimethoprim/sulfamethoxazole category against folate-pathway
+determinants: none of the 5 isolates carrying a sulfonamide determinant alone was
+resistant, while 4 of the 5 carrying a trimethoprim determinant alone were, so a rule keyed
+on either determinant alone is wrong on one of these groups by construction. Counts beside
+each bar are resistant of total. Determinant calls are AMRFinderPlus output; categories are
+the laboratory results from BV-BRC.
 
 ### 3.8. Sensitivity Analyses
 

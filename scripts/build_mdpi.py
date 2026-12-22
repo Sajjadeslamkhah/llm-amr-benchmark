@@ -95,6 +95,46 @@ def table(rows: list[list[str]]) -> str:
             f'<w:tblGrid>{grid}</w:tblGrid>{"".join(body)}</w:tbl>')
 
 
+IMAGES: list[tuple[str, Path]] = []   # (relationship id, file) in insertion order
+BASE = Path(".")                      # figure paths in the markdown resolve against this
+EMU_PER_IN = 914400
+FIGURE_DPI = 400
+BODY_WIDTH_IN = 10466 / 1440          # page width less margins, from the template's sectPr
+
+
+def drawing(path: Path) -> str:
+    """An inline picture at the size it was drawn for.
+
+    The figures are drawn at 400 dpi to a width that already fits the body measure, and
+    their smallest type is set for that width; scaling them down in the document would
+    put it under the 7 pt floor, so the width is taken from the file and only capped.
+    """
+    from struct import unpack
+    raw = path.read_bytes()
+    px_w, px_h = unpack(">II", raw[16:24])       # PNG IHDR
+    cx = int(min(px_w / FIGURE_DPI, BODY_WIDTH_IN) * EMU_PER_IN)
+    cy = int(cx * px_h / px_w)
+    rid = f"rIdFig{len(IMAGES) + 1}"
+    IMAGES.append((rid, path))
+    n = len(IMAGES)
+    return (
+        '<w:p><w:pPr><w:pStyle w:val="MDPI52figure"/></w:pPr><w:r><w:drawing>'
+        f'<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+        f'distT="0" distB="0" distL="0" distR="0">'
+        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>'
+        f'<wp:docPr id="{900 + n}" name="Figure {n}"/><wp:cNvGraphicFramePr/>'
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'<pic:nvPicPr><pic:cNvPr id="{900 + n}" name="Figure {n}"/><pic:cNvPicPr/></pic:nvPicPr>'
+        '<pic:blipFill>'
+        f'<a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="{rid}"/>'
+        '<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+        f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+        '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>')
+
+
 BACKMATTER = ("Supplementary Materials", "Author Contributions", "Funding",
               "Institutional Review Board Statement", "Informed Consent Statement",
               "Data Availability Statement", "Use of Artificial Intelligence",
@@ -125,6 +165,9 @@ def build(md: str) -> str:
             out.append(para(style, head))
         elif line.startswith("### "):
             out.append(para("MDPI22heading2", line[4:].strip()))
+        elif line.startswith("!["):
+            m = re.match(r"!\[[^\]]*\]\(([^)]+)\)", line.strip())
+            out.append(drawing(BASE / m.group(1)))
         elif line.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -152,7 +195,9 @@ def build(md: str) -> str:
                 i += 1
                 buf.append(lines[i].strip())
             text = " ".join(buf)
-            if text.startswith("**Table"):
+            if text.startswith("**Figure"):
+                out.append(para("MDPI51figurecaption", text))
+            elif text.startswith("**Table"):
                 out.append(para("MDPI41tablecaption", text))
             elif text.startswith("<sup>") or text.startswith("Correspondence:"):
                 out.append(para("MDPI16affiliation", text))
@@ -165,7 +210,9 @@ def build(md: str) -> str:
 
 
 def main() -> None:
+    global BASE
     template, md_path, out_path = (Path(a) for a in sys.argv[1:4])
+    BASE = md_path.resolve().parent.parent   # the repository root
     md = md_path.read_text()
     with zipfile.ZipFile(template) as z:
         doc = z.read("word/document.xml").decode("utf-8")
@@ -175,6 +222,16 @@ def main() -> None:
     sect = m.group(0) if m else ""
     new_doc = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                f'<w:document {NS}><w:body>{build(md)}{sect}</w:body></w:document>')
+
+    rels = parts["word/_rels/document.xml.rels"].decode("utf-8")
+    added = "".join(
+        f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/'
+        f'officeDocument/2006/relationships/image" Target="media/{rid}.png"/>'
+        for rid, _ in IMAGES)
+    parts["word/_rels/document.xml.rels"] = rels.replace(
+        "</Relationships>", added + "</Relationships>").encode("utf-8")
+    for rid, src in IMAGES:
+        parts[f"word/media/{rid}.png"] = src.read_bytes()
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
