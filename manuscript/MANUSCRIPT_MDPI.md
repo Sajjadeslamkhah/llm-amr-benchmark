@@ -88,11 +88,48 @@ gradient, and the published error rates show what the choice costs in both direc
 Deciding what a determinant implies is a reasoning task, which is why a reasoning system is
 worth testing on it. Language models have been applied to antimicrobial resistance before,
 including a GPT-4-based agent evaluated against expert microbiologists on mechanism
-detection [6]. What has not been characterised is the agentic case: a general-purpose
-command-line assistant given a genome and no instruction about method, selecting its own
-tools, running them, and reporting a clinical category. This is how such a system would be
-used in practice. It is also where the measurement problem starts, because what is
-evaluated is not a model but a model inside a harness that can change without notice.
+detection [6]. In those studies the input is an already interpreted phenotype or a clinical
+vignette; none begins with a genome.
+
+Agentic systems that do begin with raw data have been benchmarked, though not on this task.
+BixBench poses around 300 open-answer questions over 50 real bioinformatics scenarios and
+found leading models near 17% [7]. BioAgent Bench runs ten end-to-end tasks in
+which agents install packages and write staged outputs, benchmarking Claude Code, Codex CLI
+and OpenCode, the same harness class examined here, and reports considerable run-to-run
+variability; its bacterial tasks cover comparative genomics, variant calling and
+metagenomics, but it contains no antimicrobial resistance task [8].
+BioSecBench-Surveillance gives agents a sandboxed tool suite and raw or near-raw data across
+100 deterministically graded pathogen-surveillance evaluations, one of its seven categories
+being resistance characterisation, with the best configurations near 50% endpoint pass rate
+[9]. Closest to the present work, AMR-Bench-mini assembles a 924-task corpus for
+agentic mechanistic resistance reasoning in *Klebsiella pneumoniae* from isolate metadata,
+assemblies, laboratory susceptibility results and pinned annotation outputs, reporting
+82-88% accuracy on a balanced pilot split and 50-64% on a hard split [10].
+Separately, a transformer-based model predicts resistance in *Mycobacterium tuberculosis*
+from 12,185 CRyPTIC isolates [11], which is a predictive model rather than an
+agent.
+
+Two distinctions follow from that list. AMR-Bench-mini supplies its agents with pinned
+annotation output, so the step of choosing, installing and running a tool, and of being
+wrong about which tool to run, lies outside its task. And none of these benchmarks scores
+output on the metrics a clinical laboratory uses: categorical agreement, very major error
+and major error are asymmetric in consequence in a way that accuracy and pass rate cannot
+express, since calling a resistant organism susceptible reaches the patient and the reverse
+does not.
+
+What has not been characterised is therefore narrower than it first appears, and narrower
+than an earlier draft of this paragraph claimed. Agentic assistants have been benchmarked on
+bioinformatics and on mechanistic resistance reasoning; what no study has done is require an
+agent to select and run its own tools on an assembly and then score the resulting per-drug
+calls on the asymmetric error metrics a laboratory uses. Those are the three respects in
+which this study differs: tool selection inside the task, clinical laboratory metrics, and a
+susceptible or resistant call per drug.
+
+The agentic case is a general-purpose command-line assistant given a genome and no
+instruction about method, selecting its own tools, running them, and reporting a clinical
+category. This is how such a system would be used in practice. It is also where the
+measurement problem starts, because what is evaluated is not a model but a model inside a
+harness that can change without notice.
 
 Three questions follow. How accurate are such agents against laboratory phenotypes,
 measured by the criteria a laboratory would apply? Do they report determinants their tools
@@ -121,9 +158,9 @@ The recorded susceptible or resistant call was used as reported, so the referenc
 is a clinical-breakpoint category. The EUCAST subcommittee recommended in 2017 that
 epidemiological cut-off values rather than clinical breakpoints serve as the primary
 comparator when genotype–phenotype concordance is assessed, with clinical breakpoints
-secondary [7]. The 2025 update does not restate that ranking; it recommends comparative
+secondary [12]. The 2025 update does not restate that ranking; it recommends comparative
 assessments that consider both the cut-off and the clinical breakpoint, and locates the
-progress made particularly where the two align [8]. The clinical category was used here
+progress made particularly where the two align [13]. The clinical category was used here
 deliberately, because the question is whether an agent reproduces the call a laboratory
 would report.
 
@@ -133,12 +170,42 @@ and the code-to-genome key were held outside the working tree.
 ### 2.2. Agent Arms
 
 Two agentic command-line assistants were run: Claude Code 2.1.325 and Codex CLI 0.169.0.
-Each received an assembled genome, the list of six antibiotics, and a task statement that
-named no tool and prescribed no method, and returned a susceptible call, a resistant call
-or a no-call for each pair with free-text evidence. Web access was disabled for both.
-Isolates were processed in batches of ten, in a fresh session per batch. The full event
-stream, every command with its exit code, and each agent's own written methods file were
-captured.
+Each received an assembled genome, the list of six antibiotics and a task statement, and
+returned a susceptible call, a resistant call or a no-call for each pair with free-text
+evidence. Isolates were processed in batches of ten, in a fresh session per batch. Every
+command with its exit code and each agent's own written methods file were captured.
+
+The task statement named no tool and specified no analysis. It did fix three things, and
+the results are conditional on them: it told the agent that bioinformatics tools and
+databases were already installed and that it should establish what was available, it
+restricted the agent to the genome sequence, and it permitted a no-call only where a call
+could not be made, which is wording that discourages abstention. One prompt was used per
+arm and no prompt variant was run, so no prompt-sensitivity estimate is available; the
+prompt is reproduced verbatim in the supplement.
+
+Neither arm pinned a model. The identifier is recoverable only where the harness writes it
+into its event stream: the Claude Code arm ran `claude-opus-5-5`, and no model identifier
+of any kind appears in the Codex CLI run records, so the serving model for that arm is not
+known and cannot be recovered. The harness version, the invoked binary and the run date are
+known for both. The unit measured here is therefore a configuration rather than a model: a
+harness version, a permission mode, an unpinned serving model, one prompt and whatever was
+installed in the container, which cannot be separated by this design.
+
+Network access was restricted differently by each harness and is reported per arm rather
+than assumed. Codex CLI ran under `--sandbox workspace-write`, which runs model-issued
+commands without network access. Claude Code ran under `--disallowed-tools WebSearch
+WebFetch`, which removes the web tools; its recorded web-search and web-fetch counts were
+zero across all 12 batches, but shell commands are not OS-sandboxed on macOS, so network
+egress from a model-issued command was not blocked at that level. That residual gap is a
+difference between the arms as well as a limitation of each.
+
+Blinding was checked rather than assumed. `scripts/leak_check.py` classifies every run from
+its event log as B0 (the withheld file names never appear), B1 (a name appears in a
+directory listing or in the agent's own prose, with no read command and no content), B2 (a
+command read one of the files) or B3 (content of either file appears). No scored run read
+either file: the Claude Code arm is B1 throughout, having named the key files in its own
+report and not opened them, and the Codex CLI arm is B0. Answer-key seeking was a
+pre-registered outcome and none was observed in either reported arm.
 
 A third arm was run on a third assistant and withdrawn before analysis. Its harness lists
 models from three vendors, the runs carried no explicit model flag, and no local record
@@ -146,7 +213,7 @@ identifies which model served them. The arm is reported as withdrawn and its dat
 
 ### 2.3. Reference Arm
 
-A rule mapping AMRFinderPlus [9] determinant classes and subclasses to susceptible or
+A rule mapping AMRFinderPlus [14] determinant classes and subclasses to susceptible or
 resistant categories was written and frozen before any run, with three pre-specified
 decisions recorded. It is not AMRFinderPlus's own prediction: the tool reports the
 determinants it detects and makes no phenotypic claim. The rule is reported as it ran,
@@ -156,8 +223,10 @@ without post hoc repair.
 
 Categorical agreement (CA), very major error (VME; reference-resistant called susceptible,
 among reference-resistant pairs) and major error (ME; reference-susceptible called
-resistant, among reference-susceptible pairs), all against the laboratory category. The
-primary analysis scores a no-call as a disagreement in categorical agreement. It does not
+resistant, among reference-susceptible pairs), all against the laboratory category. A pair for
+which an arm returned neither S nor R is recorded as a no-call; abstention is used below
+for the behaviour of returning one. The primary analysis scores a no-call as a
+disagreement in categorical agreement. It does not
 enter the very major or major error numerator, since neither a susceptible nor a resistant
 call was made; a no-call on a resistant pair therefore lowers the very major error rate by
 remaining in its denominator, and Codex CLI's two no-calls on resistant pairs fall in no
@@ -252,8 +321,12 @@ isolate–antibiotic pairs from 118 isolates.
 | Codex CLI | calls made only | 95.0 (92.8–96.5) | 5.5 (3.2–9.2) | 4.7 (2.8–7.7) | — |
 | Frozen rule | primary | 86.6 (83.5–89.2) | 5.5 (3.2–9.1) | 19.4 (15.4–24.2) | 0 |
 
-All values are percentages. Claude Code called every pair it was given and never abstained,
-so its primary and calls-made-only rows are identical.
+CA, categorical agreement; VME, very major error (laboratory-resistant called
+susceptible, among laboratory-resistant pairs); ME, major error (laboratory-susceptible
+called resistant, among laboratory-susceptible pairs). All values are percentages. Claude
+Code called every pair it was given and never abstained, so its primary and
+calls-made-only rows are identical. The calls-made-only row for Codex CLI is computed over
+236 resistant and 300 susceptible pairs.
 
 ![Agreement and error rates by arm](results/figures/figure1.png)
 
@@ -295,9 +368,10 @@ comparison needs its paired difference and isolate-level interval.]**
 Both analyses are reported together. Reporting only the first would state that one agent is
 more accurate than the other, which the second contradicts.
 
-Abstention was not free. All six pairs that Codex CLI both flagged and declined have a
-susceptible laboratory result, so answering susceptible would have been correct on all six.
-Of its 16 abstentions in total, two were resistant.
+Abstention was not free. All six no-calls that Codex CLI accompanied with an explicit
+uncertainty note have a susceptible laboratory result, so answering susceptible would have
+been correct on all six. Those notes sit on no-calls; Codex CLI flagged none of the 536
+pairs it did call. Of its 16 no-calls in total, two were on laboratory-resistant pairs.
 
 ### 3.3. Clustering
 
@@ -340,7 +414,8 @@ pairs per arm.
 Replicates 2 and 3 of Codex CLI agreed with each other exactly and both differed from
 replicate 1 on the same eight pairs, drawn from eight distinct isolates. On those eight,
 replicate 1 agreed with the laboratory on none and the later two agreed on seven each. Five
-are pairs that replicate 1 declined and the later replicates called correctly; two are
+are pairs on which replicate 1 made no call and the later replicates called correctly;
+two are
 incorrect resistant calls that became correct susceptible calls. The two disagreements of
 Claude Code are both borderline ciprofloxacin pairs, scattered across the three pairings.
 
@@ -358,10 +433,10 @@ session. This excludes the hardware and the hour; it does not exclude load on th
 side.
 
 Non-determinism in nominally deterministic language-model settings is established generally
-[10], as is behaviour change behind a fixed interface over months [11]; run-to-run
-variability has been measured for coding-agent harnesses on bioinformatics tasks [12] and,
+[15], as is behaviour change behind a fixed interface over months [16]; run-to-run
+variability has been measured for coding-agent harnesses on bioinformatics tasks [8] and,
 within antimicrobial decision support, twelve scenarios submitted 100 times each showed
-reproducibility and clinical correctness moving independently [13]. What is reported here
+reproducibility and clinical correctness moving independently [17]. What is reported here
 is an instance of both in per-drug susceptibility calls. Something served by that
 command-line tool changed between 15 and 21 November 2026. Whether the model changed cannot
 be determined, because no model identifier is recorded for that arm.
@@ -400,7 +475,7 @@ for every command.
 
 The frozen task asks for a call, a no-call and free-text evidence. It does not ask for a
 confidence marker, so what follows concerns uncertainty the agents offered unprompted. A
-human-adjudicated taxonomy of agent hallucinations already exists [14], and the taxonomy
+human-adjudicated taxonomy of agent hallucinations already exists [18], and the taxonomy
 used here is a domain instantiation of that idea rather than a new framework.
 
 Claude Code marked six of 552 calls as uncertain, five correct and one incorrect, and none
@@ -411,7 +486,7 @@ expressing doubt by declining instead. Unprompted, neither agent produced a conf
 signal dense enough to triage which calls a laboratory should verify.
 
 One pair, ISO_103 ciprofloxacin, was flagged independently by both agents: Claude Code
-called it incorrectly and Codex CLI declined it. The difficulty lies in the isolate, a
+called it incorrectly and Codex CLI made no call on it. The difficulty lies in the isolate, a
 borderline single-*gyrA* genotype, rather than in either agent.
 
 ### 3.7. What Was Detectable in the Assembly
@@ -515,7 +590,7 @@ larger sample, AMRFinder failed the same thresholds for all seven antibiotics ex
 and three of the six drugs used here lie outside that panel, so that comparison rests on
 the three that do. Purpose-built genotypic prediction is a different matter. A k-mer
 machine-learning system evaluated on 7,801 predictions from 956 clinical isolates reported
-categorical agreement of 96.9% with very major and major error rates of 1.4% and 0.8% [15],
+categorical agreement of 96.9% with very major and major error rates of 1.4% and 0.8% [19],
 which is better than either agent here on all three measures, on a clinically representative
 set rather than a resistance-enriched one. The agents were not compared against that system
 or against any other established predictor, and nothing here should be read as a claim that
@@ -527,7 +602,7 @@ sits. The ceiling is real: about a third of each arm's missed resistance was inv
 the assembly, and at meropenem three isolates had nothing reported that bears on the drug.
 An external estimate puts the floor in the same place, with 18.0% of phenotypically
 resistant samples in a clinically representative set carrying no resistance marker at all
-[15].
+[19].
 
 The ceiling does not account for the whole shortfall, but the remainder is weaker evidence
 against the task than it first appears. In the pairs where something relevant had been
@@ -748,12 +823,16 @@ that performed best.
 4. Caroff, N.; Espaze, E.; Gautreau, D.; Richet, H.; Reynaud, A. Analysis of the effects of −42 and −32 *ampC* promoter mutations in clinical isolates of *Escherichia coli* hyperproducing AmpC. *J. Antimicrob. Chemother.* **2000**, *45*, 783–788. https://doi.org/10.1093/jac/45.6.783
 5. Bagel, S.; Hüllen, V.; Wiedemann, B.; Heisig, P. Impact of *gyrA* and *parC* mutations on quinolone resistance, doubling time, and supercoiling degree of *Escherichia coli*. *Antimicrob. Agents Chemother.* **1999**, *43*, 868–875. https://doi.org/10.1128/AAC.43.4.868
 6. Giske, C.G.; Bressan, M.; Fiechter, F.; Hinic, V.; Mancini, S.; Nolte, O.; Egli, A. GPT-4-based AI agents—the new expert system for detection of antimicrobial resistance mechanisms? *J. Clin. Microbiol.* **2024**, *62*, e0068924. https://doi.org/10.1128/jcm.00689-24
-7. Ellington, M.J.; Ekelund, O.; Aarestrup, F.M.; et al. The role of whole genome sequencing in antimicrobial susceptibility testing of bacteria: report from the EUCAST Subcommittee. *Clin. Microbiol. Infect.* **2017**, *23*, 2–22. https://doi.org/10.1016/j.cmi.2016.11.012
-8. Samuelsen, Ø.; López-Causapé, C.; Aarestrup, F.M.; et al. The role of whole genome sequencing in antimicrobial susceptibility prediction of bacteria: 2025 update from the EUCAST Subcommittee. *Clin. Microbiol. Infect.* **2026**, *32* (Suppl. 7), S1–S34. https://doi.org/10.1016/j.cmi.2026.05.012
-9. Feldgarden, M.; Brover, V.; Gonzalez-Escalona, N.; et al. AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. *Sci. Rep.* **2021**, *11*, 12728. https://doi.org/10.1038/s41598-021-91456-0
-10. Atil, B.; Aykent, S.; Chittams, A.; et al. Non-determinism of "deterministic" LLM settings. *arXiv* **2025**, arXiv:2408.04667.
-11. Chen, L.; Zaharia, M.; Zou, J. How is ChatGPT's behavior changing over time? *arXiv* **2023**, arXiv:2307.09009.
-12. Fa, D.; Čuljak, M.; Pandža, B.; Čupić, M. BioAgent Bench: an AI agent evaluation suite for bioinformatics. *arXiv* **2026**, arXiv:2601.21800.
-13. De Vito, A.; Geremia, N.; Russo, A.; Colpani, A.; Vaira, L.A.; Madeddu, G. Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: a proof-of-concept experimental study. *Int. J. Antimicrob. Agents* **2026**, *67*, 107881. https://doi.org/10.1016/j.ijantimicag.2026.107881
-14. Liu, X.; Yang, X.; Li, Z.; Li, P.; He, R. AgentHallu: benchmarking automated hallucination attribution of LLM-based agents. *arXiv* **2026**, arXiv:2601.06818.
-15. Wittenbach, J.D.; Conwill, A.; Sansum, H.; Gassett, A.; Gardner, A.; Brookhart, A.; Hollowell, T.; Knysh, P.; Worley, N.B.; Billings, N.; Herriott, I.C.; Shimabukuro, J.A.; Quan, K.A.; Madey, K.M.; Huang, S.S.; Sater, M.R.A.; Bittencourt, C.E.; Huntley, M.H. Evaluation of a machine learning system for genomic antimicrobial susceptibility determination on a clinically representative test set. *Microbiol. Spectr.* **2026**, *14*, e0056425. https://doi.org/10.1128/spectrum.00564-25
+7. Mitchener, L.; Laurent, J.M.; Andonian, A.; et al. BixBench: a comprehensive benchmark for LLM-based agents in computational biology. *arXiv* **2025**, arXiv:2503.00096.
+8. Fa, D.; Čuljak, M.; Pandža, B.; Čupić, M. BioAgent Bench: an AI agent evaluation suite for bioinformatics. *arXiv* **2026**, arXiv:2601.21800.
+9. Bhasin, H.; Flyangolts, K.; Wang, D.; et al. BioSecBench-Surveillance: a verifiable benchmark for AI agents in pathogen genomic surveillance. *arXiv* **2026**, arXiv:2607.19262.
+10. Nergiz, A.I.; Cinar, E.N. AMR-Bench-mini: a diagnostic benchmark for agentic mechanistic AMR reasoning under evidence insufficiency. Poster, 3rd Workshop on Multi-modal Foundation Models and Large Language Models for Life Sciences, ICML 2026. Available online: https://icml.cc/virtual/2026/72064 (accessed on 21 November 2026).
+11. Testagrose, C.; Pandey, S.; Serajian, M.; Marini, S.; Prosperi, M.; Boucher, C. Leveraging large language models to predict antibiotic resistance in *Mycobacterium tuberculosis*. *Bioinformatics* **2025**, *41* (Suppl. 1), i40–i48. https://doi.org/10.1093/bioinformatics/btaf232
+12. Ellington, M.J.; Ekelund, O.; Aarestrup, F.M.; et al. The role of whole genome sequencing in antimicrobial susceptibility testing of bacteria: report from the EUCAST Subcommittee. *Clin. Microbiol. Infect.* **2017**, *23*, 2–22. https://doi.org/10.1016/j.cmi.2016.11.012
+13. Samuelsen, Ø.; López-Causapé, C.; Aarestrup, F.M.; et al. The role of whole genome sequencing in antimicrobial susceptibility prediction of bacteria: 2025 update from the EUCAST Subcommittee. *Clin. Microbiol. Infect.* **2026**, *32* (Suppl. 7), S1–S34. https://doi.org/10.1016/j.cmi.2026.05.012
+14. Feldgarden, M.; Brover, V.; Gonzalez-Escalona, N.; et al. AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. *Sci. Rep.* **2021**, *11*, 12728. https://doi.org/10.1038/s41598-021-91456-0
+15. Atil, B.; Aykent, S.; Chittams, A.; et al. Non-determinism of "deterministic" LLM settings. *arXiv* **2025**, arXiv:2408.04667.
+16. Chen, L.; Zaharia, M.; Zou, J. How is ChatGPT's behavior changing over time? *arXiv* **2023**, arXiv:2307.09009.
+17. De Vito, A.; Geremia, N.; Russo, A.; Colpani, A.; Vaira, L.A.; Madeddu, G. Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: a proof-of-concept experimental study. *Int. J. Antimicrob. Agents* **2026**, *67*, 107881. https://doi.org/10.1016/j.ijantimicag.2026.107881
+18. Liu, X.; Yang, X.; Li, Z.; Li, P.; He, R. AgentHallu: benchmarking automated hallucination attribution of LLM-based agents. *arXiv* **2026**, arXiv:2601.06818.
+19. Wittenbach, J.D.; Conwill, A.; Sansum, H.; Gassett, A.; Gardner, A.; Brookhart, A.; Hollowell, T.; Knysh, P.; Worley, N.B.; Billings, N.; Herriott, I.C.; Shimabukuro, J.A.; Quan, K.A.; Madey, K.M.; Huang, S.S.; Sater, M.R.A.; Bittencourt, C.E.; Huntley, M.H. Evaluation of a machine learning system for genomic antimicrobial susceptibility determination on a clinically representative test set. *Microbiol. Spectr.* **2026**, *14*, e0056425. https://doi.org/10.1128/spectrum.00564-25
