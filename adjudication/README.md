@@ -10,6 +10,8 @@ records why: the sheet sent to reader 1 was not retained, and nothing noticed.
 |---|---|
 | `reader2_neslihan.numbers` | Reader 2's returned file, exactly as received |
 | `reader2_neslihan.tsv` | The same verdicts, extracted programmatically with `numbers-parser`, not transcribed by hand |
+| `reader2_neslihan_round2.numbers` | Reader 2's second pass over the two H3 rows, after the context column was added |
+| `reader2_neslihan_round2.tsv` | The same, extracted the same way |
 
 Reader 1's returned file is still outstanding; only PDF reports have been received
 from that reader, and verdicts are not transcribed from a PDF by hand.
@@ -30,7 +32,23 @@ antibiotic or the bacterial species, so the 0.25 mg/L breakpoint could be checke
 only against Enterobacterales ciprofloxacin in general and not against the case in
 hand. Two readers working separately identified the same missing context.
 
-An H3 row therefore cannot be adjudicated as it is built. The screen reports the
+**Round two.** The two H3 rows were rebuilt to carry the isolate and antibiotic the claim
+is about, or to say plainly that the claim names neither, and were sent back to both
+readers. Reader 2 returned both as **Rejected**, citing Gales et al., *Diagn Microbiol
+Infect Dis* 2000;36(1):61-4 (doi 10.1016/s0732-8893(99)00121-2), whose abstract reports
+that ciprofloxacin-susceptible *E. coli* with MIC at or below 0.06 µg/mL carried no
+topoisomerase mutation while all isolates between 0.12 and 0.5 µg/mL carried a single
+*gyrA* mutation. The reference was checked against PubMed (PMID 10744370) and the
+sentences the reader quoted are verbatim from that abstract.
+
+Reader 1's position on these two rows moved between his two reports, from confirmed to
+rejected, and his returned file for the rebuilt rows is still outstanding. Cohen's kappa
+is not computed until it arrives, and will be computed from both readers' files rather
+than from any verdict transcribed out of a PDF.
+
+What follows describes the defect that made round two necessary.
+
+An H3 row as first built could not be adjudicated. The screen reports the
 sentence the claim sits in but not the isolate and antibiotic the claim was made
 about, and a breakpoint is meaningless without them. Those fields are to be added and
 the two rows re-adjudicated by both readers.
