@@ -56,3 +56,38 @@ def test_every_scored_drug_has_a_token_mapping():
     expected = {"ampicillin", "cefotaxime", "meropenem", "ciprofloxacin",
                 "gentamicin", "trimethoprim/sulfamethoxazole"}
     assert expected <= set(mek.DRUG_TOKENS)
+
+
+def test_porin_truncation_is_not_called_a_carbapenemase(tmp_path):
+    """AMRFinderPlus files ompF/ompC truncations and mrdA substitutions under the
+    carbapenem subclass. An earlier version of carb_class subdivided that subclass by
+    enzyme-family regex alone and so reported them as carbapenemases, which put four
+    porin-only isolates into the carbapenemase count in the manuscript."""
+    import csv
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "mekanizma", Path(__file__).resolve().parent.parent / "scripts" / "mekanizma.py")
+    mek = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mek)
+
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    rows = {
+        "ISO_900": [("blaNDM-1", "AMR", "BETA-LACTAM", "CARBAPENEM")],
+        "ISO_901": [("ompF_Y253EfsTer3", "POINT_DISRUPT", "BETA-LACTAM", "CARBAPENEM"),
+                    ("mrdA_A543V", "POINT", "BETA-LACTAM", "CARBAPENEM")],
+        "ISO_902": [("blaOXA-48", "AMR", "BETA-LACTAM", "CARBAPENEM")],
+    }
+    for iso, elems in rows.items():
+        with open(raw / f"{iso}.amrfinder.tsv", "w", newline="") as fh:
+            w = csv.writer(fh, delimiter="\t")
+            w.writerow(["Type", "Subtype", "Element symbol", "Class", "Subclass"])
+            for sym, sub, cls, subcls in elems:
+                w.writerow(["AMR", sub, sym, cls, subcls])
+
+    det = mek.determinants(raw)
+    got = {iso: mek.carbapenemase_class(det, iso) for iso in rows}
+    assert "strong" in got["ISO_900"]
+    assert "OXA-48-like" in got["ISO_902"]
+    assert got["ISO_901"].startswith("no carbapenemase"), got["ISO_901"]
+    assert "porin or PBP" in got["ISO_901"]

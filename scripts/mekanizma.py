@@ -111,6 +111,10 @@ def determinants(raw: Path) -> dict[str, list[dict]]:
                 "symbol": alan(r, "Element symbol", "Gene symbol", "Element name"),
                 "cls": alan(r, "Class").upper(),
                 "subclass": alan(r, "Subclass").upper(),
+                # AMR = an acquired gene; POINT and POINT_DISRUPT are chromosomal
+                # substitutions and truncations, which the catalogue files under the
+                # same drug subclass but which are not enzymes
+                "subtype": alan(r, "Subtype", "Element subtype").upper(),
             })
         out[iso] = rows
     return out
@@ -124,6 +128,40 @@ def relevant(rows: list[dict], abx: str) -> list[str]:
         if any(t in blob for t in toks):
             hits.append(r["symbol"])
     return hits
+
+
+def carbapenemase_class(det: dict, iso: str) -> str:
+    """Carbapenem-subclass findings, split by what they are.
+
+    AMRFinderPlus files porin truncations (ompC, ompF) and PBP substitutions
+    (mrdA) under the carbapenem subclass alongside the carbapenemases. They are
+    not enzymes and do not carry the same inference, so an earlier version of
+    this function, which subdivided the whole subclass by enzyme-family regex
+    alone, reported them as carbapenemases.
+    """
+    rows = det.get(iso, [])
+    carb = [r for r in rows
+            if "CARBAPENEM" in f"{r['cls']}/{r['subclass']}"]
+    enzymes = " ".join(r["symbol"] for r in carb if r["subtype"] == "AMR")
+    permeability = [r for r in carb if r["subtype"] != "AMR"]
+    strong = bool(STRONG_CARBAPENEMASE.search(enzymes))
+    oxa = bool(OXA48_LIKE.search(enzymes))
+    if strong and oxa:
+        return "carbapenemase: strong and OXA-48-like"
+    if strong:
+        return "carbapenemase: strong (KPC/NDM/VIM/IMP)"
+    if oxa:
+        return "carbapenemase: OXA-48-like only"
+    if enzymes:
+        return "carbapenemase: other enzyme in the carbapenem subclass"
+    if permeability:
+        return "no carbapenemase; porin or PBP alteration reported"
+    others = " ".join(r["symbol"] for r in rows)
+    ceph = any("CEPHALOSPORIN" in f"{r['cls']}/{r['subclass']}" for r in rows)
+    if ceph or ESBL_OR_AMPC.search(others):
+        return "no carbapenemase; ESBL or AmpC present"
+    return "no carbapenemase and no ESBL or AmpC"
+
 
 
 def main() -> None:
@@ -151,28 +189,8 @@ def main() -> None:
     # ---- Table 1: meropenem phenotype against carbapenemase carriage
     mero = ref[ref["abx"] == "meropenem"].copy()
 
-    def carb_class(iso: str) -> str:
-        rows = det.get(iso, [])
-        carb = [r["symbol"] for r in rows
-                if "CARBAPENEM" in f"{r['cls']}/{r['subclass']}"]
-        syms = " ".join(carb)
-        strong = bool(STRONG_CARBAPENEMASE.search(syms))
-        oxa = bool(OXA48_LIKE.search(syms))
-        if carb:
-            if strong and oxa:
-                return "carbapenemase: strong + OXA-48-like"
-            if strong:
-                return "carbapenemase: strong (KPC/NDM/VIM/IMP)"
-            if oxa:
-                return "carbapenemase: OXA-48-like only"
-            return "carbapenemase: other, in the catalogue's carbapenem subclass"
-        others = " ".join(r["symbol"] for r in rows)
-        ceph = any("CEPHALOSPORIN" in f"{r['cls']}/{r['subclass']}" for r in rows)
-        if ceph or ESBL_OR_AMPC.search(others):
-            return "no carbapenemase; ESBL or AmpC present"
-        return "no carbapenemase and no ESBL or AmpC"
-
-    mero["carbapenemase"] = mero["isolate_id"].map(carb_class)
+    mero["carbapenemase"] = mero["isolate_id"].map(
+        lambda iso: carbapenemase_class(det, iso))
     t1 = pd.crosstab(mero["carbapenemase"], mero["pheno"])
     print("=== Tablo 1  meropenem fenotipi x karbapenemaz tasiyiciligi")
     print(t1.to_string(), "\n")

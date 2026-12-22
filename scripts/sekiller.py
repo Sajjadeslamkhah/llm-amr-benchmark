@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
@@ -93,7 +94,7 @@ def paired() -> list[dict]:
 
 def figure1(data: dict, outdir: Path):
     """Agreement and error rates against the laboratory category, with the FDA limits."""
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.3), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.6), layout="constrained")
     for ax, metric, letter in zip(axes, ["ca", "vme", "me"], "abc"):
         ys = range(len(ARMS))
         for y, arm in zip(ys, ARMS):
@@ -105,6 +106,9 @@ def figure1(data: dict, outdir: Path):
                     solid_capstyle="butt", zorder=1)
             ax.plot([d["wlo"], d["whi"]], [y, y], lw=1.4, color=c, zorder=2)
             ax.plot(d["est"], y, ARM_MARKER[arm], color=c, ms=5, zorder=3)
+            if metric == "me" and arm != "ref":
+                ax.text(d["est"], y - 0.33, f'{d["est"]:.1f}', color=c, fontsize=7,
+                        ha="center", va="bottom")
         # the line stops short of its own label, so that it runs through no text
         ax.axvline(FDA[metric], ymin=0, ymax=0.88, ls="--", lw=0.9,
                    color=META_GREY, zorder=0)
@@ -116,6 +120,8 @@ def figure1(data: dict, outdir: Path):
         ax.set_yticks(list(ys))
         ax.set_yticklabels([ARM_LABEL[a] for a in ARMS] if letter == "a" else [])
         ax.set_ylim(len(ARMS) - 0.45, -0.95)
+        ax.xaxis.set_major_formatter(
+            matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
         ax.set_xlabel("%")
         ax.set_title(METRIC_TITLE[metric])
         # the limit is named on the line itself, in the empty band above the rows
@@ -125,6 +131,8 @@ def figure1(data: dict, outdir: Path):
         panel_letter(ax, letter)
 
     handles = [
+        *[Line2D([], [], color=ARM_COLOR[a], marker=ARM_MARKER[a], lw=0, ms=5,
+                 label=ARM_LABEL[a]) for a in ARMS],
         Line2D([], [], color="k", lw=1.4, label="95% CI over pairs"),
         Line2D([], [], color="k", lw=5, alpha=0.28, label="95% CI over isolates"),
         Line2D([], [], color=META_GREY, ls="--", lw=0.9, label="FDA limit"),
@@ -151,7 +159,7 @@ def figure2(data: dict, outdir: Path):
     ax.axhline(1.0, color=META_GREY, lw=0.9, ls="--", zorder=1)
     ax.set_xticks(range(len(metrics)))
     ax.set_xticklabels([METRIC_TITLE[m].replace(" ", "\n") for m in metrics])
-    ax.set_ylabel("Interval width, isolates ÷ pairs")  # 1.0 marked, see caption
+    ax.set_ylabel("Interval width ratio (isolates / pairs)")
     ax.set_ylim(0, 1.8)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.0))
     panel_letter(ax, "a")
@@ -162,8 +170,8 @@ def figure2(data: dict, outdir: Path):
              "claude_vs_ref": "Claude Code\n− frozen rule",
              "gpt_vs_ref": "Codex CLI\n− frozen rule"}
     for y, r in enumerate(rows):
-        ax.plot([r["lo"], r["hi"]], [y, y], lw=1.6, color="#2B6CB0", zorder=2)
-        ax.plot(r["est"], y, "o", color="#2B6CB0", ms=5, zorder=3)
+        ax.plot([r["lo"], r["hi"]], [y, y], lw=1.6, color="#333333", zorder=2)
+        ax.plot(r["est"], y, "o", color="#333333", ms=5, zorder=3)
     ax.axvline(0, color=META_GREY, lw=0.9, ls="--", zorder=1)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([names[r["arms"]] for r in rows])
