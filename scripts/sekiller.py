@@ -7,6 +7,7 @@ used and no number is typed in here. Every value is read from archive/results/.
 Usage: python3 scripts/sekiller.py [outdir]
 """
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -92,7 +93,100 @@ def paired() -> list[dict]:
     return rows
 
 
-def figure1(data: dict, outdir: Path):
+# Counts for the flow diagram, all read from data/summary/selection_summary_2026-11-14.txt
+# and data/summary/fetch_summary_2026-11-14.txt rather than typed from the manuscript.
+def selection_counts() -> dict:
+    sel = (ROOT / "archive" / "data" / "summary"
+           / "selection_summary_2026-11-14.txt").read_text()
+    fetch = (ROOT / "archive" / "data" / "summary"
+             / "fetch_summary_2026-11-14.txt").read_text()
+
+    m = re.search(r"(\d+) isolates selected; (\d+) passed assembly QC", sel)
+    selected, passed = int(m.group(1)), int(m.group(2))
+    f = re.search(r"Records:\s*(\d+)\s+Genomes:\s*(\d+)", fetch)
+
+    per_drug = {}
+    for line in sel.splitlines():
+        row = re.match(r"^([a-z/\-]+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$", line)
+        if row:
+            per_drug[row.group(1)] = tuple(int(row.group(i)) for i in (2, 3, 4))  # I, R, S
+    i_n = sum(v[0] for v in per_drug.values())
+    r_n = sum(v[1] for v in per_drug.values())
+    s_n = sum(v[2] for v in per_drug.values())
+    return {"records": int(f.group(1)), "genomes": int(f.group(2)),
+            "selected": selected, "passed": passed,
+            "presented": passed * len(per_drug), "with_category": i_n + r_n + s_n,
+            "intermediate": i_n, "resistant": r_n, "susceptible": s_n,
+            "per_drug": per_drug}
+
+
+def flow(outdir: Path):
+    """Study flow: records to scored pairs, and the arms they were given to."""
+    c = selection_counts()
+    no_category = c["presented"] - c["with_category"]
+    scored = c["resistant"] + c["susceptible"]
+
+    fig, ax = plt.subplots(figsize=(7.0, 4.8), layout="constrained")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.axis("off")
+
+    main = [
+        (f"BV-BRC susceptibility records with laboratory-method evidence\n"
+         f"{c['records']:,} records from {c['genomes']:,} genomes"),
+        (f"Isolates selected, stratified random\n{c['selected']} isolates"),
+        (f"Isolates analysed\n{c['passed']} isolates"),
+        (f"Isolate-antibiotic pairs presented to each arm\n"
+         f"{c['passed']} isolates x 6 antibiotics = {c['presented']} pairs"),
+        (f"Pairs scored\n{scored} pairs: {c['resistant']} resistant, "
+         f"{c['susceptible']} susceptible"),
+    ]
+    side = {2: f"Excluded by assembly quality control\n"
+               f"{c['selected'] - c['passed']} isolates (1 under 4.5 Mb, 1 over 500 contigs)",
+            4: f"No laboratory category: {no_category} pairs\n"
+               f"Intermediate, excluded: {c['intermediate']} pair"}
+
+    box = dict(boxstyle="round,pad=0.45", facecolor="white", edgecolor="#333333", lw=0.9)
+    sidebox = dict(boxstyle="round,pad=0.45", facecolor="#F2F2F2",
+                   edgecolor="#8A8A8A", lw=0.8)
+    ys = [94, 79, 64, 49, 32]
+    for i, (text, y) in enumerate(zip(main, ys)):
+        ax.text(32, y, text, ha="center", va="center", fontsize=8, bbox=box)
+        if i:
+            ax.annotate("", xy=(32, y + 4.6), xytext=(32, ys[i - 1] - 4.6),
+                        arrowprops=dict(arrowstyle="-|>", color="#333333", lw=0.9))
+        if i in side:
+            mid = (y + ys[i - 1]) / 2 if i else y
+            ax.annotate("", xy=(62, mid), xytext=(32, mid),
+                        arrowprops=dict(arrowstyle="-|>", color="#8A8A8A", lw=0.8))
+            ax.text(82, mid, side[i], ha="center", va="center", fontsize=7,
+                    color="#333333", bbox=sidebox)
+
+    ax.annotate("", xy=(32, 20), xytext=(32, 27.4),
+                arrowprops=dict(arrowstyle="-|>", color="#333333", lw=0.9))
+    arms = [(14, "Claude Code\n2.1.325", "#2B6CB0"), (38, "Codex CLI\n0.169.0", "#C05621"),
+            (62, "Frozen rule\nAMRFinderPlus classes", "#6B6B6B")]
+    for x, label, colour in arms:
+        ax.text(x, 13, label, ha="center", va="center", fontsize=7.5,
+                bbox=dict(boxstyle="round,pad=0.4", facecolor="white",
+                          edgecolor=colour, lw=1.3))
+    for x in (14, 38, 62):
+        ax.annotate("", xy=(x, 17), xytext=(32, 20),
+                    arrowprops=dict(arrowstyle="-|>", color="#333333", lw=0.8))
+    ax.text(89, 13, "Third arm\nwithdrawn before\nanalysis", ha="center", va="center",
+            fontsize=7, color="#6B6B6B",
+            bbox=dict(boxstyle="round,pad=0.4", facecolor="#F2F2F2",
+                      edgecolor="#8A8A8A", lw=0.8, linestyle="--"))
+    ax.text(32, 3.5, "Every arm received all 708 pairs; scoring used the 552 "
+                     "carrying a category", ha="center", va="center",
+            fontsize=7, color=META_GREY)
+
+    path = outdir / "figure1.png"
+    fig.savefig(path)
+    return fig, path
+
+
+def accuracy(data: dict, outdir: Path):
     """Agreement and error rates against the laboratory category, with the FDA limits."""
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.6), layout="constrained")
     for ax, metric, letter in zip(axes, ["ca", "vme", "me"], "abc"):
@@ -138,12 +232,12 @@ def figure1(data: dict, outdir: Path):
         Line2D([], [], color=META_GREY, ls="--", lw=0.9, label="FDA limit"),
     ]
     fig.legend(handles=handles, loc="outside lower center", ncols=3)
-    path = outdir / "figure1.png"
+    path = outdir / "figure2.png"
     fig.savefig(path)
     return fig, path
 
 
-def figure2(data: dict, outdir: Path):
+def clustering(data: dict, outdir: Path):
     """What accounting for isolates does to the intervals, and the paired differences."""
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), layout="constrained")
 
@@ -179,7 +273,7 @@ def figure2(data: dict, outdir: Path):
     ax.set_xlabel("Difference in agreement (percentage points)")
     ax.margins(x=0.12)
     panel_letter(ax, "b")
-    path = outdir / "figure2.png"
+    path = outdir / "figure3.png"
     fig.savefig(path)
     return fig, path
 
@@ -204,7 +298,7 @@ def stacked(ax, rows: list[tuple[str, int, int]], title: str, xlabel: str):
     ax.set_title(title)
 
 
-def figure3(outdir: Path):
+def mechanism(outdir: Path):
     """Laboratory category against the determinants the catalogue reported."""
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8), layout="constrained")
 
@@ -244,7 +338,7 @@ def figure3(outdir: Path):
                Patch(facecolor="#D9D9D9", hatch="///", edgecolor="#8A8A8A",
                      label="Susceptible in the laboratory")]
     fig.legend(handles=handles, loc="outside lower center", ncols=2)
-    path = outdir / "figure3.png"
+    path = outdir / "figure4.png"
     fig.savefig(path)
     return fig, path
 
@@ -254,8 +348,8 @@ def main() -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     style()
     data = rates()
-    for fn in (lambda: figure1(data, outdir), lambda: figure2(data, outdir),
-               lambda: figure3(outdir)):
+    for fn in (lambda: flow(outdir), lambda: accuracy(data, outdir),
+               lambda: clustering(data, outdir), lambda: mechanism(outdir)):
         _, path = fn()
         print("wrote", path)
 

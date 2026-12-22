@@ -167,6 +167,30 @@ would report.
 Isolate identifiers were replaced with sequential codes before any run. The phenotype table
 and the code-to-genome key were held outside the working tree.
 
+![Study flow](results/figures/figure1.png)
+
+**Figure 1.** Study flow, from the susceptibility records queried to the pairs scored and
+the arms they were given to. Counts are those recorded at selection; the two excluded
+isolates failed the pre-specified assembly criteria, and of the 708 pairs presented to each
+arm, 155 carried no laboratory category and 1 was intermediate and excluded by protocol,
+leaving 552. Every arm received all 708 pairs, so the scored set is identical across arms.
+
+**Table 1.** Pairs scored and laboratory category by antibiotic.
+
+| Antibiotic | Pairs scored | Resistant (%) | Susceptible (%) |
+|---|---|---|---|
+| Ampicillin | 97 | 71 (73.2) | 26 (26.8) |
+| Cefotaxime | 90 | 35 (38.9) | 55 (61.1) |
+| Ciprofloxacin | 101 | 41 (40.6) | 60 (59.4) |
+| Gentamicin | 104 | 27 (26.0) | 77 (74.0) |
+| Meropenem | 88 | 20 (22.7) | 68 (77.3) |
+| Trimethoprim/sulfamethoxazole | 72 | 44 (61.1) | 28 (38.9) |
+| All | 552 | 238 (43.1) | 314 (56.9) |
+
+One further meropenem pair carried an intermediate category and is excluded. Isolates were
+selected to reach a target of 20 resistant pairs per antibiotic, so these proportions are a
+property of the design and not of any clinical population.
+
 ### 2.2. Agent Arms
 
 Two agentic command-line assistants were run: Claude Code 2.1.325 and Codex CLI 0.169.0.
@@ -263,8 +287,8 @@ A taxonomy of five categories was fixed before the runs: a gene or variant name 
 catalogue and no literature (H1); a determinant reported for an isolate whose own tool
 output does not contain it (H2); a stated breakpoint or absolute rule (H3); a command
 claimed but not run, or failed and reported as working (H4); and an invented citation or
-database accession (H5). H5 returned no candidate for either arm and is not shown in
-Table 3. The screen applying the
+database accession (H5). H5 returned no candidate for either arm and is not carried into
+the results below. The screen applying the
 taxonomy was rewritten after arm-level output had been seen, because its first
 implementation produced candidate counts that depended on log formatting. The counts
 reported below are therefore a post hoc operationalisation of a pre-registered taxonomy and
@@ -309,9 +333,9 @@ no verdict.
 
 ### 3.1. Accuracy
 
-Agreement and error rates for the three arms are given in Table 1 and Figure 1.
+Agreement and error rates for the three arms are given in Table 2 and Figure 2.
 
-**Table 1.** Agreement and error rates against the laboratory category, 552
+**Table 2.** Agreement and error rates against the laboratory category, 552
 isolate–antibiotic pairs from 118 isolates.
 
 | Arm | Analysis | CA (95% CI) | VME (95% CI) | ME (95% CI) | No-calls |
@@ -328,9 +352,9 @@ Code called every pair it was given and never abstained, so its primary and
 calls-made-only rows are identical. The calls-made-only row for Codex CLI is computed over
 236 resistant and 300 susceptible pairs.
 
-![Agreement and error rates by arm](results/figures/figure1.png)
+![Agreement and error rates by arm](results/figures/figure2.png)
 
-**Figure 1.** Both agents agreed with the laboratory category more often than the frozen
+**Figure 2.** Both agents agreed with the laboratory category more often than the frozen
 rule, and no arm met the FDA criteria. Point estimates are shown with the 95% confidence
 interval over the 552 isolate–antibiotic pairs (thin line, Wilson) and over the 118
 isolates (pale band, cluster bootstrap, 2000 draws). Dashed lines mark the FDA Class II
@@ -382,7 +406,7 @@ verdict. The very major error interval for
 Claude Code widened to 2.9–12.2%, moving its upper limit further above the 7.5% line while
 its lower limit stayed above 1.5%.
 
-The widening was not uniform (Figure 2a). It was large for very major errors in all three
+The widening was not uniform (Figure 3a). It was large for very major errors in all three
 arms (×1.44,
 ×1.57, ×1.29) and about one or below for major errors (×0.92, ×1.03, ×0.86). Missed
 resistance clusters by isolate; false resistance does not. This is what the mechanisms
@@ -390,9 +414,9 @@ predict, since an undetectable mechanism such as porin loss or an *ampC* promote
 a property of the isolate and affects several drugs at once, whereas a false resistant call
 follows a single gene hit and remains drug-specific.
 
-![Effect of clustering, and paired differences](results/figures/figure2.png)
+![Effect of clustering, and paired differences](results/figures/figure3.png)
 
-**Figure 2.** Resampling isolates rather than pairs widens the interval for missed
+**Figure 3.** Resampling isolates rather than pairs widens the interval for missed
 resistance but not the interval for falsely called resistance. (**a**) Width of the 95%
 interval over isolates divided by its width over pairs, by arm and outcome; the dashed line
 at 1.0 is the value expected if the pairs from one isolate carried independent information.
@@ -401,9 +425,9 @@ isolates. 552 pairs from 118 isolates throughout.
 
 ### 3.4. Reproducibility, and a Change Within Six Days
 
-Replicate agreement is given in Table 2.
+Replicate agreement is given in Table 3.
 
-**Table 2.** Reproducibility across three replicates on the 40-isolate subset, 168 scorable
+**Table 3.** Reproducibility across three replicates on the 40-isolate subset, 168 scorable
 pairs per arm.
 
 | Arm | Identical in all three | Fleiss κ |
@@ -443,10 +467,10 @@ be determined, because no model identifier is recorded for that arm.
 
 ### 3.5. Hallucination Screen
 
-Candidate counts are given in Table 3. They are a post hoc operationalisation of a
+Candidate counts are given in Table 4. They are a post hoc operationalisation of a
 pre-registered taxonomy.
 
-**Table 3.** Candidates returned by the hallucination screen, before adjudication.
+**Table 4.** Candidates returned by the hallucination screen, before adjudication.
 
 | Code | Claude Code | Codex CLI |
 |---|---|---|
@@ -493,9 +517,9 @@ borderline single-*gyrA* genotype, rather than in either agent.
 
 For each pair scored as a very major error, we asked whether AMRFinderPlus had reported for
 that isolate any determinant whose class or subclass bears on that drug, that is, whether
-anything relevant was visible to be reasoned from (Table 4).
+anything relevant was visible to be reasoned from (Table 5).
 
-**Table 4.** Very major errors by whether a relevant determinant was reported for the same
+**Table 5.** Very major errors by whether a relevant determinant was reported for the same
 isolate.
 
 | Arm | Nothing relevant reported | Something reported |
@@ -507,7 +531,7 @@ isolate.
 About a third of each arm's missed resistance was invisible in the assembly. The remainder
 had been reported in output the agent itself generated and read.
 
-Determinant carriage against laboratory category is shown in Figure 3. Of the 20
+Determinant carriage against laboratory category is shown in Figure 4. Of the 20
 meropenem-resistant isolates, 13 carried a carbapenemase enzyme: 12 a strong one
 (KPC or NDM) and 1 OXA-48-like. Of the remaining seven, 4 carried only a porin truncation
 or a PBP substitution, 2 only an extended-spectrum β-lactamase or AmpC enzyme, and 1 none
@@ -539,9 +563,9 @@ confer resistance to all aminoglycosides including gentamicin but sit in the gen
 aminoglycoside subclass that the rule's pre-specified decision discards. Neither agent made
 a gentamicin very major error.
 
-![Laboratory category by determinant class](results/figures/figure3.png)
+![Laboratory category by determinant class](results/figures/figure4.png)
 
-**Figure 3.** Meropenem resistance tracked carbapenemase carriage closely, whereas for
+**Figure 4.** Meropenem resistance tracked carbapenemase carriage closely, whereas for
 trimethoprim/sulfamethoxazole the two folate determinants behaved differently. (**a**)
 Meropenem category against carbapenem-subclass findings, with enzymes separated from the
 porin and PBP alterations the catalogue files under the same subclass; 13 of the 20
@@ -559,11 +583,12 @@ the laboratory results from BV-BRC.
 ### 3.8. Sensitivity Analyses
 
 Treating intermediate phenotypes as non-susceptible changes nothing, there being one such
-pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 1.
+pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 2.
 Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: read
 the six Enterobacterales breakpoints off the current EUCAST table, then rerun the analysis;
-347 of the 553 pairs in the blinding key carry a usable MIC, of which 552 carry a
-susceptible or resistant category and enter the scored set.]**
+347 of the 553 pairs carrying any laboratory category have a usable MIC; 552 of those 553
+are susceptible or resistant and enter the scored set, the remaining one being
+intermediate.]**
 
 Stratified by the recorded testing standard (EUCAST 184 pairs, CLSI 176, not stated 179,
 and 13 recording both standards, too few to report separately), the two agents scored lower

@@ -61,3 +61,30 @@ def test_first_appearances_ascend(parts):
 def test_no_unresolved_placeholder_keys(parts):
     body, _ = parts
     assert "[[" not in body, "a reference key was left unrenumbered"
+
+
+DISPLAY = re.compile(r"\b(Figure|Table) (\d+)")
+
+
+def test_displays_are_called_out_in_order(parts):
+    """MDPI numbers figures and tables by order of first appearance, and a renumbering
+    that misses one reference points the reader at the wrong display."""
+    body, _ = parts
+    for kind in ("Figure", "Table"):
+        seen, expected = set(), 1
+        for m in DISPLAY.finditer(body):
+            if m.group(1) != kind:
+                continue
+            n = int(m.group(2))
+            if n not in seen:
+                assert n == expected, f"{kind} {n} first appears before {kind} {expected}"
+                seen.add(n)
+                expected += 1
+
+
+def test_every_figure_file_is_captioned_once(parts):
+    body, _ = parts
+    images = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", body)
+    assert len(images) == len(set(images)), "a figure file is embedded twice"
+    captions = re.findall(r"^\*\*Figure (\d+)\.\*\*", body, re.M)
+    assert captions == [str(i + 1) for i in range(len(images))], (images, captions)
