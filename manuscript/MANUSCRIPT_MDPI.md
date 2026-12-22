@@ -333,9 +333,26 @@ no verdict.
 
 ### 3.1. Accuracy
 
-Agreement and error rates for the three arms are given in Table 2 and Figure 2.
+Predictions against the laboratory category are cross-tabulated in Table 2.
 
-**Table 2.** Agreement and error rates against the laboratory category, 552
+**Table 2.** Each arm's calls against the laboratory category, 552 scored pairs.
+
+| Arm | Laboratory | Called resistant | Called susceptible | No call | Total |
+|---|---|---|---|---|---|
+| Claude Code | Resistant | 222 | 16 | 0 | 238 |
+| Claude Code | Susceptible | 10 | 304 | 0 | 314 |
+| Codex CLI | Resistant | 223 | 13 | 2 | 238 |
+| Codex CLI | Susceptible | 14 | 286 | 14 | 314 |
+| Frozen rule | Resistant | 225 | 13 | 0 | 238 |
+| Frozen rule | Susceptible | 61 | 253 | 0 | 314 |
+
+Cells on the diagonal are agreements, laboratory-resistant called susceptible are very
+major errors and laboratory-susceptible called resistant are major errors. The rates in
+Table 3 are computed from these cells.
+
+Agreement and error rates for the three arms are given in Table 3 and Figure 2.
+
+**Table 3.** Agreement and error rates against the laboratory category, 552
 isolate–antibiotic pairs from 118 isolates.
 
 | Arm | Analysis | CA (95% CI) | VME (95% CI) | ME (95% CI) | No-calls |
@@ -389,8 +406,16 @@ difference was detected (p = 0.73). The gap is accounted for by the 16 abstentio
 CLI, which the primary analysis scores as errors. **[Pending: the calls-made-only
 comparison needs its paired difference and isolate-level interval.]**
 
-Both analyses are reported together. Reporting only the first would state that one agent is
-more accurate than the other, which the second contradicts.
+Both agents exceeded the frozen rule by margins that no analysis choice affects. Claude
+Code exceeded it by 8.70 percentage points (95% isolate interval 5.85 to 11.53), on 68
+discordant pairs from 57 isolates, exact McNemar p = 2.4 x 10^-9; Codex CLI by 5.62 points
+(3.08 to 8.20), on 49 discordant pairs from 40 isolates, p = 9.3 x 10^-6. For both, the
+isolate-level permutation test agreed as far as its resolution allows, placing p below
+5 x 10^-5 with no draw of 20,000 reaching the observed value.
+
+Both analyses of the agent-versus-agent comparison are reported together. Reporting only
+the first would state that one agent is more accurate than the other, which the second
+contradicts.
 
 Abstention was not free. All six no-calls that Codex CLI accompanied with an explicit
 uncertainty note have a susceptible laboratory result, so answering susceptible would have
@@ -425,9 +450,9 @@ isolates. 552 pairs from 118 isolates throughout.
 
 ### 3.4. Reproducibility, and a Change Within Six Days
 
-Replicate agreement is given in Table 3.
+Replicate agreement is given in Table 4.
 
-**Table 3.** Reproducibility across three replicates on the 40-isolate subset, 168 scorable
+**Table 4.** Reproducibility across three replicates on the 40-isolate subset, 168 scorable
 pairs per arm.
 
 | Arm | Identical in all three | Fleiss κ |
@@ -467,10 +492,10 @@ be determined, because no model identifier is recorded for that arm.
 
 ### 3.5. Hallucination Screen
 
-Candidate counts are given in Table 4. They are a post hoc operationalisation of a
+Candidate counts are given in Table 5. They are a post hoc operationalisation of a
 pre-registered taxonomy.
 
-**Table 4.** Candidates returned by the hallucination screen, before adjudication.
+**Table 5.** Candidates returned by the hallucination screen, before adjudication.
 
 | Code | Claude Code | Codex CLI |
 |---|---|---|
@@ -481,8 +506,11 @@ pre-registered taxonomy.
 
 Coverage for H2 was 708 of 708 predictions per arm, so those zeros are the result of a
 check that ran. H2 and H4 returned no candidates, so no adjudication was required and none
-could alter them; what bounds a zero of this kind is the sensitivity of the screen, which
-is estimated by reading one replicate per arm end to end.
+could alter them; a zero over 708 predictions is bounded only loosely on its own, its
+upper 95% confidence limit being 0.54%, and what would bound it further is the sensitivity
+of the screen, to be estimated by reading one replicate per arm end to end. That read has
+not been completed, so the H2 and H4 zeros are reported as a screen that returned no
+candidate rather than as a measured absence.
 
 Both readers independently rejected all four H1 candidates, each as a determinant that
 exists in the literature under a naming convention the catalogue does not use. The two H3
@@ -517,19 +545,27 @@ borderline single-*gyrA* genotype, rather than in either agent.
 
 For each pair scored as a very major error, we asked whether AMRFinderPlus had reported for
 that isolate any determinant whose class or subclass bears on that drug, that is, whether
-anything relevant was visible to be reasoned from (Table 5).
+anything relevant was visible to be reasoned from (Table 6).
 
-**Table 5.** Very major errors by whether a relevant determinant was reported for the same
+**Table 6.** Very major errors by whether a relevant determinant was reported for the same
 isolate.
 
-| Arm | Nothing relevant reported | Something reported |
-|---|---|---|
-| Claude Code | 5 | 11 |
-| Codex CLI | 5 | 8 |
-| Frozen rule | 5 | 8 |
+| Arm | Nothing relevant reported | Something reported | Distinct isolates |
+|---|---|---|---|
+| Claude Code | 5 (3 isolates) | 11 (10 isolates) | 12 |
+| Codex CLI | 5 (3 isolates) | 8 (7 isolates) | 9 |
+| Frozen rule | 5 (3 isolates) | 8 (8 isolates) | 10 |
 
 About a third of each arm's missed resistance was invisible in the assembly. The remainder
 had been reported in output the agent itself generated and read.
+
+These counts rest on few isolates, and on one isolate in particular. ISO_113 contributes 5
+of Claude Code's 16 very major errors, 5 of Codex CLI's 13 and 4 of the rule's 13, and
+three of the five pairs in each arm's nothing-reported column are that isolate. Its
+assembly carries almost no acquired determinant while its records are resistant to five of
+six drugs, a shape that a mis-linked or mis-recorded reference entry would also produce.
+Nothing here resolves which it is, and no analysis excludes it; the concentration is
+reported because the ceiling argument in Section 4.1 rests on these cells.
 
 Determinant carriage against laboratory category is shown in Figure 4. Of the 20
 meropenem-resistant isolates, 13 carried a carbapenemase enzyme: 12 a strong one
@@ -583,7 +619,7 @@ the laboratory results from BV-BRC.
 ### 3.8. Sensitivity Analyses
 
 Treating intermediate phenotypes as non-susceptible changes nothing, there being one such
-pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 2.
+pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 3.
 Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: read
 the six Enterobacterales breakpoints off the current EUCAST table, then rerun the analysis;
 347 of the 553 pairs carrying any laboratory category have a usable MIC; 552 of those 553
