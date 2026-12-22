@@ -172,6 +172,10 @@ def main() -> None:
     ap.add_argument("--key", required=True, help="needed to map genome_id to isolate_id")
     ap.add_argument("--pred", action="append", required=True, help="arm=path.tsv")
     ap.add_argument("--out", default="results/kumelenme.tsv")
+    ap.add_argument("--calls-only", action="store_true",
+                    help="restrict to pairs every arm called, for the calls-made-only "
+                         "comparison; the restriction is selected by an arm's own "
+                         "behaviour, so the remaining set favours the arm that abstained")
     a = ap.parse_args()
     rng = np.random.default_rng(SEED)
 
@@ -198,6 +202,19 @@ def main() -> None:
         m["correct"] = (m["prediction"].isin(["S", "R"])
                         & (m["prediction"] == m["pheno"])).astype(int)
         arms[name] = m
+
+    if a.calls_only:
+        called = None
+        for m in arms.values():
+            here = {(g, b) for g, b, pred
+                    in zip(m["genome_id"], m["abx"], m["prediction"], strict=True)
+                    if pred in ("S", "R")}
+            called = here if called is None else called & here
+        for name, m in arms.items():
+            keep = [(g, b) in called
+                    for g, b in zip(m["genome_id"], m["abx"], strict=True)]
+            arms[name] = m[keep].reset_index(drop=True)
+        print(f"calls-made-only: {len(called)} pairs called by every arm")
 
     rows = []
     n_iso = arms[next(iter(arms))]["isolate_id"].nunique()

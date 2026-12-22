@@ -1,0 +1,21 @@
+# EUCAST clinical breakpoints for Enterobacterales, to be read off the current table and
+# entered here. Nothing in this repository fills these in: a breakpoint entered from memory
+# would be the kind of fabrication this study measures.
+#
+# s_le   the highest MIC in mg/L still reported susceptible (S <= s_le)
+# r_gt   the MIC in mg/L above which the isolate is reported resistant (R > r_gt)
+#        where S and R are adjacent, s_le and r_gt are the same number
+# atu_lo, atu_hi   the area of technical uncertainty band in mg/L, blank where none
+#
+# Record the table version and its date once, in the header rows below, so the
+# reinterpretation can be repeated against the same table.
+#
+# table_version	
+# table_date	
+antibiotic	s_le	r_gt	atu_lo	atu_hi
+ampicillin				
+cefotaxime				
+ciprofloxacin				
+gentamicin				
+meropenem				
+trimethoprim/sulfamethoxazole				

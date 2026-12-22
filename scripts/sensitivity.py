@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import re
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -48,12 +50,72 @@ def load_raw(abx_of_interest: set[str]) -> pd.DataFrame:
     return df[df["abx"].isin(abx_of_interest)]
 
 
+
+def read_breakpoints(path: Path) -> dict[str, dict[str, float]]:
+    """The six breakpoints as filled in by the investigator, blanks rejected.
+
+    A blank row is an error rather than a default: a missing breakpoint silently treated
+    as zero or as infinity would recategorise every isolate in one direction.
+    """
+    out: dict[str, dict[str, float]] = {}
+    version = {}
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        if raw.startswith("#"):
+            m = re.match(r"#\s*(table_version|table_date)\s*\t?\s*(.*)", raw)
+            if m and m.group(2).strip():
+                version[m.group(1)] = m.group(2).strip()
+            continue
+        cells = raw.split("\t")
+        if not cells or cells[0].strip() in ("", "antibiotic"):
+            continue
+        name = cells[0].strip().lower()
+        try:
+            s_le, r_gt = float(cells[1]), float(cells[2])
+        except (IndexError, ValueError):
+            continue
+        out[name] = {"s_le": s_le, "r_gt": r_gt}
+    if not version.get("table_version") or not version.get("table_date"):
+        sys.exit(f"{path}: fill in table_version and table_date before using it")
+    print(f"    breakpoints from EUCAST {version['table_version']} "
+          f"({version['table_date']})")
+    return out
+
+
+def reinterpret(lab: pd.DataFrame, key: pd.DataFrame,
+                bp: dict[str, dict[str, float]]) -> pd.DataFrame:
+    """Recategorise every pair carrying an MIC, leaving the rest as recorded."""
+    mic = lab[(lab["measurement_unit"].fillna("").str.lower()
+               .str.contains("mg/l|ug/ml|\u00b5g/ml"))
+              & lab["measurement_value"].notna()].copy()
+    mic = mic[mic["genome_id"].isin(set(key["genome_id"]))]
+    mic["value"] = pd.to_numeric(mic["measurement_value"], errors="coerce")
+    mic = mic[mic["value"].notna()]
+
+    def call(row):
+        b = bp.get(str(row["abx"]).lower())
+        if b is None:
+            return None
+        if row["value"] <= b["s_le"]:
+            return "S"
+        if row["value"] > b["r_gt"]:
+            return "R"
+        return "I"
+
+    mic["pheno_mic"] = mic.apply(call, axis=1)
+    mic = mic[mic["pheno_mic"].isin(["S", "R"])]
+    cols = ["genome_id", "abx", "pheno", "pheno_mic", "value"]
+    return mic[[c for c in cols if c in mic.columns]].drop_duplicates()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", required=True)
     ap.add_argument("--key", required=True)
     ap.add_argument("--pred", action="append", required=True, help="arm=path.tsv")
     ap.add_argument("--out", default="results/sensitivity")
+    ap.add_argument("--breakpoints", help="filled copy of "
+                    "data/eucast_breakpoints_TEMPLATE.tsv; without it, analysis (iii) is "
+                    "scoped but not run")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -141,8 +203,26 @@ def main() -> None:
               & lab["measurement_value"].notna()]
     mic = mic[mic["genome_id"].isin(set(key["genome_id"]))][["genome_id", "abx"]].drop_duplicates()
     print(f"\n(iii) pairs with a usable MIC value: {len(mic)} of {len(ref_all)}")
-    print("    not reinterpreted here: each breakpoint must be read off the current")
-    print("    EUCAST table, not entered from memory")
+    if not a.breakpoints:
+        print("    not reinterpreted: each breakpoint must be read off the current EUCAST")
+        print("    table, not entered from memory. Fill in a copy of")
+        print("    data/eucast_breakpoints_TEMPLATE.tsv and pass it with --breakpoints")
+    else:
+        bp = read_breakpoints(Path(a.breakpoints))
+        missing = sorted({a.lower() for a in ref_all['abx'].unique()}
+                         - set(bp))
+        if missing:
+            sys.exit(f"--breakpoints has no value for: {', '.join(missing)}")
+        recat = reinterpret(lab, key, bp)
+        recat.to_csv(out / "mic_reinterpreted.tsv", sep="\t", index=False)
+        changed = int((recat["pheno"] != recat["pheno_mic"]).sum())
+        print(f"    reinterpreted {len(recat)} pairs against the supplied table; "
+              f"{changed} change category")
+        for name, m in arms.items():
+            rows += table(m.merge(recat[["genome_id", "abx", "pheno_mic"]],
+                                  on=["genome_id", "abx"])
+                          .drop(columns=["pheno"]).rename(columns={"pheno_mic": "pheno"}),
+                          f"iii_mic_{name}")
 
     df = pd.DataFrame(rows)
 

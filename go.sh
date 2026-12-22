@@ -175,6 +175,7 @@ case "${1:-}" in
             --out runs/resfinder/rep1 "$@"
     ;;
   kumelenme)
+    shift
     # Izolat duzeyinde cikarim: izolat bootstrap araliklari, izolat isaret testi, ICC.
     # metrics.py'nin Wilson araliklari ve tam McNemar'i ciftleri bagimsiz sayiyor;
     # 552 cift 118 izolattan geliyor. Bu komut ikisini yan yana basar.
@@ -185,7 +186,13 @@ case "${1:-}" in
       --key "$GIZLI/blinding_key.tsv" \
       --pred claude=runs/claude/rep1/predictions.tsv \
       --pred gpt=runs/gpt/rep1/predictions.tsv \
-      --pred ref=runs/amrfinderplus/predictions.tsv
+      --pred ref=runs/amrfinderplus/predictions.tsv "$@"
+    ;;
+  kumelenme-cagrilan)
+    # Ayni analiz, yalnizca her kolun cagri yaptigi ciftlerde: makalenin
+    # calls-made-only karsilastirmasinin eslesmis farki ve izolat araligi.
+    shift
+    "$0" kumelenme --calls-only "$@"
     ;;
   h3tekrar)
     # Yalnizca H3 satirlari, baglam sutunuyla, iki okuyucuya yeniden gonderilmek uzere.

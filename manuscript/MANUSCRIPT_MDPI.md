@@ -920,7 +920,7 @@ The following abbreviations are used in this manuscript:
 
 ## References
 
-1. World Health Organization. *WHO Bacterial Priority Pathogens List, 2024*; World Health Organization: Geneva, Switzerland, 2024. **[Pending: cite the report with its own publication date and ISBN rather than the news release.]**
+1. World Health Organization. *WHO Bacterial Priority Pathogens List, 2024: Bacterial Pathogens of Public Health Importance to Guide Research, Development and Strategies to Prevent and Control Antimicrobial Resistance*; World Health Organization: Geneva, Switzerland, 17 May 2024; 72 pp. ISBN 978-92-4-009346-1.
 2. Lipworth, S.; Crook, D.; Walker, A.S.; Peto, T.; Stoesser, N. Exploring uncatalogued genetic variation in antimicrobial resistance gene families in *Escherichia coli*: an observational analysis. *Lancet Microbe* **2024**, *5*, 100913. https://doi.org/10.1016/S2666-5247(24)00152-6
 3. Wilke, M.A.P.; Mataseje, L.F.; Lerminiaux, N.; et al. Genomic prediction of antimicrobial resistance in priority healthcare pathogens using Staramr. *Microbiol. Spectr.* **2026**, *14*, e0165226. https://doi.org/10.1128/spectrum.01652-26
 4. Caroff, N.; Espaze, E.; Gautreau, D.; Richet, H.; Reynaud, A. Analysis of the effects of −42 and −32 *ampC* promoter mutations in clinical isolates of *Escherichia coli* hyperproducing AmpC. *J. Antimicrob. Chemother.* **2000**, *45*, 783–788. https://doi.org/10.1093/jac/45.6.783
