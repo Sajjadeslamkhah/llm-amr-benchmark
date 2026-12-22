@@ -210,15 +210,25 @@ def figure3(outdir: Path):
 
     carb = {r["carbapenemase"]: (int(r["R"]), int(r["S"]))
             for r in read("meropenem_karbapenemaz.tsv")}
-    order = ["carbapenemase: strong (KPC/NDM/VIM/IMP)",
-             "carbapenemase: other, in the catalogue's carbapenem subclass",
-             "carbapenemase: OXA-48-like only",
-             "no carbapenemase; ESBL or AmpC present",
-             "no carbapenemase and no ESBL or AmpC"]
-    short = ["Strong carbapenemase\n(KPC/NDM/VIM/IMP)", "Other carbapenemase",
-             "OXA-48-like only", "ESBL or AmpC only", "Neither"]
-    stacked(axes[0], [(s, *carb[k]) for k, s in zip(order, short)],
-            "Meropenem", "Isolates")
+    # the carbapenem subclass holds porin truncations and PBP substitutions beside the
+    # enzymes; they are grouped with the non-carbapenemase rows, not with the enzymes.
+    # Both the current and the superseded row label are accepted so that the figure
+    # redraws either from the archived table or from a fresh mekanizma.py run.
+    order = [(["carbapenemase: strong (KPC/NDM/VIM/IMP)"],
+              "Strong carbapenemase\n(KPC/NDM/VIM/IMP)"),
+             (["carbapenemase: OXA-48-like only"], "OXA-48-like only"),
+             (["no carbapenemase; porin or PBP alteration reported",
+               "carbapenemase: other, in the catalogue's carbapenem subclass"],
+              "Porin or PBP alteration\nonly"),
+             (["no carbapenemase; ESBL or AmpC present"], "ESBL or AmpC only"),
+             (["no carbapenemase and no ESBL or AmpC"], "Neither")]
+    rows = []
+    for keys, label in order:
+        hit = next((carb[k] for k in keys if k in carb), None)
+        if hit is None:
+            raise SystemExit(f"no row in the table for {keys}")
+        rows.append((label, *hit))
+    stacked(axes[0], rows, "Meropenem", "Isolates")
     panel_letter(axes[0], "a")
 
     folate = {r["folate"]: (int(r["R"]), int(r["S"]))

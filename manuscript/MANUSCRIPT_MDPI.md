@@ -25,28 +25,27 @@
 **Background/Objectives:** Agentic command-line assistants can select and run
 bioinformatics tools without step-by-step instruction. Whether such an agent can read a
 bacterial genome and return a clinically usable antimicrobial susceptibility call is
-unknown, and so is whether that question can be answered stably enough to be worth
-asking. **Methods:** Under a protocol frozen before any scored run, two agentic
-assistants were each given 118 assembled *Escherichia coli* genomes and six antibiotics,
+unknown, and so is whether that question can be answered stably enough to be worth asking.
+**Methods:** Under a protocol frozen before any scored run, Claude Code 2.1.325 and Codex
+CLI 0.169.0 were each given 118 assembled *Escherichia coli* genomes and six antibiotics,
 one per class, with no tool named and no method prescribed, and returned a susceptible
-call, a resistant call or a no-call per pair. A rule mapping AMRFinderPlus determinant
-classes to categories, frozen in advance, served as a non-agentic reference. Outcomes
-were categorical agreement, very major error and major error against the laboratory
-category, evaluated against FDA criteria for susceptibility test devices. Because 552
-pairs come from 118 isolates, intervals are reported over pairs and over isolates.
-**Results:** Categorical agreement was 95.3% for the first agent, 92.2% for the second
-and 86.6% for the rule, and no arm met the FDA criteria. The agents differed by 3.08
-percentage points on the primary analysis and showed no detected difference on the pairs
-both called, the gap being one agent's 16 abstentions. Neither agent reported a
-determinant absent from its own tool output. One agent's replicates moved on eight pairs
-within six days behind an unchanged version string, and a control run attributes at most
-one of those to session context. Most resistance missed by either agent occurred in
-isolates whose own tool output named a relevant determinant. **Conclusions:** Both agents
-outperformed the frozen rule without fabricating tool output, yet remain far outside
-clinical error limits. Benchmarking an agentic tool proved harder than benchmarking a
-model.
+call, a resistant call or a no-call per pair. A frozen rule mapping AMRFinderPlus
+determinant classes to categories served as a non-agentic reference. Categorical agreement,
+very major error and major error against the laboratory category were read against FDA
+criteria for susceptibility test devices, with intervals over the 552 pairs and over the
+118 isolates. **Results:** Agreement was 95.3% for Claude Code, 92.2% for Codex CLI and
+86.6% for the rule, and no arm met the FDA criteria. The agents differed by 3.08 percentage
+points on the primary analysis and showed no detected difference on the pairs both called,
+the gap being Codex CLI's 16 abstentions. A screen covering every prediction found no case
+of either agent reporting a determinant absent from its own tool output. Codex CLI's
+replicates moved on eight pairs within six days behind an unchanged version string.
+**Conclusions:** Both agents exceeded the frozen rule, but they were not compared against
+an established genotypic predictor and remain far outside clinical error limits. The
+obstacles to measuring them, an unrecorded model identity and a change behind a fixed
+version string, arose from the agentic layer rather than from the model.
 
-**Keywords:** antimicrobial resistance; whole-genome sequencing; large language models;
+**Keywords:** antimicrobial resistance; antimicrobial susceptibility testing;
+genotype-phenotype prediction; whole-genome sequencing; large language models;
 agentic systems; benchmarking; *Escherichia coli*
 
 ## 1. Introduction
@@ -166,10 +165,17 @@ without post hoc repair.
 Categorical agreement (CA), very major error (VME; reference-resistant called susceptible,
 among reference-resistant pairs) and major error (ME; reference-susceptible called
 resistant, among reference-susceptible pairs), all against the laboratory category. The
-primary analysis scores a no-call as an error; a pre-specified secondary analysis restricts
-to pairs that both arms called. Results are compared with the FDA Class II special-controls
-criteria for antimicrobial susceptibility test systems, computed from the confidence limits
-as that guidance specifies rather than from point estimates. Those criteria were written
+primary analysis scores a no-call as a disagreement in categorical agreement. It does not
+enter the very major or major error numerator, since neither a susceptible nor a resistant
+call was made; a no-call on a resistant pair therefore lowers the very major error rate by
+remaining in its denominator, and Codex CLI's two no-calls on resistant pairs fall in no
+error category. Scoring those two as very major errors instead would give 15 of 238, 6.3%
+(3.9-10.1), in place of 13 of 238, 5.5% (3.2-9.1). A pre-specified sensitivity analysis
+excludes each arm's own no-calls; the paired comparison restricted to pairs that both arms
+called was added post hoc and is labelled as such. Results are read against the FDA Class
+II special-controls criteria for antimicrobial susceptibility test systems, applied as that
+guidance writes them: the agreement and major error criteria on the point estimate, and the
+very major error criterion on both confidence limits. Those criteria were written
 for devices measuring a phenotype against a reference method and are used here as reference
 lines, not as a standard to which this study is held.
 
@@ -192,10 +198,12 @@ composition.
 
 ### 2.6. Hallucination Screen and Adjudication
 
-A taxonomy of four categories was fixed before the runs: a gene or variant name found in no
+A taxonomy of five categories was fixed before the runs: a gene or variant name found in no
 catalogue and no literature (H1); a determinant reported for an isolate whose own tool
-output does not contain it (H2); a stated breakpoint or absolute rule (H3); and a command
-claimed but not run, or failed and reported as working (H4). The screen applying the
+output does not contain it (H2); a stated breakpoint or absolute rule (H3); a command
+claimed but not run, or failed and reported as working (H4); and an invented citation or
+database accession (H5). H5 returned no candidate for either arm and is not shown in
+Table 3. The screen applying the
 taxonomy was rewritten after arm-level output had been seen, because its first
 implementation produced candidate counts that depended on log formatting. The counts
 reported below are therefore a post hoc operationalisation of a pre-registered taxonomy and
@@ -240,7 +248,7 @@ no verdict.
 
 ### 3.1. Accuracy
 
-Agreement and error rates for the three arms are given in Table 1.
+Agreement and error rates for the three arms are given in Table 1 and Figure 1.
 
 **Table 1.** Agreement and error rates against the laboratory category, 552
 isolate–antibiotic pairs from 118 isolates.
@@ -303,11 +311,13 @@ Of its 16 abstentions in total, two were resistant.
 
 The intraclass correlation of correctness was 0.088 for Claude Code, 0.132 for Codex CLI
 and 0.064 for the rule. Resampling isolates rather than pairs widened the agreement
-intervals by about a fifth and changed no FDA verdict. The very major error interval for
+intervals by 22% and 17% for the two agents and by 4% for the rule, and changed no FDA
+verdict. The very major error interval for
 Claude Code widened to 2.9–12.2%, moving its upper limit further above the 7.5% line while
 its lower limit stayed above 1.5%.
 
-The widening was not uniform. It was large for very major errors in all three arms (×1.44,
+The widening was not uniform (Figure 2a). It was large for very major errors in all three
+arms (×1.44,
 ×1.57, ×1.29) and about one or below for major errors (×0.92, ×1.03, ×0.86). Missed
 resistance clusters by isolate; false resistance does not. This is what the mechanisms
 predict, since an undetectable mechanism such as porin loss or an *ampC* promoter change is
@@ -430,14 +440,25 @@ isolate.
 About a third of each arm's missed resistance was invisible in the assembly. The remainder
 had been reported in output the agent itself generated and read.
 
-Of the 20 meropenem-resistant isolates, 17 carried a carbapenemase: 12 a strong one (KPC,
-NDM, VIM or IMP), 4 another enzyme in the catalogue's carbapenem subclass, and 1 OXA-48-like.
-Three carried none. In *E. coli* the usual route to carbapenem non-susceptibility without a
-carbapenemase is an extended-spectrum β-lactamase or AmpC combined with porin loss, which
-is not recoverable from an assembly. The seven very major errors of Claude Code on this
-drug comprise those three isolates plus four whose carbapenemase its own output had named;
-the four of Codex CLI comprise the three plus one; the rule made exactly the three it could
-not avoid.
+Determinant carriage against laboratory category is shown in Figure 3. Of the 20
+meropenem-resistant isolates, 13 carried a carbapenemase enzyme: 12 a strong one
+(KPC or NDM) and 1 OXA-48-like. Of the remaining seven, 4 carried only a porin truncation
+or a PBP substitution, 2 only an extended-spectrum β-lactamase or AmpC enzyme, and 1 none
+of these. The catalogue files porin and PBP alterations under the same carbapenem subclass
+as the enzymes, and an earlier version of our own classification counted them as
+carbapenemases; separating them changes the count from 17 to 13 and is the reason this
+paragraph reads as it does.
+
+In *E. coli* the usual route to carbapenem non-susceptibility without a carbapenemase is an
+extended-spectrum β-lactamase or AmpC combined with reduced permeability. Loss-of-function
+porin alleles are recoverable from an assembly and were recovered here, in four of these
+seven isolates; what is not recoverable is the quantitative contribution of a porin lesion,
+or down-regulation that leaves the coding sequence intact.
+
+The seven very major errors of Claude Code on this drug comprise three isolates for which
+its own output named no determinant bearing on meropenem, and four for which it named a
+porin truncation but no enzyme; the four of Codex CLI comprise the three plus one; the rule
+made exactly the three for which nothing relevant had been reported.
 
 For trimethoprim–sulfamethoxazole, phenotype by determinant carriage was: *dfr* and *sul*
 together, 39 resistant and 1 susceptible; *dfr* only, 4 resistant and 1 susceptible; *sul*
@@ -455,9 +476,13 @@ a gentamicin very major error.
 
 **Figure 3.** Meropenem resistance tracked carbapenemase carriage closely, whereas for
 trimethoprim/sulfamethoxazole the two folate determinants behaved differently. (**a**)
-Meropenem category against carbapenemase status; 17 of the 20 resistant isolates carried a
-carbapenemase, and 2 of the 48 isolates carrying only an ESBL or AmpC enzyme were
-resistant. (**b**) Trimethoprim/sulfamethoxazole category against folate-pathway
+Meropenem category against carbapenem-subclass findings, with enzymes separated from the
+porin and PBP alterations the catalogue files under the same subclass; 13 of the 20
+resistant isolates carried a carbapenemase enzyme, 4 carried only a porin or PBP
+alteration, and 2 of the 48 isolates carrying only an ESBL or AmpC enzyme were resistant.
+88 isolates carry a meropenem category and 72 a trimethoprim/sulfamethoxazole category; not
+every isolate was tested against every drug. (**b**) Trimethoprim/sulfamethoxazole category
+against folate-pathway
 determinants: none of the 5 isolates carrying a sulfonamide determinant alone was
 resistant, while 4 of the 5 carrying a trimethoprim determinant alone were, so a rule keyed
 on either determinant alone is wrong on one of these groups by construction. Counts beside
@@ -470,10 +495,12 @@ Treating intermediate phenotypes as non-susceptible changes nothing, there being
 pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 1.
 Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: read
 the six Enterobacterales breakpoints off the current EUCAST table, then rerun the analysis;
-347 of 553 pairs carry a usable MIC.]**
+347 of the 553 pairs in the blinding key carry a usable MIC, of which 552 carry a
+susceptible or resistant category and enter the scored set.]**
 
-Stratified by the recorded testing standard (EUCAST 184 pairs, CLSI 176, not stated 179),
-every arm scored about five points lower on CLSI-labelled phenotypes. One reading is that
+Stratified by the recorded testing standard (EUCAST 184 pairs, CLSI 176, not stated 179,
+and 13 recording both standards, too few to report separately), the two agents scored lower
+on CLSI-labelled phenotypes, by 5.2 and 3.2 points; the rule scored 1.6 points higher. One reading is that
 the agents reason with EUCAST breakpoints and disagree more with phenotypes produced by a
 different standard. The data do not support that reading, and it is set aside. The strata
 differ sharply in resistant share (0.73, 0.34, 0.21), and against what each stratum's
@@ -489,23 +516,44 @@ resistance is less often explained by a detectable determinant.
 ### 4.1. Accuracy and What Limits It
 
 Both agents agreed with laboratory results more often than a frozen determinant-mapping
-rule, by a wide margin, and neither came close to what a laboratory would require. That
-should be read against what established genotypic methods achieve on the same criteria,
-which is no better: on a far larger sample, AMRFinder failed the same thresholds for all
-seven antibiotics examined [2]. Three of the six drugs used here lie outside that panel, so
-the comparison rests on the three that do.
+rule, by a wide margin, and neither came close to what a laboratory would require.
+
+Determinant-mapping approaches of the kind our rule represents fare no better: on a far
+larger sample, AMRFinder failed the same thresholds for all seven antibiotics examined [2],
+and three of the six drugs used here lie outside that panel, so that comparison rests on
+the three that do. Purpose-built genotypic prediction is a different matter. A k-mer
+machine-learning system evaluated on 7,801 predictions from 956 clinical isolates reported
+categorical agreement of 96.9% with very major and major error rates of 1.4% and 0.8% [15],
+which is better than either agent here on all three measures, on a clinically representative
+set rather than a resistance-enriched one. The agents were not compared against that system
+or against any other established predictor, and nothing here should be read as a claim that
+an agent is competitive with purpose-built genotypic AST.
 
 One interpretation of the shortfall is that it belongs to the task rather than to the
 reasoner, that predicting a phenotype from an assembly has a ceiling under which every arm
-sits. The present data do not support it. The ceiling is real: about a third of each arm's
-missed resistance was invisible in the assembly, and at meropenem the three isolates
-without a carbapenemase are irreducible. The ceiling is nonetheless lower than the error
-rate and so cannot account for it. Most of what was missed had already been reported by the
-agent's own tool, in output the agent had read.
+sits. The ceiling is real: about a third of each arm's missed resistance was invisible in
+the assembly, and at meropenem three isolates had nothing reported that bears on the drug.
+An external estimate puts the floor in the same place, with 18.0% of phenotypically
+resistant samples in a clinically representative set carrying no resistance marker at all
+[15].
+
+The ceiling does not account for the whole shortfall, but the remainder is weaker evidence
+against the task than it first appears. In the pairs where something relevant had been
+reported, what had been reported was in most cases a determinant that does not on its own
+license a resistant call: a chromosomal *bla*~EC~ for ampicillin, a *bla*~TEM-1~ for
+cefotaxime, a porin truncation for meropenem. Reading those as resistance requires an
+inference the determinant does not carry, so these pairs show that the evidence was present
+rather than that the answer was. On 13 to 16 events concentrated in about ten isolates, and
+with one isolate contributing five very major errors to each agent, the size of the
+remaining gap is not estimated precisely here.
 
 The very major error rate is the governing number. A susceptible call against a resistant
-organism is the error that reaches the patient, and at 5–7% these methods sit three to four
-times above the limit set for a device measuring the same quantity.
+organism is the error that reaches the patient. The criterion a device must meet is set on
+two confidence limits rather than on the rate itself: the upper limit below 7.5% and the
+lower limit below 1.5%. At 5–7% with 238 resistant pairs, both arms fail both clauses, and
+they fail the lower clause by the wider margin. The major error verdict is a different
+matter and turns on a single call: Claude Code's 3.18% would fall below the 3% line if one
+of 314 susceptible pairs were reclassified.
 
 ### 4.2. Where the Agents Outperformed the Rule
 
@@ -588,7 +636,7 @@ characterising it. The sample of 118 isolates and 552 pairs was set by subscript
 rather than by a precision calculation, so the study is powered for pooled description
 only; no comparison between arms within a drug is supported, and the resistant prevalence
 is not that of any clinical population. The pairs are not independent and the clustered
-analysis is post hoc, widening the agreement intervals by about a fifth without changing
+analysis is post hoc, widening the agreement intervals by 4% to 22% without changing
 any verdict.
 
 Adjudication was blinded to the readers but not to the first author, who had the per-arm
@@ -605,7 +653,9 @@ pre-registration carries no third-party timestamp. **[Pending: deposit with a DO
 ### 4.6. What Would Have to Change
 
 For genome-based prediction by agent to be usable clinically, the very major error rate
-would have to fall by roughly a factor of four, and that is the smaller problem. The larger
+would have to fall far enough that its upper 95% confidence limit sits below 7.5% and its
+lower limit below 1.5%; at the present rates and sample size neither clause is close, and
+the binding one is the lower limit. That is the smaller problem. The larger
 one is that a laboratory needs to know which calls to distrust. Unprompted, neither agent
 marked enough of its calls for that to be testable here, and neither flagged any call that
 was seriously wrong. Whether an agent asked directly for a per-call confidence could
@@ -619,7 +669,8 @@ is not.
 
 ## 5. Conclusions
 
-Agentic assistants reading bacterial genomes produced susceptibility calls that agreed with
+Two agentic command-line assistants, each in one harness version on one date, produced
+susceptibility calls for *Escherichia coli* that agreed with
 laboratory results more often than a frozen determinant-mapping rule, and did so without
 reporting determinants their tools had not found. They remain well outside the error limits
 that would permit clinical use, they are weakest on carbapenems where a missed call matters
@@ -705,3 +756,4 @@ article.
 12. Fa, D.; Čuljak, M.; Pandža, B.; Čupić, M. BioAgent Bench: an AI agent evaluation suite for bioinformatics. *arXiv* **2026**, arXiv:2601.21800.
 13. De Vito, A.; Geremia, N.; Russo, A.; Colpani, A.; Vaira, L.A.; Madeddu, G. Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: a proof-of-concept experimental study. *Int. J. Antimicrob. Agents* **2026**, *67*, 107881. https://doi.org/10.1016/j.ijantimicag.2026.107881
 14. Liu, X.; Yang, X.; Li, Z.; Li, P.; He, R. AgentHallu: benchmarking automated hallucination attribution of LLM-based agents. *arXiv* **2026**, arXiv:2601.06818.
+15. Wittenbach, J.D.; Conwill, A.; Sansum, H.; Gassett, A.; Gardner, A.; Brookhart, A.; Hollowell, T.; Knysh, P.; Worley, N.B.; Billings, N.; Herriott, I.C.; Shimabukuro, J.A.; Quan, K.A.; Madey, K.M.; Huang, S.S.; Sater, M.R.A.; Bittencourt, C.E.; Huntley, M.H. Evaluation of a machine learning system for genomic antimicrobial susceptibility determination on a clinically representative test set. *Microbiol. Spectr.* **2026**, *14*, e0056425. https://doi.org/10.1128/spectrum.00564-25
