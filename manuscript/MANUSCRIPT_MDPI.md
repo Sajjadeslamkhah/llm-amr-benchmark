@@ -2,7 +2,7 @@
 
 # Agentic Command-Line Assistants Predicting Antimicrobial Susceptibility from *Escherichia coli* Genomes: Accuracy, Drift Within Six Days, and the Difficulty of Measuring Either
 
-**Sajjad Eslamkhah <sup>1,2,\*</sup>, Hakan Gülmez <sup>3</sup> and Neslihan Taşkale Karatuğ <sup>3</sup>**
+**Sajjad Eslamkhah <sup>1,2,\*</sup>, Hakan Gülmez <sup>3</sup> and Neslihan Taşkale Karatuğ <sup>1</sup>**
 
 <sup>1</sup> Advanced Technology Application and Research Center (BAMER), Biruni University, Istanbul, Türkiye
 
