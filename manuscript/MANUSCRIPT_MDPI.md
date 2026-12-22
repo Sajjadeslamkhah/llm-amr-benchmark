@@ -808,7 +808,9 @@ responsibility for the content of this article. No AI tool is listed as an autho
 
 The authors declare no conflict of interest. No vendor of any evaluated product funded,
 commissioned or reviewed this study, and the runs were performed on the first author's own
-consumer subscriptions, which set the sample size through their rate limits. Two matters are
+consumer subscriptions, which set the sample size through their rate limits. Both vendors'
+consumer terms of service were read on 23 December 2026 and neither restricts the
+publication of evaluation results. Two matters are
 stated here because a reader could otherwise meet them first in the Methods: H.G. and
 N.T.K., who adjudicated the candidates returned by this study's own screen, are authors of
 this manuscript and so are not independent of the author group, and the assistant used to
