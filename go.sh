@@ -192,7 +192,9 @@ case "${1:-}" in
     # Ayni analiz, yalnizca her kolun cagri yaptigi ciftlerde: makalenin
     # calls-made-only karsilastirmasinin eslesmis farki ve izolat araligi.
     shift
-    "$0" kumelenme --calls-only "$@"
+    # bash "$0", not "$0": invoked as `bash go.sh ...` the script is not on PATH and
+    # not executable, so calling it by its own name fails with "command not found".
+    bash "$0" kumelenme --calls-only "$@"
     ;;
   h3tekrar)
     # Yalnizca H3 satirlari, baglam sutunuyla, iki okuyucuya yeniden gonderilmek uzere.
