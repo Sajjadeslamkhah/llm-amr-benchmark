@@ -375,16 +375,21 @@ isolate–antibiotic pairs from 118 isolates.
 | Arm | Analysis | CA (95% CI) | VME (95% CI) | ME (95% CI) | No-calls |
 |---|---|---|---|---|---|
 | Claude Code | primary | 95.3 (93.2–96.8) | 6.7 (4.2–10.6) | 3.2 (1.7–5.8) | 0 |
+| Claude Code | calls made only | 95.3 (93.2–96.8) | 6.8 (4.2–10.7) | 3.0 (1.6–5.6) | — |
 | Codex CLI | primary | 92.2 (89.7–94.2) | 5.5 (3.2–9.1) | 4.5 (2.7–7.3) | 16 |
 | Codex CLI | calls made only | 95.0 (92.8–96.5) | 5.5 (3.2–9.2) | 4.7 (2.8–7.7) | — |
 | Frozen rule | primary | 86.6 (83.5–89.2) | 5.5 (3.2–9.1) | 19.4 (15.4–24.2) | 0 |
+| Frozen rule | calls made only | 88.8 (85.9–91.2) | 4.7 (2.6–8.2) | 16.3 (12.6–20.9) | — |
 
 CA, categorical agreement; VME, very major error (laboratory-resistant called
 susceptible, among laboratory-resistant pairs); ME, major error (laboratory-susceptible
-called resistant, among laboratory-susceptible pairs). All values are percentages. Claude
-Code called every pair it was given and never abstained, so its primary and
-calls-made-only rows are identical. The calls-made-only row for Codex CLI is computed over
-236 resistant and 300 susceptible pairs.
+called resistant, among laboratory-susceptible pairs). All values are percentages. The
+calls-made-only rows are computed over the 536 pairs every arm called, 236 resistant and
+300 susceptible, from 115 isolates. Claude Code and the frozen rule abstained on no pair,
+so their calls-made-only rows differ from their primary rows only because the 16 pairs
+Codex CLI left uncalled are dropped from the denominator for every arm. The frozen rule's
+agreement rises by 2.2 points once they are removed and Claude Code's does not move, so
+the rule was performing below its own average on the pairs Codex CLI declined to call.
 
 ![Agreement and error rates by arm](results/figures/figure2.png)
 
@@ -419,9 +424,11 @@ On the pre-registered primary analysis Claude Code exceeded Codex CLI by 3.08 pe
 points (isolate bootstrap 1.44 to 4.96), with p = 0.0005 by exact McNemar and p = 0.00055
 by the isolate-level sign-flip test. The 23 discordant pairs came from 21 distinct isolates,
 leaving almost no clustering to correct for. On the 536 pairs both arms called, no
-difference was detected (p = 0.73). The gap is accounted for by the 16 abstentions of Codex
-CLI, which the primary analysis scores as errors. **[Pending: the calls-made-only
-comparison needs its paired difference and isolate-level interval.]**
+difference was detected: the paired difference is 0.37 percentage points in Claude Code's
+favour, with an isolate bootstrap interval of -0.57 to +1.47, on 8 discordant pairs from 8
+distinct isolates, exact McNemar p = 0.73 and isolate-level sign test p = 0.73. The gap is
+accounted for by the 16 abstentions of Codex CLI, which the primary analysis scores as
+errors.
 
 Both agents exceeded the frozen rule by margins that no analysis choice affects. Claude
 Code exceeded it by 8.70 percentage points (95% isolate interval 5.85 to 11.53), on 68
@@ -636,7 +643,10 @@ the laboratory results from BV-BRC.
 ### 3.8. Sensitivity Analyses
 
 Treating intermediate phenotypes as non-susceptible changes nothing, there being one such
-pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 3.
+pair in the scored set. Excluding no-calls gives the calls-made-only rows of Table 3, on
+which the two agents are 0.37 points apart (isolate bootstrap -0.57 to +1.47) and both
+still exceed the frozen rule, Claude Code by 6.53 points (3.83 to 9.27) and Codex CLI by
+6.16 points (3.60 to 8.71).
 Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: the
 six Enterobacterales breakpoints of EUCAST v 16.1 are in place and the analysis awaits its
 run; 347 of the 553 pairs carrying any laboratory category have a usable MIC; 552 of those
