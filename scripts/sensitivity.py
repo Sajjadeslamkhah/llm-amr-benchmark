@@ -72,7 +72,10 @@ def read_breakpoints(path: Path) -> dict[str, dict[str, float]]:
         try:
             s_le, r_gt = float(cells[1]), float(cells[2])
         except (IndexError, ValueError):
-            continue
+            # Skipping the row would drop that agent from the reinterpretation without
+            # saying so, which reads in the results as "the MIC changed nothing for it".
+            sys.exit(f"{path}: {name} has no usable s_le and r_gt; "
+                     "fill every row from the EUCAST table before using it")
         out[name] = {"s_le": s_le, "r_gt": r_gt}
     if not version.get("table_version") or not version.get("table_date"):
         sys.exit(f"{path}: fill in table_version and table_date before using it")
