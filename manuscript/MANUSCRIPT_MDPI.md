@@ -637,10 +637,10 @@ the laboratory results from BV-BRC.
 
 Treating intermediate phenotypes as non-susceptible changes nothing, there being one such
 pair in the scored set. Excluding no-calls gives the calls-made-only row of Table 3.
-Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: read
-the six Enterobacterales breakpoints off the current EUCAST table, then rerun the analysis;
-347 of the 553 pairs carrying any laboratory category have a usable MIC; 552 of those 553
-are susceptible or resistant and enter the scored set, the remaining one being
+Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: the
+six Enterobacterales breakpoints of EUCAST v 16.1 are in place and the analysis awaits its
+run; 347 of the 553 pairs carrying any laboratory category have a usable MIC; 552 of those
+553 are susceptible or resistant and enter the scored set, the remaining one being
 intermediate.]**
 
 Stratified by the recorded testing standard (EUCAST 184 pairs, CLSI 176, not stated 179,
