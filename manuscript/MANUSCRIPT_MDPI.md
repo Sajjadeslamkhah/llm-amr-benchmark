@@ -325,6 +325,17 @@ Proportions are reported with Wilson 95% confidence intervals. Pairwise comparis
 arms use paired isolate–antibiotic correctness with McNemar's exact test and Holm
 correction.
 
+Three sensitivity analyses were pre-specified: intermediate phenotypes treated as
+non-susceptible, no-calls excluded, and phenotypes reinterpreted from the recorded minimum
+inhibitory concentrations. The reinterpretation reads the six Enterobacterales breakpoints
+from EUCAST breakpoint table v 16.1, valid from 2026-06-24, and they are recorded with the
+analysis code. EUCAST prints the gentamicin breakpoint for systemic infections in brackets,
+which marks a breakpoint used to separate isolates with and without a phenotypically
+detectable resistance mechanism rather than an ordinary clinical breakpoint. It does not
+move the cut-off here: the same sheet gives 2 mg/L unbracketed for infections originating
+from the urinary tract, so a measured concentration is categorised identically whichever
+row is read.
+
 The pairs are not independent: 552 pairs come from 118 isolates, a mean of 4.68 each, and
 an isolate's mechanisms act across several drugs at once. Each Wilson interval is therefore
 accompanied by a percentile interval obtained by resampling isolates with replacement (2000
