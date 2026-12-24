@@ -1,0 +1,39 @@
+# EUCAST clinical breakpoints for Enterobacterales, read cell by cell from the official
+# workbook v_16.1_Breakpoint_Tables.xlsx, sheet "Enterobacterales", columns B (MIC S<=),
+# C (MIC R>) and D (MIC ATU). Not transcribed from memory and not read off a rendering of
+# the PDF: openpyxl read the cells. The row chosen for each agent is named below.
+#
+# Rows used, as printed in column A of that sheet:
+#   ampicillin      "Ampicillin iv" (note 1)
+#   cefotaxime      "Cefotaxime (indications other than meningitis)"
+#   ciprofloxacin   "Ciprofloxacin (indications other than meningitis)"
+#   gentamicin      "Gentamicin (systemic infections)" (note 1/A)
+#   meropenem       "Meropenem (indications other than meningitis)"
+#   trimethoprim/sulfamethoxazole
+#                   "Trimethoprim-sulfamethoxazole, Enterobacterales except Serratia spp."
+#                   (note 8)
+#
+# Two things the table qualifies, carried here so they are not lost:
+#   gentamicin  the cells read "(2)" for both S<= and R>. Breakpoints in brackets are
+#               EUCAST's way of distinguishing isolates without and with phenotypically
+#               detectable resistance mechanisms; note 1/A points to its guidance
+#               document. The numeral is entered unbracketed below because the file
+#               holds numbers, and the bracket is recorded in this header instead.
+#   trimethoprim/sulfamethoxazole
+#               note 8: the ratio is 1:19 and the breakpoint is expressed as the
+#               trimethoprim concentration. An MIC recorded as the combination's total
+#               concentration would not be comparable with it.
+#
+# ATU: only ciprofloxacin carries an MIC ATU in this sheet, printed as the single
+# concentration 0.5 rather than a band, so atu_lo and atu_hi are both 0.5. The ATU
+# columns are recorded for the protocol; sensitivity.py reads only s_le and r_gt.
+#
+# table_version	16.1
+# table_date	2026-06-24
+antibiotic	s_le	r_gt	atu_lo	atu_hi
+ampicillin	8	8
+cefotaxime	1	2
+ciprofloxacin	0.25	0.5	0.5	0.5
+gentamicin	2	2
+meropenem	2	8
+trimethoprim/sulfamethoxazole	0.5	0.5
