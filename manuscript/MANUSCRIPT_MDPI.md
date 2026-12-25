@@ -591,18 +591,23 @@ round reader 1 marked both Unclear and reader 2 marked both Rejected, so the rea
 differ on both, and each has moved from the position held in the first round. A coefficient
 computed on two items carries no information and none is reported for that round.
 
-What this leaves is narrow and worth stating plainly. No H3 row is confirmed as a
-hallucination by both readers, and none is rejected by both; after the instrument was
-repaired the two threshold claims are not adjudicable to agreement, one reader finding them
-not hallucinated and the other finding them not decidable. The screen's confirmed
-hallucination count therefore stands at zero for every code, with the H3 rows unresolved by
-disagreement rather than by a missing return. Both readers' sheets are in the project
-repository and the coefficient is computed from them by script rather than transcribed.
 Section 2.6 pre-specifies that disagreements are resolved by discussion between the
-readers. That discussion has not taken place for these two rows, and the disagreement is
-reported here unresolved rather than settled by the first author, who is not an
-adjudicator and whose own arm may have produced the rows. **[Pending: the readers'
-resolution of the two H3 rows, or a record that they could not reach one.]**
+readers, and that is what settled these. The two readers discussed the rows between
+themselves and reported a joint verdict of Rejected on both, so neither threshold claim is
+a confirmed hallucination. The screen's confirmed hallucination count is therefore zero
+for every code: four H1 candidates rejected by both readers independently, two H3
+candidates rejected by both readers after discussion, and no candidate at all under H2 or
+H4. The first author took no part in the resolution, being an author of the arms under
+evaluation rather than an adjudicator. Both readers' sheets, the resolution and its date
+are in the project repository, and the coefficient above is computed from the sheets by
+script rather than transcribed.
+
+The route to that zero is worth more than the zero. Four of the six candidates were
+settled independently and identically by both readers at the first reading. The other two
+took a repair to the instrument and then a conversation between the readers, and before
+that repair the two readers had reached opposite conclusions about them. A screen reported
+as returning no confirmed hallucination is reporting the end of that process, not a
+measurement that fell out of it.
 
 The agents did not use the available tooling identically. Claude Code ran 124 shell
 commands across its twelve batches and Codex CLI ran 325, both with an exit code recorded

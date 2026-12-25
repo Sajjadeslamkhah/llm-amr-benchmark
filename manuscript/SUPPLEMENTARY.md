@@ -192,6 +192,7 @@ been looked at; the freeze date is 15 November 2026.
 | 2026-12-23 | after | 10 | Porin and PBP alterations were counted as carbapenemases, in the manuscript, in Figure 3 and in the archived cross-tab. |
 | 2026-12-23 | after | 3, 10 | A fourth arm is added: ResFinder 4.0's own phenotype prediction. |
 | 2026-12-25 | after | 9 | Reader 1's returned sheets are located and filed, and Cohen's κ is computed; the two readers disagree on both H3 rows in both rounds. |
+| 2026-12-25 | after | 9 | The two readers resolved the H3 disagreement by discussion, as section 9 specifies, and their joint verdict is Rejected on both rows. |
 
 The entry dated 23 December 2026 that adds a fourth arm was written before any of that
 arm's output existed, including the decision that the arm would enter no pre-registered

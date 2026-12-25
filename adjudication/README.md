@@ -12,9 +12,15 @@ records why: the sheet sent to reader 1 was not retained, and nothing noticed.
 | `reader2_neslihan.tsv` | The same verdicts, extracted programmatically with `numbers-parser`, not transcribed by hand |
 | `reader2_neslihan_round2.numbers` | Reader 2's second pass over the two H3 rows, after the context column was added |
 | `reader2_neslihan_round2.tsv` | The same, extracted the same way |
+| `reader1_hakan_gulmez.tsv` | Reader 1's returned file for the first round, as received |
+| `reader1_hakan_gulmez_round2.tsv` | Reader 1's second pass over the two H3 rows, as received |
+| `resolution_h3.tsv` | The verdict the two readers reached together on the two H3 rows, with its source |
 
-Reader 1's returned file is still outstanding; only PDF reports have been received
-from that reader, and verdicts are not transcribed from a PDF by hand.
+Both of reader 1's files were returned by e-mail on 2026-11-26 and were located and
+filed on 2026-12-25; the first-round verdicts in them match what had been recorded from
+that reader's PDF reports. No verdict in this folder was transcribed by hand, and
+`scripts/kappa.py` computes the agreement from the files rather than from anything
+written here.
 
 ## Verdicts as they stand
 
