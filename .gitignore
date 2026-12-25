@@ -5,3 +5,29 @@ __pycache__/
 .pytest_cache/
 *.pyc
 data/summary/amrfinder_vocab.txt
+
+# Working output. The tracked copy of what the manuscript's numbers come from is
+# archive/, written by scripts/arsiv.py with a checksum manifest and a refusal list.
+# These two trees are where the runs actually write, they hold thousands of files
+# including whole genome copies inside each agent's workspace, and one `git add -A`
+# swept all of it in along with the adjudication key.
+/results/*
+/runs/*
+!/results/.gitkeep
+!/results/figures/
+!/runs/.gitkeep
+!/runs/amrfinderplus/VERSIONS.txt
+
+# The deposit is built from the repository and then has the reference phenotype table
+# and the blinding key copied into it. It must never go back into the repository.
+/deposit/
+
+# Nothing with "key" in the name is tracked, whatever directory it is in. arsiv.py
+# already refuses such a file; this is the same rule for git, so that an answer key
+# cannot reach a public repository through a staging directory or a stray copy.
+*key*.tsv
+!/archive/**/*monkey*.tsv
+
+# Scratch output from running the pipeline by hand
+/cikti_*.txt
+/kalan_isler.html
