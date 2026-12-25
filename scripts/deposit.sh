@@ -24,13 +24,29 @@ cd "$REPO"
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 
 echo "=== 1/5  Repository state"
-[ -z "$(git status --porcelain)" ] || die "the working tree has uncommitted changes; commit or stash them first"
-git fetch -q origin 2>/dev/null || true
-if [ -n "$(git log --oneline @{u}.. 2>/dev/null)" ]; then
-    die "there are commits that have not been pushed; a reader could not fetch this tree"
+# Only tracked changes matter: the zip is built with `git archive HEAD`, so a modified
+# tracked file would be archived in its committed state and the deposit would not be the
+# tree it claims to be.
+git diff --quiet HEAD -- || die "tracked files have uncommitted changes; commit or stash them first"
+
+# Untracked files are not archived. They are listed rather than ignored, because the one
+# that matters is the one the author meant to include and did not notice was never added.
+UNTRACKED="$(git ls-files --others --exclude-standard)"
+if [ -n "$UNTRACKED" ]; then
+    echo "    not in the zip, because git does not track them:"
+    printf '      %s\n' $UNTRACKED
 fi
-COMMIT="$(git rev-parse HEAD)"
-echo "    clean, pushed, at $COMMIT"
+
+# What a reader must be able to reconstruct is the content, not the commit. Merge commits
+# made locally while pushing was unavailable carry the same tree as origin, and that tree
+# is what the deposit contains, so the trees are compared rather than the commit ids.
+git fetch -q origin 2>/dev/null || echo "    (could not reach origin; comparing against the last fetch)"
+UPSTREAM="$(git rev-parse --abbrev-ref '@{u}' 2>/dev/null || echo origin/main)"
+if [ "$(git rev-parse HEAD^{tree})" != "$(git rev-parse "$UPSTREAM^{tree}")" ]; then
+    die "this tree differs from $UPSTREAM; push it first, or a reader could not fetch what is deposited"
+fi
+COMMIT="$(git rev-parse "$UPSTREAM")"
+echo "    tracked files clean, tree matches $UPSTREAM at $COMMIT"
 
 echo "=== 2/5  Archive manifest"
 python3 scripts/arsiv.py >/dev/null || die "arsiv.py reports the archive does not match its manifest"
