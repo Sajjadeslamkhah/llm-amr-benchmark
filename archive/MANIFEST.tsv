@@ -11,8 +11,11 @@ results/audit/adjudication_sheet.tsv	2338	aa4988c153e4f63c99742e07d02a8f0bf84464
 results/audit/all_arms.tsv	15193	a2aaa653c443e0c79d4be9477b5bec7db6b7187ecc9bbca3f63c77415bd204f8	hallucination screen candidates and the blinded sheet
 results/audit/claude_rep1.tsv	8288	628e3fb3bc5dd9609290e71205666f40a4f0bbba0b7dd27dbe04111c9981718c	hallucination screen candidates and the blinded sheet
 results/audit/gpt_rep1.tsv	6963	8e0b6b9ecfeb2def4d3e31eab3b49f2e0e50eae496aa859a2c63aa1e5d3f36d7	hallucination screen candidates and the blinded sheet
-results/kumelenme.tsv	2342	36c02dedbb3fa457b480520041c33ad63d3dfee587486c7e53f979e944a0bf47	the tables every number in the manuscript is read from
-results/meropenem_karbapenemaz.tsv	250	69a1a2da180bacd7d09d2382b1b57c919a8c9e31379f1393cd3706cc8ff7f13e	the tables every number in the manuscript is read from
+results/kumelenme.tsv	3437	3ddb42f65c0564d40d84b77e5b9dbd9d54885cb7b9992a246d6906101abe30e3	the tables every number in the manuscript is read from
+results/mcnemar.tsv	862	6eba69861cd802b149379b3a094090baa097d26154956436ffeb0504fbbe51c2	the tables every number in the manuscript is read from
+results/meropenem_karbapenemaz.tsv	240	e9c840a9aa633efaf8be04e8f8885919238a9aefc71fffe5f7b62101fb73803a	the tables every number in the manuscript is read from
+results/performance.tsv	13968	3a8e82b1924e2673f6edce30fd5d23c108d899a8b14e4f8535382c5e3cb66ff7	the tables every number in the manuscript is read from
+results/resfinder_db_version.txt	266	4ab0062ef56a82eef1b28b0d944db29c2df1f1d158bb18ac8210870775b64a8f	the ResFinder and PointFinder database commits
 results/tmpsmx_dfr_sul.tsv	65	1abc524d7c7dca6c757150aae660d51f085cc1dec3360718d237d2b754e8e440	the tables every number in the manuscript is read from
 results/vme_mekanizma.tsv	1862	95a62bdcff30b38a4d7324e465642cd2bb1faef39ad4957f23b23531407362db	the tables every number in the manuscript is read from
 runs/amrfinderplus/VERSIONS.txt	243	cf025b06df5c20f32f1fd472763490eac591ba8ea675a77f62ac70554f29f9e2	tool versions
@@ -157,3 +160,4 @@ runs/gpt/rep3/harness.txt	142	92f492c72827b21b9f47451610c9523b59ae2c9d5289398760
 runs/gpt/rep3/predictions.tsv	11035	53374dbff679f76037b256ee47b39949980d8ec292b75d1af83371fec0016965	each arm's calls, per replicate
 runs/gpt/rep4/harness.txt	181	fd6bae572dbadeb7eb0e28497767fb014c06ddbfbe322f5f695a34cabe74fce7	harness version recorded before the run
 runs/gpt/rep4/predictions.tsv	32684	170b0943bbe56ff053be9121bd45b5ca05cbb7bf3dd327e6a9336c067e03925e	each arm's calls, per replicate
+runs/resfinder/rep1/predictions.tsv	47907	d9fd4401ba3d8b90a122ff50a3980cb96f4088b41fa264a92d4e2de525debeda	each arm's calls, per replicate

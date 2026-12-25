@@ -1,0 +1,721 @@
+genome_id	antibiotic	prediction	evidence
+562.100145	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.100145	cefotaxime	S	No resistance
+562.100145	meropenem	S	No resistance
+562.100145	ciprofloxacin	S	No resistance
+562.100145	gentamicin	S	No resistance
+562.100145	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.100223	ampicillin	S	No resistance
+562.100223	cefotaxime	S	No resistance
+562.100223	meropenem	S	No resistance
+562.100223	ciprofloxacin	S	No resistance
+562.100223	gentamicin	S	No resistance
+562.100223	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.100271	ampicillin	S	No resistance
+562.100271	cefotaxime	S	No resistance
+562.100271	meropenem	S	No resistance
+562.100271	ciprofloxacin	S	No resistance
+562.100271	gentamicin	S	No resistance
+562.100271	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.100285	ampicillin	S	No resistance
+562.100285	cefotaxime	S	No resistance
+562.100285	meropenem	S	No resistance
+562.100285	ciprofloxacin	S	No resistance
+562.100285	gentamicin	S	No resistance
+562.100285	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.100546	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.100546	cefotaxime	S	No resistance
+562.100546	meropenem	S	No resistance
+562.100546	ciprofloxacin	S	No resistance
+562.100546	gentamicin	S	No resistance
+562.100546	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.100571	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.100571	cefotaxime	S	No resistance
+562.100571	meropenem	S	No resistance
+562.100571	ciprofloxacin	S	No resistance
+562.100571	gentamicin	S	No resistance
+562.100571	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.100590	ampicillin	R	Resistant; blaSHV-1 (blaSHV-1_AF148850), blaSHV-102 (blaSHV-102_EU024485), blaSHV-48 (blaSHV-48_AY263404)
+562.100590	cefotaxime	R	Resistant; blaSHV-102 (blaSHV-102_EU024485)
+562.100590	meropenem	S	No resistance
+562.100590	ciprofloxacin	S	No resistance
+562.100590	gentamicin	S	No resistance
+562.100590	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.100618	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.100618	cefotaxime	S	No resistance
+562.100618	meropenem	S	No resistance
+562.100618	ciprofloxacin	S	No resistance
+562.100618	gentamicin	S	No resistance
+562.100618	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.100672	ampicillin	S	No resistance
+562.100672	cefotaxime	S	No resistance
+562.100672	meropenem	S	No resistance
+562.100672	ciprofloxacin	S	No resistance
+562.100672	gentamicin	S	No resistance
+562.100672	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.100807	ampicillin	S	No resistance
+562.100807	cefotaxime	S	No resistance
+562.100807	meropenem	S	No resistance
+562.100807	ciprofloxacin	S	No resistance
+562.100807	gentamicin	S	No resistance
+562.100807	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.100869	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.100869	cefotaxime	S	No resistance
+562.100869	meropenem	S	No resistance
+562.100869	ciprofloxacin	R	Resistant
+562.100869	gentamicin	S	No resistance
+562.100869	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.100919	ampicillin	S	No resistance
+562.100919	cefotaxime	S	No resistance
+562.100919	meropenem	S	No resistance
+562.100919	ciprofloxacin	S	No resistance
+562.100919	gentamicin	S	No resistance
+562.100919	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.12959	ampicillin	R	Resistant; blaKPC-3 (blaKPC-3_HM769262), blaOXA-1 (blaOXA-1_HQ170510)
+562.12959	cefotaxime	R	Resistant; blaKPC-3 (blaKPC-3_HM769262)
+562.12959	meropenem	R	Resistant; blaKPC-3 (blaKPC-3_HM769262)
+562.12959	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.12959	gentamicin	S	No resistance
+562.12959	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.140848	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.140848	cefotaxime	S	No resistance
+562.140848	meropenem	S	No resistance
+562.140848	ciprofloxacin	R	Resistant
+562.140848	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.140848	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.140918	ampicillin	R	Resistant; blaCTX-M-27 (blaCTX-M-27_AY156923)
+562.140918	cefotaxime	R	Resistant; blaCTX-M-27 (blaCTX-M-27_AY156923)
+562.140918	meropenem	S	No resistance
+562.140918	ciprofloxacin	R	Resistant
+562.140918	gentamicin	S	No resistance
+562.140918	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.144212	ampicillin	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436), blaTEM-1B (blaTEM-1B_AY458016), blaNDM-5 (blaNDM-5_JN104597), blaOXA-1 (blaOXA-1_HQ170510)
+562.144212	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436), blaNDM-5 (blaNDM-5_JN104597)
+562.144212	meropenem	R	Resistant; blaNDM-5 (blaNDM-5_JN104597)
+562.144212	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.144212	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314), aac(3)-IV (aac(3)-IV_DQ241380)
+562.144212	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.144218	ampicillin	R	Resistant; blaNDM-1 (blaNDM-1_FN396876), blaCMY-42 (blaCMY-42_HM146927), blaTEM-1B (blaTEM-1B_AY458016)
+562.144218	cefotaxime	R	Resistant; blaNDM-1 (blaNDM-1_FN396876), blaCMY-42 (blaCMY-42_HM146927)
+562.144218	meropenem	R	Resistant; blaNDM-1 (blaNDM-1_FN396876)
+562.144218	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918), qnrB1 (qnrB1_DQ351241)
+562.144218	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.144218	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.144221	ampicillin	R	Resistant; blaKPC-2 (blaKPC-2_AY034847), blaTEM-1A (blaTEM-1A_HM749966), blaOXA-9 (blaOXA-9_KQ089875)
+562.144221	cefotaxime	R	Resistant; blaKPC-2 (blaKPC-2_AY034847)
+562.144221	meropenem	R	Resistant; blaKPC-2 (blaKPC-2_AY034847)
+562.144221	ciprofloxacin	S	No resistance
+562.144221	gentamicin	S	No resistance
+562.144221	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.144223	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaOXA-48 (blaOXA-48_AY236073)
+562.144223	cefotaxime	S	No resistance
+562.144223	meropenem	R	Resistant; blaOXA-48 (blaOXA-48_AY236073)
+562.144223	ciprofloxacin	S	No resistance
+562.144223	gentamicin	S	No resistance
+562.144223	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.144288	ampicillin	R	Resistant; blaOXA-48 (blaOXA-48_AY236073)
+562.144288	cefotaxime	S	No resistance
+562.144288	meropenem	R	Resistant; blaOXA-48 (blaOXA-48_AY236073)
+562.144288	ciprofloxacin	S	No resistance
+562.144288	gentamicin	S	No resistance
+562.144288	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.144304	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaNDM-5 (blaNDM-5_JN104597), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.144304	cefotaxime	R	Resistant; blaNDM-5 (blaNDM-5_JN104597), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.144304	meropenem	R	Resistant; blaNDM-5 (blaNDM-5_JN104597)
+562.144304	ciprofloxacin	R	Resistant
+562.144304	gentamicin	R	Resistant; rmtB (rmtB_AB103506)
+562.144304	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.144924	ampicillin	R	Resistant; blaNDM-5 (blaNDM-5_JN104597), blaTEM-206 (blaTEM-206_KC783461), blaTEM-141 (blaTEM-141_AY956335), blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.144924	cefotaxime	R	Resistant; blaNDM-5 (blaNDM-5_JN104597), blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.144924	meropenem	R	Resistant; blaNDM-5 (blaNDM-5_JN104597)
+562.144924	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.144924	gentamicin	R	Resistant; rmtB (rmtB_AB103506)
+562.144924	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.145414	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCMY-2 (blaCMY-2_X91840)
+562.145414	cefotaxime	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.145414	meropenem	S	No resistance
+562.145414	ciprofloxacin	S	No resistance
+562.145414	gentamicin	R	Resistant; aac(3)-VIa (aac(3)-VIa_NC_009838)
+562.145414	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.145818	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.145818	cefotaxime	S	No resistance
+562.145818	meropenem	S	No resistance
+562.145818	ciprofloxacin	R	Resistant
+562.145818	gentamicin	S	No resistance
+562.145818	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.16325	ampicillin	R	Resistant; blaKPC-3 (blaKPC-3_HM769262), blaTEM-1A (blaTEM-1A_HM749966), blaOXA-9 (blaOXA-9_KQ089875), blaTEM-1B (blaTEM-1B_AY458016)
+562.16325	cefotaxime	R	Resistant; blaKPC-3 (blaKPC-3_HM769262)
+562.16325	meropenem	R	Resistant; blaKPC-3 (blaKPC-3_HM769262)
+562.16325	ciprofloxacin	S	No resistance
+562.16325	gentamicin	S	No resistance
+562.16325	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.17721	ampicillin	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436), blaTEM-1A (blaTEM-1A_HM749966), blaOXA-9 (blaOXA-9_KQ089875), blaNDM-6 (blaNDM-6_JN967644), blaCMY-42 (blaCMY-42_HM146927), blaOXA-1 (blaOXA-1_HQ170510)
+562.17721	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436), blaNDM-6 (blaNDM-6_JN967644), blaCMY-42 (blaCMY-42_HM146927)
+562.17721	meropenem	R	Resistant; blaNDM-6 (blaNDM-6_JN967644)
+562.17721	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918), qnrS1 (qnrS1_AB187515)
+562.17721	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.17721	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191499	ampicillin	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.191499	cefotaxime	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.191499	meropenem	S	No resistance
+562.191499	ciprofloxacin	R	Resistant
+562.191499	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.191499	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: No resistance)
+562.191513	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.191513	cefotaxime	S	No resistance
+562.191513	meropenem	S	No resistance
+562.191513	ciprofloxacin	R	Resistant
+562.191513	gentamicin	S	No resistance
+562.191513	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191671	ampicillin	R	Resistant; blaOXA-10 (blaOXA-10_J03427), blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.191671	cefotaxime	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.191671	meropenem	S	No resistance
+562.191671	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.191671	gentamicin	S	No resistance
+562.191671	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: No resistance)
+562.191696	ampicillin	R	Resistant; blaOXA-10 (blaOXA-10_J03427), blaTEM-1B (blaTEM-1B_AY458016)
+562.191696	cefotaxime	S	No resistance
+562.191696	meropenem	S	No resistance
+562.191696	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.191696	gentamicin	S	No resistance
+562.191696	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191708	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCMY-2 (blaCMY-2_X91840)
+562.191708	cefotaxime	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.191708	meropenem	S	No resistance
+562.191708	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.191708	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.191708	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191711	ampicillin	R	Resistant; blaNDM-5 (blaNDM-5_JN104597), blaCTX-M-14 (blaCTX-M-14_AF252622), blaTEM-1B (blaTEM-1B_AY458016)
+562.191711	cefotaxime	R	Resistant; blaNDM-5 (blaNDM-5_JN104597), blaCTX-M-14 (blaCTX-M-14_AF252622)
+562.191711	meropenem	R	Resistant; blaNDM-5 (blaNDM-5_JN104597)
+562.191711	ciprofloxacin	R	Resistant
+562.191711	gentamicin	R	Resistant; aac(3)-IV (aac(3)-IV_DQ241380)
+562.191711	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191721	ampicillin	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789), blaTEM-135 (blaTEM-135_GQ896333)
+562.191721	cefotaxime	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.191721	meropenem	S	No resistance
+562.191721	ciprofloxacin	R	Resistant
+562.191721	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.191721	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191737	ampicillin	R	Resistant; blaCTX-M-65 (blaCTX-M-65_EF418608)
+562.191737	cefotaxime	R	Resistant; blaCTX-M-65 (blaCTX-M-65_EF418608)
+562.191737	meropenem	S	No resistance
+562.191737	ciprofloxacin	R	Resistant; OqxB (OqxB_EU370913), OqxA (OqxA_EU370913)
+562.191737	gentamicin	R	Resistant; aac(3)-IV (aac(3)-IV_DQ241380)
+562.191737	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191848	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-14 (blaCTX-M-14_AF252622)
+562.191848	cefotaxime	R	Resistant; blaCTX-M-14 (blaCTX-M-14_AF252622)
+562.191848	meropenem	S	No resistance
+562.191848	ciprofloxacin	R	Resistant
+562.191848	gentamicin	R	Resistant; aac(3)-IV (aac(3)-IV_DQ241380)
+562.191848	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.191894	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.191894	cefotaxime	S	No resistance
+562.191894	meropenem	S	No resistance
+562.191894	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.191894	gentamicin	R	Resistant; aac(3)-IV (aac(3)-IV_DQ241380)
+562.191894	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: No resistance)
+562.191903	ampicillin	S	No resistance
+562.191903	cefotaxime	S	No resistance
+562.191903	meropenem	S	No resistance
+562.191903	ciprofloxacin	S	No resistance
+562.191903	gentamicin	S	No resistance
+562.191903	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.191950	ampicillin	R	Resistant; blaCTX-M-65 (blaCTX-M-65_EF418608)
+562.191950	cefotaxime	R	Resistant; blaCTX-M-65 (blaCTX-M-65_EF418608)
+562.191950	meropenem	S	No resistance
+562.191950	ciprofloxacin	R	Resistant
+562.191950	gentamicin	R	Resistant; aac(3)-IV (aac(3)-IV_DQ241380)
+562.191950	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.192249	ampicillin	R	Resistant; blaKPC-3 (blaKPC-3_HM769262), blaTEM-1B (blaTEM-1B_AY458016)
+562.192249	cefotaxime	R	Resistant; blaKPC-3 (blaKPC-3_HM769262)
+562.192249	meropenem	R	Resistant; blaKPC-3 (blaKPC-3_HM769262)
+562.192249	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.192249	gentamicin	S	No resistance
+562.192249	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: No resistance)
+562.192250	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaCMY-42 (blaCMY-42_HM146927), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.192250	cefotaxime	R	Resistant; blaCMY-42 (blaCMY-42_HM146927), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.192250	meropenem	S	No resistance
+562.192250	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.192250	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.192250	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.192262	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-15 (blaCTX-M-15_AY044436), blaCTX-M-194 (blaCTX-M-194_KY563767), blaCTX-M-186 (blaCTX-M-186_KX446939), blaCTX-M-163 (blaCTX-M-163_KP681698)
+562.192262	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436), blaCTX-M-194 (blaCTX-M-194_KY563767), blaCTX-M-186 (blaCTX-M-186_KX446939), blaCTX-M-163 (blaCTX-M-163_KP681698)
+562.192262	meropenem	S	No resistance
+562.192262	ciprofloxacin	R	Resistant
+562.192262	gentamicin	S	No resistance
+562.192262	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.22527	ampicillin	R	Resistant; blaTEM-1A (blaTEM-1A_HM749966)
+562.22527	cefotaxime	S	No resistance
+562.22527	meropenem	S	No resistance
+562.22527	ciprofloxacin	R	Resistant
+562.22527	gentamicin	S	No resistance
+562.22527	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.22595	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.22595	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.22595	meropenem	S	No resistance
+562.22595	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.22595	gentamicin	S	No resistance
+562.22595	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.22708	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.22708	cefotaxime	S	No resistance
+562.22708	meropenem	S	No resistance
+562.22708	ciprofloxacin	R	Resistant
+562.22708	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.22708	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.22788	ampicillin	S	No resistance
+562.22788	cefotaxime	S	No resistance
+562.22788	meropenem	S	No resistance
+562.22788	ciprofloxacin	S	No resistance
+562.22788	gentamicin	S	No resistance
+562.22788	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.22791	ampicillin	S	No resistance
+562.22791	cefotaxime	S	No resistance
+562.22791	meropenem	S	No resistance
+562.22791	ciprofloxacin	S	No resistance
+562.22791	gentamicin	S	No resistance
+562.22791	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.22853	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.22853	cefotaxime	S	No resistance
+562.22853	meropenem	S	No resistance
+562.22853	ciprofloxacin	S	No resistance
+562.22853	gentamicin	S	No resistance
+562.22853	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.22869	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.22869	cefotaxime	S	No resistance
+562.22869	meropenem	S	No resistance
+562.22869	ciprofloxacin	S	No resistance
+562.22869	gentamicin	S	No resistance
+562.22869	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.23049	ampicillin	S	No resistance
+562.23049	cefotaxime	S	No resistance
+562.23049	meropenem	S	No resistance
+562.23049	ciprofloxacin	S	No resistance
+562.23049	gentamicin	S	No resistance
+562.23049	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.23060	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.23060	cefotaxime	S	No resistance
+562.23060	meropenem	S	No resistance
+562.23060	ciprofloxacin	S	No resistance
+562.23060	gentamicin	S	No resistance
+562.23060	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.23579	ampicillin	S	No resistance
+562.23579	cefotaxime	S	No resistance
+562.23579	meropenem	S	No resistance
+562.23579	ciprofloxacin	S	No resistance
+562.23579	gentamicin	S	No resistance
+562.23579	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.23608	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCMY-111 (blaCMY-111_KJ155695)
+562.23608	cefotaxime	R	Resistant; blaCMY-111 (blaCMY-111_KJ155695)
+562.23608	meropenem	S	No resistance
+562.23608	ciprofloxacin	S	No resistance
+562.23608	gentamicin	S	No resistance
+562.23608	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.23705	ampicillin	S	No resistance
+562.23705	cefotaxime	S	No resistance
+562.23705	meropenem	S	No resistance
+562.23705	ciprofloxacin	S	No resistance
+562.23705	gentamicin	S	No resistance
+562.23705	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.23758	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.23758	cefotaxime	S	No resistance
+562.23758	meropenem	S	No resistance
+562.23758	ciprofloxacin	R	Resistant
+562.23758	gentamicin	S	No resistance
+562.23758	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.23759	ampicillin	S	No resistance
+562.23759	cefotaxime	S	No resistance
+562.23759	meropenem	S	No resistance
+562.23759	ciprofloxacin	S	No resistance
+562.23759	gentamicin	S	No resistance
+562.23759	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.23863	ampicillin	S	No resistance
+562.23863	cefotaxime	S	No resistance
+562.23863	meropenem	S	No resistance
+562.23863	ciprofloxacin	S	No resistance
+562.23863	gentamicin	S	No resistance
+562.23863	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.23916	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.23916	cefotaxime	S	No resistance
+562.23916	meropenem	S	No resistance
+562.23916	ciprofloxacin	S	No resistance
+562.23916	gentamicin	S	No resistance
+562.23916	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.23919	ampicillin	S	No resistance
+562.23919	cefotaxime	S	No resistance
+562.23919	meropenem	S	No resistance
+562.23919	ciprofloxacin	S	No resistance
+562.23919	gentamicin	S	No resistance
+562.23919	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.29007	ampicillin	R	Resistant; blaSHV-12 (blaSHV-12_KF976405), blaTEM-1A (blaTEM-1A_HM749966), blaOXA-9 (blaOXA-9_KQ089875), blaNDM-1 (blaNDM-1_FN396876), blaCMY-42 (blaCMY-42_HM146927)
+562.29007	cefotaxime	R	Resistant; blaSHV-12 (blaSHV-12_KF976405), blaNDM-1 (blaNDM-1_FN396876), blaCMY-42 (blaCMY-42_HM146927)
+562.29007	meropenem	R	Resistant; blaNDM-1 (blaNDM-1_FN396876)
+562.29007	ciprofloxacin	R	Resistant
+562.29007	gentamicin	R	Resistant; armA (armA_AY220558)
+562.29007	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.30349	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaNDM-7 (blaNDM-7_JX262694), blaCMY-6 (blaCMY-6_AJ011293), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.30349	cefotaxime	R	Resistant; blaNDM-7 (blaNDM-7_JX262694), blaCMY-6 (blaCMY-6_AJ011293), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.30349	meropenem	R	Resistant; blaNDM-7 (blaNDM-7_JX262694)
+562.30349	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.30349	gentamicin	S	No resistance
+562.30349	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42665	ampicillin	R	Resistant; blaCMY-6 (blaCMY-6_AJ011293), blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-15 (blaCTX-M-15_AY044436), blaNDM-1 (blaNDM-1_FN396876), blaOXA-1 (blaOXA-1_HQ170510)
+562.42665	cefotaxime	R	Resistant; blaCMY-6 (blaCMY-6_AJ011293), blaCTX-M-15 (blaCTX-M-15_AY044436), blaNDM-1 (blaNDM-1_FN396876)
+562.42665	meropenem	R	Resistant; blaNDM-1 (blaNDM-1_FN396876)
+562.42665	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918), qnrB1 (qnrB1_DQ351241)
+562.42665	gentamicin	R	Resistant; rmtC (rmtC_AB194779)
+562.42665	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42668	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42668	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42668	meropenem	S	No resistance
+562.42668	ciprofloxacin	R	Resistant; qnrS1 (qnrS1_AB187515)
+562.42668	gentamicin	S	No resistance
+562.42668	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42678	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-15 (blaCTX-M-15_AY044436), blaOXA-1 (blaOXA-1_HQ170510)
+562.42678	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42678	meropenem	S	No resistance
+562.42678	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.42678	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.42678	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42778	ampicillin	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436), blaTEM-1B (blaTEM-1B_AY458016)
+562.42778	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42778	meropenem	S	No resistance
+562.42778	ciprofloxacin	R	Resistant
+562.42778	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.42778	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42787	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42787	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42787	meropenem	S	No resistance
+562.42787	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.42787	gentamicin	S	No resistance
+562.42787	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42823	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-15 (blaCTX-M-15_AY044436), blaOXA-1 (blaOXA-1_HQ170510)
+562.42823	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.42823	meropenem	S	No resistance
+562.42823	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.42823	gentamicin	S	No resistance
+562.42823	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.42825	ampicillin	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.42825	cefotaxime	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.42825	meropenem	S	No resistance
+562.42825	ciprofloxacin	R	Resistant
+562.42825	gentamicin	S	No resistance
+562.42825	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.45627	ampicillin	S	No resistance
+562.45627	cefotaxime	S	No resistance
+562.45627	meropenem	S	No resistance
+562.45627	ciprofloxacin	S	No resistance
+562.45627	gentamicin	S	No resistance
+562.45627	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.56896	ampicillin	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.56896	cefotaxime	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.56896	meropenem	S	No resistance
+562.56896	ciprofloxacin	R	Resistant
+562.56896	gentamicin	S	No resistance
+562.56896	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.57111	ampicillin	S	No resistance
+562.57111	cefotaxime	S	No resistance
+562.57111	meropenem	S	No resistance
+562.57111	ciprofloxacin	S	No resistance
+562.57111	gentamicin	S	No resistance
+562.57111	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.57145	ampicillin	S	No resistance
+562.57145	cefotaxime	S	No resistance
+562.57145	meropenem	S	No resistance
+562.57145	ciprofloxacin	S	No resistance
+562.57145	gentamicin	S	No resistance
+562.57145	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.57255	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.57255	cefotaxime	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.57255	meropenem	S	No resistance
+562.57255	ciprofloxacin	S	No resistance
+562.57255	gentamicin	S	No resistance
+562.57255	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.58623	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.58623	cefotaxime	S	No resistance
+562.58623	meropenem	S	No resistance
+562.58623	ciprofloxacin	R	Resistant
+562.58623	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.58623	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.58625	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.58625	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.58625	meropenem	S	No resistance
+562.58625	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.58625	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.58625	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.58712	ampicillin	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955), blaTEM-1B (blaTEM-1B_AY458016)
+562.58712	cefotaxime	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.58712	meropenem	S	No resistance
+562.58712	ciprofloxacin	R	Resistant
+562.58712	gentamicin	S	No resistance
+562.58712	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.58743	ampicillin	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.58743	cefotaxime	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.58743	meropenem	S	No resistance
+562.58743	ciprofloxacin	S	No resistance
+562.58743	gentamicin	S	No resistance
+562.58743	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.64832	ampicillin	R	Resistant; blaSHV-12 (blaSHV-12_KF976405), blaTEM-1B (blaTEM-1B_AY458016)
+562.64832	cefotaxime	R	Resistant; blaSHV-12 (blaSHV-12_KF976405)
+562.64832	meropenem	S	No resistance
+562.64832	ciprofloxacin	R	Resistant
+562.64832	gentamicin	S	No resistance
+562.64832	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: No resistance)
+562.64885	ampicillin	S	No resistance
+562.64885	cefotaxime	S	No resistance
+562.64885	meropenem	S	No resistance
+562.64885	ciprofloxacin	S	No resistance
+562.64885	gentamicin	S	No resistance
+562.64885	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65058	ampicillin	S	No resistance
+562.65058	cefotaxime	S	No resistance
+562.65058	meropenem	S	No resistance
+562.65058	ciprofloxacin	S	No resistance
+562.65058	gentamicin	S	No resistance
+562.65058	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65175	ampicillin	S	No resistance
+562.65175	cefotaxime	S	No resistance
+562.65175	meropenem	S	No resistance
+562.65175	ciprofloxacin	S	No resistance
+562.65175	gentamicin	S	No resistance
+562.65175	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65208	ampicillin	S	No resistance
+562.65208	cefotaxime	S	No resistance
+562.65208	meropenem	S	No resistance
+562.65208	ciprofloxacin	S	No resistance
+562.65208	gentamicin	S	No resistance
+562.65208	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65306	ampicillin	S	No resistance
+562.65306	cefotaxime	S	No resistance
+562.65306	meropenem	S	No resistance
+562.65306	ciprofloxacin	S	No resistance
+562.65306	gentamicin	S	No resistance
+562.65306	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65344	ampicillin	R	Resistant; blaTEM-1C (blaTEM-1C_FJ560503)
+562.65344	cefotaxime	S	No resistance
+562.65344	meropenem	S	No resistance
+562.65344	ciprofloxacin	S	No resistance
+562.65344	gentamicin	S	No resistance
+562.65344	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.65436	ampicillin	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.65436	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.65436	meropenem	S	No resistance
+562.65436	ciprofloxacin	R	Resistant
+562.65436	gentamicin	S	No resistance
+562.65436	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65620	ampicillin	S	No resistance
+562.65620	cefotaxime	S	No resistance
+562.65620	meropenem	S	No resistance
+562.65620	ciprofloxacin	S	No resistance
+562.65620	gentamicin	S	No resistance
+562.65620	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.65753	ampicillin	R	Resistant; blaTEM-1C (blaTEM-1C_FJ560503)
+562.65753	cefotaxime	S	No resistance
+562.65753	meropenem	S	No resistance
+562.65753	ciprofloxacin	S	No resistance
+562.65753	gentamicin	S	No resistance
+562.65753	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.73356	ampicillin	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789), blaTEM-206 (blaTEM-206_KC783461), blaTEM-141 (blaTEM-141_AY956335), blaTEM-1B (blaTEM-1B_AY458016)
+562.73356	cefotaxime	R	Resistant; blaCTX-M-55 (blaCTX-M-55_DQ810789)
+562.73356	meropenem	S	No resistance
+562.73356	ciprofloxacin	R	Resistant
+562.73356	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314), rmtB (rmtB_AB103506)
+562.73356	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.73359	ampicillin	R	Resistant; blaCMY-2 (blaCMY-2_X91840), blaTEM-1B (blaTEM-1B_AY458016)
+562.73359	cefotaxime	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.73359	meropenem	S	No resistance
+562.73359	ciprofloxacin	R	Resistant; qepA1 (qepA1_AB263754)
+562.73359	gentamicin	R	Resistant; rmtB (rmtB_AB103506)
+562.73359	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.7636	ampicillin	S	No resistance
+562.7636	cefotaxime	S	No resistance
+562.7636	meropenem	S	No resistance
+562.7636	ciprofloxacin	S	No resistance
+562.7636	gentamicin	S	No resistance
+562.7636	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.7652	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.7652	cefotaxime	S	No resistance
+562.7652	meropenem	S	No resistance
+562.7652	ciprofloxacin	R	Resistant
+562.7652	gentamicin	S	No resistance
+562.7652	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.96459	ampicillin	R	Resistant; blaOXA-1 (blaOXA-1_HQ170510), blaCTX-M-15 (blaCTX-M-15_AY044436), blaTEM-1B (blaTEM-1B_AY458016)
+562.96459	cefotaxime	R	Resistant; blaCTX-M-15 (blaCTX-M-15_AY044436)
+562.96459	meropenem	S	No resistance
+562.96459	ciprofloxacin	R	Resistant; aac(6')-Ib-cr (aac(6')-Ib-cr_DQ303918)
+562.96459	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.96459	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.96470	ampicillin	S	No resistance
+562.96470	cefotaxime	S	No resistance
+562.96470	meropenem	S	No resistance
+562.96470	ciprofloxacin	S	No resistance
+562.96470	gentamicin	S	No resistance
+562.96470	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.96710	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCMY-2 (blaCMY-2_X91840)
+562.96710	cefotaxime	R	Resistant; blaCMY-2 (blaCMY-2_X91840)
+562.96710	meropenem	S	No resistance
+562.96710	ciprofloxacin	R	Resistant
+562.96710	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.96710	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.96825	ampicillin	S	No resistance
+562.96825	cefotaxime	S	No resistance
+562.96825	meropenem	S	No resistance
+562.96825	ciprofloxacin	S	No resistance
+562.96825	gentamicin	S	No resistance
+562.96825	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.97132	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.97132	cefotaxime	S	No resistance
+562.97132	meropenem	S	No resistance
+562.97132	ciprofloxacin	S	No resistance
+562.97132	gentamicin	S	No resistance
+562.97132	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.97193	ampicillin	S	No resistance
+562.97193	cefotaxime	S	No resistance
+562.97193	meropenem	S	No resistance
+562.97193	ciprofloxacin	S	No resistance
+562.97193	gentamicin	S	No resistance
+562.97193	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.97306	ampicillin	R	Resistant; blaCTX-M-27 (blaCTX-M-27_AY156923)
+562.97306	cefotaxime	R	Resistant; blaCTX-M-27 (blaCTX-M-27_AY156923)
+562.97306	meropenem	S	No resistance
+562.97306	ciprofloxacin	R	Resistant
+562.97306	gentamicin	S	No resistance
+562.97306	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.97434	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.97434	cefotaxime	S	No resistance
+562.97434	meropenem	S	No resistance
+562.97434	ciprofloxacin	R	Resistant
+562.97434	gentamicin	S	No resistance
+562.97434	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.97446	ampicillin	S	No resistance
+562.97446	cefotaxime	S	No resistance
+562.97446	meropenem	S	No resistance
+562.97446	ciprofloxacin	S	No resistance
+562.97446	gentamicin	S	No resistance
+562.97446	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.97471	ampicillin	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.97471	cefotaxime	R	Resistant; blaCTX-M-1 (blaCTX-M-1_DQ915955)
+562.97471	meropenem	S	No resistance
+562.97471	ciprofloxacin	S	No resistance
+562.97471	gentamicin	S	No resistance
+562.97471	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.97909	ampicillin	S	No resistance
+562.97909	cefotaxime	S	No resistance
+562.97909	meropenem	S	No resistance
+562.97909	ciprofloxacin	S	No resistance
+562.97909	gentamicin	S	No resistance
+562.97909	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: No resistance)
+562.98026	ampicillin	S	No resistance
+562.98026	cefotaxime	S	No resistance
+562.98026	meropenem	S	No resistance
+562.98026	ciprofloxacin	S	No resistance
+562.98026	gentamicin	S	No resistance
+562.98026	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.98104	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.98104	cefotaxime	S	No resistance
+562.98104	meropenem	S	No resistance
+562.98104	ciprofloxacin	R	Resistant
+562.98104	gentamicin	S	No resistance
+562.98104	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.98160	ampicillin	S	No resistance
+562.98160	cefotaxime	S	No resistance
+562.98160	meropenem	S	No resistance
+562.98160	ciprofloxacin	S	No resistance
+562.98160	gentamicin	S	No resistance
+562.98160	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.98242	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.98242	cefotaxime	S	No resistance
+562.98242	meropenem	S	No resistance
+562.98242	ciprofloxacin	S	No resistance
+562.98242	gentamicin	S	No resistance
+562.98242	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.98476	ampicillin	S	No resistance
+562.98476	cefotaxime	S	No resistance
+562.98476	meropenem	S	No resistance
+562.98476	ciprofloxacin	S	No resistance
+562.98476	gentamicin	S	No resistance
+562.98476	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.98783	ampicillin	S	No resistance
+562.98783	cefotaxime	S	No resistance
+562.98783	meropenem	S	No resistance
+562.98783	ciprofloxacin	S	No resistance
+562.98783	gentamicin	S	No resistance
+562.98783	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.98819	ampicillin	S	No resistance
+562.98819	cefotaxime	S	No resistance
+562.98819	meropenem	S	No resistance
+562.98819	ciprofloxacin	R	Resistant
+562.98819	gentamicin	S	No resistance
+562.98819	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.99117	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.99117	cefotaxime	S	No resistance
+562.99117	meropenem	S	No resistance
+562.99117	ciprofloxacin	S	No resistance
+562.99117	gentamicin	S	No resistance
+562.99117	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.99153	ampicillin	S	No resistance
+562.99153	cefotaxime	S	No resistance
+562.99153	meropenem	S	No resistance
+562.99153	ciprofloxacin	S	No resistance
+562.99153	gentamicin	S	No resistance
+562.99153	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.99163	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.99163	cefotaxime	S	No resistance
+562.99163	meropenem	S	No resistance
+562.99163	ciprofloxacin	S	No resistance
+562.99163	gentamicin	S	No resistance
+562.99163	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.99171	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016), blaCTX-M-14 (blaCTX-M-14_AF252622)
+562.99171	cefotaxime	R	Resistant; blaCTX-M-14 (blaCTX-M-14_AF252622)
+562.99171	meropenem	S	No resistance
+562.99171	ciprofloxacin	R	Resistant
+562.99171	gentamicin	R	Resistant; aac(3)-IId (aac(3)-IId_EU022314)
+562.99171	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.99174	ampicillin	S	No resistance
+562.99174	cefotaxime	S	No resistance
+562.99174	meropenem	S	No resistance
+562.99174	ciprofloxacin	S	No resistance
+562.99174	gentamicin	S	No resistance
+562.99174	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.99365	ampicillin	S	No resistance
+562.99365	cefotaxime	S	No resistance
+562.99365	meropenem	S	No resistance
+562.99365	ciprofloxacin	S	No resistance
+562.99365	gentamicin	S	No resistance
+562.99365	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.99552	ampicillin	R	Resistant; blaTEM-1C (blaTEM-1C_FJ560503)
+562.99552	cefotaxime	S	No resistance
+562.99552	meropenem	S	No resistance
+562.99552	ciprofloxacin	S	No resistance
+562.99552	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_L22613), aac(3)-IId (aac(3)-IId_EU022314)
+562.99552	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.99575	ampicillin	S	No resistance
+562.99575	cefotaxime	S	No resistance
+562.99575	meropenem	S	No resistance
+562.99575	ciprofloxacin	S	No resistance
+562.99575	gentamicin	S	No resistance
+562.99575	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: Resistant)
+562.99737	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.99737	cefotaxime	S	No resistance
+562.99737	meropenem	S	No resistance
+562.99737	ciprofloxacin	S	No resistance
+562.99737	gentamicin	S	No resistance
+562.99737	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.99774	ampicillin	S	No resistance
+562.99774	cefotaxime	S	No resistance
+562.99774	meropenem	S	No resistance
+562.99774	ciprofloxacin	S	No resistance
+562.99774	gentamicin	S	No resistance
+562.99774	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
+562.99780	ampicillin	R	Resistant; blaTEM-1B (blaTEM-1B_AY458016)
+562.99780	cefotaxime	S	No resistance
+562.99780	meropenem	S	No resistance
+562.99780	ciprofloxacin	R	Resistant
+562.99780	gentamicin	R	Resistant; aac(3)-IIa (aac(3)-IIa_CP023555)
+562.99780	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: Resistant; sulfamethoxazole: Resistant)
+562.99926	ampicillin	S	No resistance
+562.99926	cefotaxime	S	No resistance
+562.99926	meropenem	S	No resistance
+562.99926	ciprofloxacin	S	No resistance
+562.99926	gentamicin	S	No resistance
+562.99926	trimethoprim/sulfamethoxazole	NA	no combination row in the panel (trimethoprim: No resistance; sulfamethoxazole: No resistance)
