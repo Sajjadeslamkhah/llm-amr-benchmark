@@ -243,6 +243,23 @@ decisions recorded. It is not AMRFinderPlus's own prediction: the tool reports t
 determinants it detects and makes no phenotypic claim. The rule is reported as it ran,
 without post hoc repair.
 
+A fourth arm was added after the protocol was frozen, and is labelled post hoc wherever it
+appears. The rule above was recorded as failing by construction at ampicillin before any
+agent output was scored, so exceeding it establishes nothing about how an agent stands
+against a tool a laboratory could use. ResFinder 4.7.3 [15] carries a curated
+genotype-to-phenotype key and emits an antibiogram directly. It was run over the same
+assemblies with acquired genes and chromosomal mutations both requested, against the
+ResFinder and PointFinder databases as of 2026-11-11, whose commit identifiers are recorded
+with the analysis code; chromosomal mutations are included because the reference arm counts
+AMRFinderPlus point determinants, and omitting them would hand this arm a worse
+ciprofloxacin than the arm it is set beside. Its phenotype table has no
+trimethoprim/sulfamethoxazole row, only the two components separately, so that pair is left
+uncalled and the arm is described on the five drugs it reports directly, with the six-drug
+figure that counts those pairs as no-calls given alongside. The arm enters no pre-registered
+analysis, no pre-registered comparison and no FDA verdict as a primary row. The decision to
+add it, and the reason, were written down before any of its output existed; the entry is
+Table S4's row for 2026-12-23.
+
 ### 2.4. Outcomes
 
 Categorical agreement (CA), very major error (VME; reference-resistant called susceptible,
@@ -380,6 +397,8 @@ isolate–antibiotic pairs from 118 isolates.
 | Codex CLI | calls made only | 95.0 (92.8–96.5) | 5.5 (3.2–9.2) | 4.7 (2.8–7.7) | — |
 | Frozen rule | primary | 86.6 (83.5–89.2) | 5.5 (3.2–9.1) | 19.4 (15.4–24.2) | 0 |
 | Frozen rule | calls made only | 88.8 (85.9–91.2) | 4.7 (2.6–8.2) | 16.3 (12.6–20.9) | — |
+| ResFinder 4.7.3 (post hoc) | five drugs it reports | 93.8 (91.2–95.6) | 8.2 (5.1–13.0) | 4.9 (2.9–8.0) | — |
+| ResFinder 4.7.3 (post hoc) | six drugs, uncalled scored | 81.5 (78.1–84.5) | 6.7 (4.2–10.6) | 4.5 (2.7–7.3) | 72 |
 
 CA, categorical agreement; VME, very major error (laboratory-resistant called
 susceptible, among laboratory-resistant pairs); ME, major error (laboratory-susceptible
@@ -389,7 +408,13 @@ calls-made-only rows are computed over the 536 pairs every arm called, 236 resis
 so their calls-made-only rows differ from their primary rows only because the 16 pairs
 Codex CLI left uncalled are dropped from the denominator for every arm. The frozen rule's
 agreement rises by 2.2 points once they are removed and Claude Code's does not move, so
-the rule was performing below its own average on the pairs Codex CLI declined to call.
+the rule was performing below its own average on the pairs Codex CLI declined to call. The
+calls-made-only analysis was pre-specified over the three arms the protocol fixed, and the
+post hoc fourth arm is not folded into it. ResFinder's two rows are the same 552 pairs read
+two ways: it reports no trimethoprim/sulfamethoxazole phenotype, so the upper row is the
+480 pairs on the five drugs it does report, and the lower row counts the 72 uncalled pairs
+as errors. Neither row is a like-for-like comparison with the rows above it, which cover
+six drugs.
 
 ![Agreement and error rates by arm](results/figures/figure2.png)
 
@@ -417,6 +442,23 @@ comparison between the arms. Ampicillin is where the frozen rule collapsed. Beca
 β-lactam determinant of any kind implied resistance, and nearly every *E. coli* carries
 one, the rule called all 26 phenotypically susceptible isolates resistant, whereas Claude
 Code called all 26 correctly.
+
+The post hoc fourth arm places these numbers against a tool a laboratory could use. On the
+five drugs it reports, ResFinder reached 93.8% agreement (91.2–95.6) over 480 pairs, with a
+very major error rate of 8.2% (5.1–13.0) and a major error rate of 4.9% (2.9–8.0). Those
+intervals overlap the agents' throughout, and the comparison is not paired: the agents'
+rows cover six drugs and this one covers five, so the arms are described side by side
+rather than tested against each other. Two further things are worth separating. Counting
+the 72 trimethoprim/sulfamethoxazole pairs as errors, as the primary accounting would,
+takes the same arm to 81.5% (78.1–84.5), below the frozen rule; a 12-point swing produced
+by one decision about how to score a tool's silence, not by any difference in what it
+detected. And on the full 552 pairs the isolate-level paired differences against ResFinder
+are large — 13.77 points for Claude Code (12.08 to 15.44) and 10.69 for Codex CLI (8.27 to
+12.81) — but almost all of the 76 and 81 discordant pairs behind them are pairs ResFinder
+did not call, so these differences measure panel coverage rather than accuracy and are
+reported here only to be set aside. ResFinder was also the one arm whose errors did not
+cluster by isolate: its accuracy ICC was slightly negative (-0.10) and its isolate-level
+intervals were narrower than the Wilson intervals rather than wider.
 
 ### 3.2. The Two Agents Differ in Willingness to Call
 
@@ -506,10 +548,10 @@ session. This excludes the hardware and the hour; it does not exclude load on th
 side.
 
 Non-determinism in nominally deterministic language-model settings is established generally
-[15], as is behaviour change behind a fixed interface over months [16]; run-to-run
+[16], as is behaviour change behind a fixed interface over months [17]; run-to-run
 variability has been measured for coding-agent harnesses on bioinformatics tasks [8] and,
 within antimicrobial decision support, twelve scenarios submitted 100 times each showed
-reproducibility and clinical correctness moving independently [17]. What is reported here
+reproducibility and clinical correctness moving independently [18]. What is reported here
 is an instance of both in per-drug susceptibility calls. Something served by that
 command-line tool changed between 15 and 21 November 2026. Whether the model changed cannot
 be determined, because no model identifier is recorded for that arm.
@@ -551,7 +593,7 @@ for every command.
 
 The frozen task asks for a call, a no-call and free-text evidence. It does not ask for a
 confidence marker, so what follows concerns uncertainty the agents offered unprompted. A
-human-adjudicated taxonomy of agent hallucinations already exists [18], and the taxonomy
+human-adjudicated taxonomy of agent hallucinations already exists [19], and the taxonomy
 used here is a domain instantiation of that idea rather than a new framework.
 
 Claude Code marked six of 552 calls as uncertain, five correct and one incorrect, and none
@@ -678,7 +720,7 @@ larger sample, AMRFinder failed the same thresholds for all seven antibiotics ex
 and three of the six drugs used here lie outside that panel, so that comparison rests on
 the three that do. Purpose-built genotypic prediction is a different matter. A k-mer
 machine-learning system evaluated on 7,801 predictions from 956 clinical isolates reported
-categorical agreement of 96.9% with very major and major error rates of 1.4% and 0.8% [19],
+categorical agreement of 96.9% with very major and major error rates of 1.4% and 0.8% [20],
 which is better than either agent here on all three measures, on a clinically representative
 set rather than a resistance-enriched one. The agents were not compared against that system
 or against any other established predictor, and nothing here should be read as a claim that
@@ -690,7 +732,7 @@ sits. The ceiling is real: about a third of each arm's missed resistance was inv
 the assembly, and at meropenem three isolates had nothing reported that bears on the drug.
 An external estimate puts the floor in the same place, with 18.0% of phenotypically
 resistant samples in a clinically representative set carrying no resistance marker at all
-[19].
+[20].
 
 The ceiling does not account for the whole shortfall, but the remainder is weaker evidence
 against the task than it first appears. In the pairs where something relevant had been
@@ -777,9 +819,9 @@ have inflated the study's own headline finding.
 
 A last obstacle is contractual rather than technical. Independent evaluation of commercial
 AI systems runs against the terms under which those systems are sold, and the terms of
-major providers have been shown to create uncertainty for legitimate research use [20]; a
+major providers have been shown to create uncertainty for legitimate research use [21]; a
 broad call for a legal safe harbour for evaluation and red teaming rests on the same
-difficulty [21]. The consumer terms under which the two arms here were run carry no
+difficulty [22]. The consumer terms under which the two arms here were run carry no
 restriction on publishing evaluation results, which we checked rather than assumed, but
 the check had to be made, and the sample size in this study was set by subscription rate
 limits rather than by a precision calculation. Both are ways in which the conditions of
@@ -955,10 +997,11 @@ The following abbreviations are used in this manuscript:
 12. Ellington, M.J.; Ekelund, O.; Aarestrup, F.M.; et al. The role of whole genome sequencing in antimicrobial susceptibility testing of bacteria: report from the EUCAST Subcommittee. *Clin. Microbiol. Infect.* **2017**, *23*, 2–22. https://doi.org/10.1016/j.cmi.2016.11.012
 13. Samuelsen, Ø.; López-Causapé, C.; Aarestrup, F.M.; et al. The role of whole genome sequencing in antimicrobial susceptibility prediction of bacteria: 2025 update from the EUCAST Subcommittee. *Clin. Microbiol. Infect.* **2026**, *32* (Suppl. 7), S1–S34. https://doi.org/10.1016/j.cmi.2026.05.012
 14. Feldgarden, M.; Brover, V.; Gonzalez-Escalona, N.; et al. AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. *Sci. Rep.* **2021**, *11*, 12728. https://doi.org/10.1038/s41598-021-91456-0
-15. Atil, B.; Aykent, S.; Chittams, A.; et al. Non-determinism of "deterministic" LLM settings. *arXiv* **2025**, arXiv:2408.04667.
-16. Chen, L.; Zaharia, M.; Zou, J. How is ChatGPT's behavior changing over time? *arXiv* **2023**, arXiv:2307.09009.
-17. De Vito, A.; Geremia, N.; Russo, A.; Colpani, A.; Vaira, L.A.; Madeddu, G. Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: a proof-of-concept experimental study. *Int. J. Antimicrob. Agents* **2026**, *67*, 107881. https://doi.org/10.1016/j.ijantimicag.2026.107881
-18. Liu, X.; Yang, X.; Li, Z.; Li, P.; He, R. AgentHallu: benchmarking automated hallucination attribution of LLM-based agents. *arXiv* **2026**, arXiv:2601.06818.
-19. Wittenbach, J.D.; Conwill, A.; Sansum, H.; Gassett, A.; Gardner, A.; Brookhart, A.; Hollowell, T.; Knysh, P.; Worley, N.B.; Billings, N.; Herriott, I.C.; Shimabukuro, J.A.; Quan, K.A.; Madey, K.M.; Huang, S.S.; Sater, M.R.A.; Bittencourt, C.E.; Huntley, M.H. Evaluation of a machine learning system for genomic antimicrobial susceptibility determination on a clinically representative test set. *Microbiol. Spectr.* **2026**, *14*, e0056425. https://doi.org/10.1128/spectrum.00564-25
-20. Davidson, B.I.; Muir, K.; Burnat, F.A.D.; Joinson, A.N. Regulatory gray areas of LLM terms. *arXiv* **2026**, arXiv:2601.08415.
-21. Longpre, S.; Kapoor, S.; Klyman, K.; Ramaswami, A.; Bommasani, R.; Blili-Hamelin, B.; Huang, Y.; Skowron, A.; Yong, Z.-X.; Kotha, S.; Zeng, Y.; Shi, W.; Yang, X.; Southen, R.; Robey, A.; Chao, P.; Yang, D.; Jia, R.; Kang, D.; Pentland, S.; Narayanan, A.; Liang, P.; Henderson, P. A safe harbor for AI evaluation and red teaming. *arXiv* **2024**, arXiv:2403.04893.
+15. Bortolaia, V.; Kaas, R.S.; Ruppe, E.; Roberts, M.C.; Schwarz, S.; Cattoir, V.; Philippon, A.; Allesoe, R.L.; Rebelo, A.R.; Florensa, A.F.; et al. ResFinder 4.0 for predictions of phenotypes from genotypes. *J. Antimicrob. Chemother.* **2020**, *75*, 3491–3500. https://doi.org/10.1093/jac/dkaa345.
+16. Atil, B.; Aykent, S.; Chittams, A.; et al. Non-determinism of "deterministic" LLM settings. *arXiv* **2025**, arXiv:2408.04667.
+17. Chen, L.; Zaharia, M.; Zou, J. How is ChatGPT's behavior changing over time? *arXiv* **2023**, arXiv:2307.09009.
+18. De Vito, A.; Geremia, N.; Russo, A.; Colpani, A.; Vaira, L.A.; Madeddu, G. Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: a proof-of-concept experimental study. *Int. J. Antimicrob. Agents* **2026**, *67*, 107881. https://doi.org/10.1016/j.ijantimicag.2026.107881
+19. Liu, X.; Yang, X.; Li, Z.; Li, P.; He, R. AgentHallu: benchmarking automated hallucination attribution of LLM-based agents. *arXiv* **2026**, arXiv:2601.06818.
+20. Wittenbach, J.D.; Conwill, A.; Sansum, H.; Gassett, A.; Gardner, A.; Brookhart, A.; Hollowell, T.; Knysh, P.; Worley, N.B.; Billings, N.; Herriott, I.C.; Shimabukuro, J.A.; Quan, K.A.; Madey, K.M.; Huang, S.S.; Sater, M.R.A.; Bittencourt, C.E.; Huntley, M.H. Evaluation of a machine learning system for genomic antimicrobial susceptibility determination on a clinically representative test set. *Microbiol. Spectr.* **2026**, *14*, e0056425. https://doi.org/10.1128/spectrum.00564-25
+21. Davidson, B.I.; Muir, K.; Burnat, F.A.D.; Joinson, A.N. Regulatory gray areas of LLM terms. *arXiv* **2026**, arXiv:2601.08415.
+22. Longpre, S.; Kapoor, S.; Klyman, K.; Ramaswami, A.; Bommasani, R.; Blili-Hamelin, B.; Huang, Y.; Skowron, A.; Yong, Z.-X.; Kotha, S.; Zeng, Y.; Shi, W.; Yang, X.; Southen, R.; Robey, A.; Chao, P.; Yang, D.; Jia, R.; Kang, D.; Pentland, S.; Narayanan, A.; Liang, P.; Henderson, P. A safe harbor for AI evaluation and red teaming. *arXiv* **2024**, arXiv:2403.04893.
