@@ -59,6 +59,13 @@ PATTERNS: list[tuple[str, str]] = [
     ("runs/*/rep*/events.jsonl", "the raw event stream, before normalisation"),
     ("runs/amrfinderplus/raw/*.amrfinder.tsv", "the determinant report per isolate"),
     ("runs/*/VERSIONS.txt", "tool versions"),
+    # ResFinder's own per-isolate output is not copied here: its file is pheno_table.txt,
+    # and FORBIDDEN_STEMS refuses anything with "pheno" in the name so that the reference
+    # phenotype table cannot reach the repository by accident. The guard is worth more
+    # than the convenience, and that output is regenerable, unlike an agent's run: the
+    # arm's calls are archived as runs/resfinder/rep1/predictions.tsv and the database
+    # commits that produced them are in the file below.
+    ("results/resfinder_db_version.txt", "the ResFinder and PointFinder database commits"),
     ("data/MANIFEST.tsv", "genome ids and checksums for the assemblies"),
     ("data/summary/*", "selection summaries and the catalogue vocabulary"),
 ]
