@@ -181,12 +181,16 @@ case "${1:-}" in
     # 552 cift 118 izolattan geliyor. Bu komut ikisini yan yana basar.
     export PATH="$HOME/miniforge3/bin:$HOME/.local/bin:$PATH"
     GIZLI="${GIZLI:-$HOME/amr_gizli}"
-    "$PY" scripts/kumelenme.py \
-      --ref "$GIZLI/reference_phenotypes.tsv" \
-      --key "$GIZLI/blinding_key.tsv" \
-      --pred claude=runs/claude/rep1/predictions.tsv \
-      --pred gpt=runs/gpt/rep1/predictions.tsv \
-      --pred ref=runs/amrfinderplus/predictions.tsv "$@"
+    kargs=(--ref "$GIZLI/reference_phenotypes.tsv"
+           --key "$GIZLI/blinding_key.tsv"
+           --pred claude=runs/claude/rep1/predictions.tsv
+           --pred gpt=runs/gpt/rep1/predictions.tsv
+           --pred ref=runs/amrfinderplus/predictions.tsv)
+    # The ResFinder arm is post hoc, so it joins only once it has been run.
+    if [ -f runs/resfinder/rep1/predictions.tsv ]; then
+      kargs+=(--pred resfinder=runs/resfinder/rep1/predictions.tsv)
+    fi
+    "$PY" scripts/kumelenme.py "${kargs[@]}" "$@"
     ;;
   kumelenme-cagrilan)
     # Ayni analiz, yalnizca her kolun cagri yaptigi ciftlerde: makalenin
@@ -286,6 +290,11 @@ case "${1:-}" in
       echo "dahil: ref (AMRFinderPlus)"
     else
       echo "UYARI: referans kolu yok, once: bash go.sh ref"
+    fi
+    # The ResFinder arm is post hoc, so it joins only once it has been run.
+    if [ -f runs/resfinder/rep1/predictions.tsv ]; then
+      args+=(--pred "resfinder=runs/resfinder/rep1/predictions.tsv")
+      echo "dahil: resfinder"
     fi
     if [ "${#args[@]}" -eq 0 ]; then echo "Hicbir kol hazir degil."; exit 1; fi
     echo
