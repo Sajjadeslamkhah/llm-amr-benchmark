@@ -9,14 +9,15 @@
 # It is resumable. An assembly whose output directory already holds a pheno_table.txt is
 # skipped, so after an interruption the same command carries on where it stopped.
 #
-# Only acquired genes are asked for (-acq). PointFinder is not installed, because the
-# chromosomal-mutation arm is not part of this comparison.
+# Acquired genes (-acq) and chromosomal mutations (-c) are both asked for, to match what
+# the reference arm counts.
 
 set -euo pipefail
 
 PY="${PY:-$HOME/miniforge3/bin/python}"
 CONDA="${CONDA:-$HOME/miniforge3/bin/conda}"
 DB="${RESFINDER_DB:-$HOME/resfinder_db}"
+POINT_DB="${POINTFINDER_DB:-$HOME/pointfinder_db}"
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 GENOMES="$REPO/data/genomes_raw"
@@ -34,11 +35,11 @@ if "$PY" -c "import resfinder" 2>/dev/null; then
 else
     "$PY" -m pip install --quiet resfinder || die "pip could not install resfinder"
 fi
-# The console script sits beside the interpreter that pip installed it for.
-RESFINDER="$(dirname "$PY")/resfinder"
-[ -x "$RESFINDER" ] || RESFINDER="$(command -v resfinder || true)"
-[ -n "$RESFINDER" ] && [ -x "$RESFINDER" ] || die "resfinder installed but its command was not found"
-echo "    $RESFINDER"
+# resfinder 4.7 ships __main__.py and declares no console_scripts entry point, so there is
+# no `resfinder` command to find; the module is run through the interpreter it was
+# installed for, which also keeps the run on the same python as the rest of the pipeline.
+"$PY" -c "import resfinder" 2>/dev/null || die "resfinder is not importable from $PY"
+echo "    $("$PY" -c "import importlib.metadata as m; print('resfinder', m.version('resfinder'))")"
 
 step "2/5  blastn"
 # The database works with BLAST as it is cloned, so KMA and its indexing step are skipped.
@@ -55,18 +56,30 @@ else
     die "blastn not found and no conda at $CONDA. Install BLAST+ yourself, then run this again."
 fi
 
-step "3/5  ResFinder database"
-if [ -d "$DB/.git" ]; then
-    echo "    already cloned at $DB"
-else
-    git clone --quiet https://bitbucket.org/genomicepidemiology/resfinder_db.git "$DB" \
-        || die "could not clone the database into $DB"
-    echo "    cloned into $DB"
-fi
+step "3/5  Databases"
+# Both are needed. -acq reads the acquired-gene database and -c reads PointFinder's
+# chromosomal-mutation database; the reference arm counts AMRFinderPlus POINT determinants,
+# so leaving PointFinder out would hand the fourth arm a worse ciprofloxacin than the arm
+# it is being compared with.
+clone_db() {
+    local url="$1" dir="$2" name="$3"
+    if [ -d "$dir/.git" ]; then
+        echo "    $name already cloned at $dir"
+    else
+        git clone --quiet "$url" "$dir" || die "could not clone $name into $dir"
+        echo "    $name cloned into $dir"
+    fi
+    ( cd "$dir" && git log -1 --format="$name %H %ad" --date=short )
+}
+mkdir -p "$REPO/results"
+{
+    clone_db https://bitbucket.org/genomicepidemiology/resfinder_db.git "$DB" resfinder_db
+    clone_db https://bitbucket.org/genomicepidemiology/pointfinder_db.git "$POINT_DB" pointfinder_db
+} > "$REPO/results/resfinder_db_version.txt"
+cat "$REPO/results/resfinder_db_version.txt"
 export CGE_RESFINDER_RESGENE_DB="$DB"
-# Record which database version produced these calls; the manuscript cites it.
-( cd "$DB" && git log -1 --format='%H  %ad' --date=short ) > "$REPO/results/resfinder_db_version.txt"
-echo "    version recorded in results/resfinder_db_version.txt"
+export CGE_RESFINDER_RESPOINT_DB="$POINT_DB"
+echo "    versions recorded in results/resfinder_db_version.txt"
 
 step "4/5  Run over the assemblies"
 mkdir -p "$OUT"
@@ -83,7 +96,7 @@ for f in "$GENOMES"/*.fasta; do
     fi
     printf '    [%3d/%3d] %-16s ' "$n" "$total" "$g"
     mkdir -p "$OUT/$g"
-    if "$RESFINDER" -ifa "$f" -s "Escherichia coli" -acq -c -o "$OUT/$g/" \
+    if "$PY" -m resfinder -ifa "$f" -s "Escherichia coli" -acq -c -o "$OUT/$g/" \
          > "$OUT/$g/resfinder.log" 2>&1; then
         echo "ok"
     else
