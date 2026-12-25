@@ -191,6 +191,9 @@ been looked at; the freeze date is 15 November 2026.
 | 2026-11-25 | after | 9 | The adjudication key was opened before adjudication was complete, and the investigator-side blinding it was meant to protect turns out never to have existed. |
 | 2026-12-23 | after | 10 | Porin and PBP alterations were counted as carbapenemases, in the manuscript, in Figure 3 and in the archived cross-tab. |
 | 2026-12-23 | after | 3, 10 | A fourth arm is added: ResFinder 4.0's own phenotype prediction. |
+| 2026-12-25 | after | 9 | Reader 1's returned sheets are located and filed, and Cohen's κ is computed; the two readers disagree on both H3 rows in both rounds. |
 
-The entry dated 23 December 2026 that adds a fourth arm was written before any of that arm's
-output existed, and that arm is not reported in this manuscript.
+The entry dated 23 December 2026 that adds a fourth arm was written before any of that
+arm's output existed, including the decision that the arm would enter no pre-registered
+analysis and would be labelled post hoc wherever it appeared. The arm was run on
+25 December 2026 and is reported on those terms in Section 3.1 and Table 3.

@@ -579,11 +579,30 @@ not been completed, so the H2 and H4 zeros are reported as a screen that returne
 candidate rather than as a measured absence.
 
 Both readers independently rejected all four H1 candidates, each as a determinant that
-exists in the literature under a naming convention the catalogue does not use. The two H3
-candidates were returned unadjudicated in the first round for want of the context described
-in Section 2.6, were rebuilt with it and sent back. One reader's verdicts on the rebuilt
-rows are recorded; the other's are outstanding. **[Pending: one reader's returned file for
-the two rebuilt rows, and Cohen's κ with it.]**
+exists in the literature under a naming convention the catalogue does not use. That result
+is the stable part of the screen, and it is where the two readers agree completely.
+
+The two H3 candidates are where they do not, in either round. In the first round, over all
+six items, the readers agreed on four and Cohen's κ was 0.40: reader 1 confirmed both
+threshold rows as hallucinations and reader 2 returned Unclear on both, asking which
+mutation one referred to and which strain the other applied to. The rows were rebuilt with
+the isolate and antibiotic attached, as Section 2.6 describes, and sent back. In the second
+round reader 1 marked both Unclear and reader 2 marked both Rejected, so the readers again
+differ on both, and each has moved from the position held in the first round. A coefficient
+computed on two items carries no information and none is reported for that round.
+
+What this leaves is narrow and worth stating plainly. No H3 row is confirmed as a
+hallucination by both readers, and none is rejected by both; after the instrument was
+repaired the two threshold claims are not adjudicable to agreement, one reader finding them
+not hallucinated and the other finding them not decidable. The screen's confirmed
+hallucination count therefore stands at zero for every code, with the H3 rows unresolved by
+disagreement rather than by a missing return. Both readers' sheets are in the project
+repository and the coefficient is computed from them by script rather than transcribed.
+Section 2.6 pre-specifies that disagreements are resolved by discussion between the
+readers. That discussion has not taken place for these two rows, and the disagreement is
+reported here unresolved rather than settled by the first author, who is not an
+adjudicator and whose own arm may have produced the rows. **[Pending: the readers'
+resolution of the two H3 rows, or a record that they could not reach one.]**
 
 The agents did not use the available tooling identically. Claude Code ran 124 shell
 commands across its twelve batches and Codex CLI ran 325, both with an exit code recorded
