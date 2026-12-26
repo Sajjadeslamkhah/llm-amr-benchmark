@@ -68,6 +68,10 @@ PATTERNS: list[tuple[str, str]] = [
     ("results/resfinder_db_version.txt", "the ResFinder and PointFinder database commits"),
     ("data/MANIFEST.tsv", "genome ids and checksums for the assemblies"),
     ("data/summary/*", "selection summaries and the catalogue vocabulary"),
+    # Which isolates were chosen, which drugs were eligible and what the assemblies looked
+    # like at QC. The summaries above describe the selection in prose; these are the tables
+    # it produced, and without them a reader cannot rebuild the cohort.
+    ("data/selection/*.tsv", "the selected isolates, their QC and the drug eligibility counts"),
 ]
 
 FORBIDDEN = ("key",)                      # substring, case-insensitive, in the file name
