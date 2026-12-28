@@ -110,3 +110,17 @@ def test_placeholder_and_non_positive_values_are_refused():
                  ("3.3", "ampicillin", "-1"), ("4.4", "ampicillin", "320")])
     kept = sens.mic_rows(rows)
     assert kept["genome_id"].tolist() == ["4.4"]
+
+
+def test_trimethoprim_sulfamethoxazole_keeps_its_recorded_phenotype():
+    """BV-BRC records it on two scales, the trimethoprim component and the combined 1:19
+    concentration, and which one a row uses is not recorded. The EUCAST cut-off is on the
+    component, so a combined value read against it moves the pair towards resistance."""
+    lab = _lab([("1.1", "trimethoprim/sulfamethoxazole", "320"),
+                ("2.2", "ciprofloxacin", "4")])
+    key = pd.DataFrame({"genome_id": ["1.1", "2.2"]})
+    ref = pd.DataFrame({"genome_id": ["1.1", "2.2"],
+                        "abx": ["trimethoprim/sulfamethoxazole", "ciprofloxacin"],
+                        "pheno": ["S", "S"]})
+    out = sens.reinterpret(lab, key, BP, ref)
+    assert out["abx"].tolist() == ["ciprofloxacin"]

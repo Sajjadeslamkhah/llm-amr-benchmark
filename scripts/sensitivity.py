@@ -118,7 +118,15 @@ def reinterpret(lab: pd.DataFrame, key: pd.DataFrame,
     mic = mic[mic["value"].notna()]
 
     def call(row):
-        b = bp.get(str(row["abx"]).lower())
+        abx = str(row["abx"]).lower()
+        # BV-BRC records this drug on two scales: the trimethoprim component (0.016 to
+        # 32, a doubling series) and the combined concentration at the 1:19 ratio (6, 20,
+        # 320). Which scale a row uses is not recorded, and the EUCAST 0.5 mg/L cut-off
+        # is on the trimethoprim component, so a combined value read against it would
+        # move the pair towards resistance. The drug keeps its recorded phenotype.
+        if abx == "trimethoprim/sulfamethoxazole":
+            return None
+        b = bp.get(abx)
         if b is None:
             return None
         v = row["value"]
