@@ -49,7 +49,9 @@ def style() -> None:
         "axes.spines.top": False, "axes.spines.right": False,
         "axes.titlelocation": "left", "axes.titleweight": "normal",
         "xtick.direction": "out", "ytick.direction": "out",
-        "legend.frameon": False, "savefig.dpi": 400,
+        # MicrobiologyOpen asks for a minimum of 600 dpi; the physical size and the point
+        # sizes are unchanged, so the 7 pt print floor still holds.
+        "legend.frameon": False, "savefig.dpi": 600,
         "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
     })
 
@@ -259,10 +261,14 @@ def clustering(data: dict, outdir: Path):
     panel_letter(ax, "a")
 
     ax = axes[1]
-    rows = paired()
     names = {"claude_vs_gpt": "Claude Code\n− Codex CLI",
              "claude_vs_ref": "Claude Code\n− frozen rule",
              "gpt_vs_ref": "Codex CLI\n− frozen rule"}
+    # The ResFinder comparisons are left out of the figure on purpose. Section 3.1 reports
+    # them and then sets them aside: almost all of the discordant pairs behind them are
+    # pairs ResFinder did not call, so they measure panel coverage rather than accuracy,
+    # and a forest plot would give them the weight the text argues they should not carry.
+    rows = [r for r in paired() if r["arms"] in names]
     for y, r in enumerate(rows):
         ax.plot([r["lo"], r["hi"]], [y, y], lw=1.6, color="#333333", zorder=2)
         ax.plot(r["est"], y, "o", color="#333333", ms=5, zorder=3)
