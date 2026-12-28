@@ -1,5 +1,8 @@
 path	bytes	sha256	why_kept
 data/MANIFEST.tsv	455	acbe7373eaba11b0f96e09df223c5747fa83fa584265d4cbf48f8ad3ed37d912	genome ids and checksums for the assemblies
+data/selection/antibiotic_counts.tsv	193	08be9f7906e2abf96cfce39099ff19b84c9b1694922f1a2b8d2fd9ae661b1b02	the selected isolates, their QC and the drug eligibility counts
+data/selection/qc.tsv	3270	6d5649393263a3bdd318c5e687b34547c5fdafb0e3e67d5d6daf0f7955ee185d	the selected isolates, their QC and the drug eligibility counts
+data/selection/selected_isolates.tsv	1246	86aa2f6831b7ffc29d73646e4eaf9d8af2323cbde101082de0ffb66cb08283d8	the selected isolates, their QC and the drug eligibility counts
 data/summary/amrfinder_vocab.txt	17103	bf073bbf415938c3feacc73f7454882b1e0aca62c8bb4a3647837bd18fa77ebc	selection summaries and the catalogue vocabulary
 data/summary/amrfinder_vocab_2026-10-29.1.txt	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	selection summaries and the catalogue vocabulary
 data/summary/events_pilot.txt	7739	815caf0d5c29af4d647fbfd49b65103546720a980b113a10b5e988d7633c8029	selection summaries and the catalogue vocabulary
@@ -16,6 +19,8 @@ results/mcnemar.tsv	862	6eba69861cd802b149379b3a094090baa097d26154956436ffeb0504
 results/meropenem_karbapenemaz.tsv	240	e9c840a9aa633efaf8be04e8f8885919238a9aefc71fffe5f7b62101fb73803a	the tables every number in the manuscript is read from
 results/performance.tsv	13968	3a8e82b1924e2673f6edce30fd5d23c108d899a8b14e4f8535382c5e3cb66ff7	the tables every number in the manuscript is read from
 results/resfinder_db_version.txt	266	4ab0062ef56a82eef1b28b0d944db29c2df1f1d158bb18ac8210870775b64a8f	the ResFinder and PointFinder database commits
+results/sensitivity/sensitivity.tsv	4117	c31d477a5eac75edc3b54975e9f8c59b8319f9888f7d43b4a705a8d1b654862c	the four sensitivity analyses per arm
+results/sensitivity/standard_composition.tsv	191	0971e0e63c3b0f0ad24dd04fe67b5a8910d820d62a35c228b8548ae2bfc70d73	which antibiotics fall in each testing-standard stratum
 results/tmpsmx_dfr_sul.tsv	65	1abc524d7c7dca6c757150aae660d51f085cc1dec3360718d237d2b754e8e440	the tables every number in the manuscript is read from
 results/vme_mekanizma.tsv	1862	95a62bdcff30b38a4d7324e465642cd2bb1faef39ad4957f23b23531407362db	the tables every number in the manuscript is read from
 runs/amrfinderplus/VERSIONS.txt	243	cf025b06df5c20f32f1fd472763490eac591ba8ea675a77f62ac70554f29f9e2	tool versions
