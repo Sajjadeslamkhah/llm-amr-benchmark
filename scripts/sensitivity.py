@@ -85,7 +85,7 @@ def read_breakpoints(path: Path) -> dict[str, dict[str, float]]:
 
 
 def reinterpret(lab: pd.DataFrame, key: pd.DataFrame,
-                bp: dict[str, dict[str, float]]) -> pd.DataFrame:
+                bp: dict[str, dict[str, float]], ref: pd.DataFrame) -> pd.DataFrame:
     """Recategorise every pair carrying an MIC, leaving the rest as recorded."""
     mic = lab[(lab["measurement_unit"].fillna("").str.lower()
                .str.contains("mg/l|ug/ml|\u00b5g/ml"))
@@ -106,8 +106,28 @@ def reinterpret(lab: pd.DataFrame, key: pd.DataFrame,
 
     mic["pheno_mic"] = mic.apply(call, axis=1)
     mic = mic[mic["pheno_mic"].isin(["S", "R"])]
-    cols = ["genome_id", "abx", "pheno", "pheno_mic", "value"]
-    return mic[[c for c in cols if c in mic.columns]].drop_duplicates()
+    mic = mic[["genome_id", "abx", "pheno_mic", "value"]].drop_duplicates()
+
+    # A pair can carry more than one MIC row, and two of them can fall on opposite sides
+    # of the breakpoint. Choosing one would decide the category by row order, so the pair
+    # is dropped and the count reported instead.
+    per_pair = mic.groupby(["genome_id", "abx"])["pheno_mic"].nunique()
+    split = set(per_pair[per_pair > 1].index)
+    if split:
+        print(f"    {len(split)} pairs carry MICs on both sides of the breakpoint "
+              "and are left out of the reinterpretation")
+        mic = mic[~mic.set_index(["genome_id", "abx"]).index.isin(split)]
+    mic = mic.drop_duplicates(subset=["genome_id", "abx"], keep="first")
+
+    # The phenotype of record is in the reference table; the BV-BRC rows the MIC is read
+    # from do not carry it. Without this join there is nothing to compare the
+    # reinterpreted category against.
+    out = mic.merge(ref[["genome_id", "abx", "pheno"]].drop_duplicates(),
+                    on=["genome_id", "abx"], how="inner")
+    if out.empty:
+        sys.exit("no reinterpreted pair matched the reference table; check that --ref "
+                 "and the BV-BRC rows use the same genome_id and abx spellings")
+    return out[["genome_id", "abx", "pheno", "pheno_mic", "value"]]
 
 
 def main() -> None:
@@ -216,7 +236,7 @@ def main() -> None:
                          - set(bp))
         if missing:
             sys.exit(f"--breakpoints has no value for: {', '.join(missing)}")
-        recat = reinterpret(lab, key, bp)
+        recat = reinterpret(lab, key, bp, ref_all)
         recat.to_csv(out / "mic_reinterpreted.tsv", sep="\t", index=False)
         changed = int((recat["pheno"] != recat["pheno_mic"]).sum())
         print(f"    reinterpreted {len(recat)} pairs against the supplied table; "
