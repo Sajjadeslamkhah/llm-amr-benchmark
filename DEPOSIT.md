@@ -60,19 +60,12 @@ promises.
 
 **Language** — English
 
-## The one field no script should fill in
+## Licence
 
-**Licence.** Zenodo requires one and the choice has legal effect, so it is yours to make.
-Two conventional options:
-
-- **CC BY 4.0** for the whole deposit. Simple, matches what MDPI applies to the article,
-  and lets anyone reuse the data and code with attribution.
-- **CC BY 4.0 for the data and text, MIT for the code.** More precise, since a code
-  licence answers questions a content licence does not, but it means stating in the
-  description which directories each covers.
-
-The repository currently carries no LICENSE file either. Whichever you choose, add it
-there too, so the deposit and the repository do not disagree.
+**CC BY 4.0, for the whole deposit** — chosen by the author on 2026-12-28, over the
+alternative of CC BY for the data and text with MIT for the code. The repository carries
+the same licence in `LICENSE`, so the deposit and the repository agree. Enter
+`Creative Commons Attribution 4.0 International` in Zenodo's licence field.
 
 ## After publishing
 
