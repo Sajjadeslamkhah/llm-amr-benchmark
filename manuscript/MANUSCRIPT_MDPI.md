@@ -353,6 +353,20 @@ move the cut-off here: the same sheet gives 2 mg/L unbracketed for infections or
 from the urinary tract, so a measured concentration is categorised identically whichever
 row is read.
 
+Three features of the downloaded measurements constrain which pairs the reinterpretation
+can use, and all three were settled after the freeze and are logged as deviations. First,
+16,830 of the laboratory rows state mg/L as the unit while recording disk diffusion as the
+method, and their values run from 6 to 45 with a median of 29, which identifies them as
+zone diameters in millimetres rather than concentrations; usable rows are therefore
+selected by the recorded typing method and not by the stated unit. Second, most values are
+censored at the ends of the dilution series, and a censored value fixes the category only
+on the side it is censored towards, so a pair is left uncalled where the reported limit
+lies on the far side of the breakpoint. Third, trimethoprim/sulfamethoxazole is recorded on
+two scales, the trimethoprim component and the combined concentration at the 1:19 ratio,
+without a field distinguishing them, while the EUCAST breakpoint applies to the component;
+that drug is therefore excluded from the reinterpretation and retains its recorded
+category.
+
 The pairs are not independent: 552 pairs come from 118 isolates, a mean of 4.68 each, and
 an isolate's mechanisms act across several drugs at once. Each Wilson interval is therefore
 accompanied by a percentile interval obtained by resampling isolates with replacement (2000
@@ -713,11 +727,13 @@ pair in the scored set. Excluding no-calls gives the calls-made-only rows of Tab
 which the two agents are 0.37 points apart (isolate bootstrap -0.57 to +1.47) and both
 still exceed the frozen rule, Claude Code by 6.53 points (3.83 to 9.27) and Codex CLI by
 6.16 points (3.60 to 8.71).
-Reinterpretation of phenotypes from MIC values has not been carried out. **[Pending: the
-six Enterobacterales breakpoints of EUCAST v 16.1 are in place and the analysis awaits its
-run; 347 of the 553 pairs carrying any laboratory category have a usable MIC; 552 of those
-553 are susceptible or resistant and enter the scored set, the remaining one being
-intermediate.]**
+Reinterpreting the phenotypes from the MIC values against EUCAST v 16.1 leaves the
+comparison essentially unchanged. Of the 553 pairs carrying a laboratory category, 196
+carry an MIC measured by a dilution method, and 168 of those can be assigned a category
+without reading a censored value beyond the limit it reports; 2 of the 168 change
+category, both from susceptible to resistant. On the reinterpreted reference, categorical
+agreement is 98.2% for Claude Code, 94.6% for Codex CLI and 86.9% for the frozen rule,
+preserving both the ordering and the separation of the primary analysis (Table 3).
 
 Stratified by the recorded testing standard (EUCAST 184 pairs, CLSI 176, not stated 179,
 and 13 recording both standards, too few to report separately), the two agents scored lower
