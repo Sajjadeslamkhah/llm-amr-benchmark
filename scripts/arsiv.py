@@ -66,6 +66,11 @@ PATTERNS: list[tuple[str, str]] = [
     # arm's calls are archived as runs/resfinder/rep1/predictions.tsv and the database
     # commits that produced them are in the file below.
     ("results/resfinder_db_version.txt", "the ResFinder and PointFinder database commits"),
+    # Named one by one rather than by a glob over the folder: the third file this analysis
+    # writes, mic_reinterpreted.tsv, holds the laboratory category per pair and stays out.
+    ("results/sensitivity/sensitivity.tsv", "the four sensitivity analyses per arm"),
+    ("results/sensitivity/standard_composition.tsv",
+     "which antibiotics fall in each testing-standard stratum"),
     ("data/MANIFEST.tsv", "genome ids and checksums for the assemblies"),
     ("data/summary/*", "selection summaries and the catalogue vocabulary"),
     # Which isolates were chosen, which drugs were eligible and what the assemblies looked
@@ -75,7 +80,11 @@ PATTERNS: list[tuple[str, str]] = [
 ]
 
 FORBIDDEN = ("key",)                      # substring, case-insensitive, in the file name
-FORBIDDEN_STEMS = ("reference_phenotypes", "pheno")
+# "mic_reinterpreted" is here because that file carries a pheno column holding the
+# laboratory category for 168 pairs against real BV-BRC genome ids, which is the reference
+# table itself for those pairs. Its name begins with neither forbidden stem, so a later
+# glob over the sensitivity outputs would have swept it in.
+FORBIDDEN_STEMS = ("reference_phenotypes", "pheno", "mic_reinterpreted")
 
 
 def refused(p: Path) -> str:

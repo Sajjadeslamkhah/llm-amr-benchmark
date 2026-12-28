@@ -54,3 +54,15 @@ def test_verify_mode_exists_and_is_documented():
     src = inspect.getsource(ars.main)
     assert "--dogrula" in src
     assert "MANIFEST.tsv" in src
+
+
+def test_the_reinterpreted_mic_table_is_refused():
+    """It carries a pheno column with the laboratory category for 168 pairs against real
+    BV-BRC genome ids, so for those pairs it is the reference table. Its name starts with
+    neither 'pheno' nor 'reference_phenotypes', so the stem guard had to be widened."""
+    assert ars.refused(Path("results/sensitivity/mic_reinterpreted.tsv"))
+
+
+def test_the_sensitivity_summary_is_allowed():
+    """Only per-arm aggregates, and the manuscript reads its numbers from it."""
+    assert not ars.refused(Path("results/sensitivity/sensitivity.tsv"))
