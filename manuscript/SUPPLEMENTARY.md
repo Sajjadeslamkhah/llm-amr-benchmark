@@ -3,7 +3,7 @@
 Agentic Command-Line Assistants Predicting Antimicrobial Susceptibility from *Escherichia
 coli* Genomes: Accuracy, Drift Within Six Days, and the Difficulty of Measuring Either
 
-Eslamkhah, Gülmez and Taşkale Karatuğ
+Taşkale Karatuğ, Eslamkhah, Gülmez and Canlı
 
 ---
 

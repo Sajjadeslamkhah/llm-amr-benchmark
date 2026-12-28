@@ -22,9 +22,11 @@ promises.
 
 **Authors**
 
+    Taşkale Karatuğ, Neslihan — Biruni University, BAMER, Istanbul, Türkiye
     Eslamkhah, Sajjad — Biruni University, BAMER, Istanbul, Türkiye
     Gülmez, Hakan — Biruni University, BAMER, Istanbul, Türkiye
-    Taşkale Karatuğ, Neslihan — Biruni University, BAMER, Istanbul, Türkiye
+    Canlı, Kerem — Dokuz Eylül University, Faculty of Science, Izmir, Türkiye
+                   (ORCID 0000-0001-6061-6948)
 
 **Resource type** — Dataset (the zip is protocol, data and code together, and Zenodo's
 "Software" type would describe only part of it)

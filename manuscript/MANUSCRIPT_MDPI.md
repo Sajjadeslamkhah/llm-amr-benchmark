@@ -2,13 +2,15 @@
 
 # Agentic Command-Line Assistants Predicting Antimicrobial Susceptibility from *Escherichia coli* Genomes: Accuracy, Drift Within Six Days, and the Difficulty of Measuring Either
 
-**Sajjad Eslamkhah <sup>1,2,\*</sup>, Hakan Gülmez <sup>1</sup> and Neslihan Taşkale Karatuğ <sup>1</sup>**
+**Neslihan Taşkale Karatuğ <sup>1</sup>, Sajjad Eslamkhah <sup>1,2</sup>, Hakan Gülmez <sup>1</sup> and Kerem Canlı <sup>3,\*</sup>**
 
 <sup>1</sup> Advanced Technology Application and Research Center (BAMER), Biruni University, Istanbul, Türkiye
 
 <sup>2</sup> Pathology Laboratory Techniques Programme, Vocational School, Biruni University, Istanbul, Türkiye
 
-<sup>\*</sup> Correspondence: mtaghizad@biruni.edu.tr
+<sup>3</sup> Botany Division, Department of Biology, Faculty of Science, Dokuz Eylül University, İzmir, Türkiye
+
+<sup>\*</sup> Correspondence: kerem.canli@deu.edu.tr
 
 ---
 
@@ -948,10 +950,11 @@ project repository with a checksum manifest. **[Pending: archive deposit and DOI
 
 ## Author Contributions
 
-Conceptualization, S.E.; methodology, S.E.; software, S.E.; formal analysis, S.E.;
-investigation, S.E.; validation, H.G. and N.T.K.; data curation, S.E.; writing—original
-draft preparation, S.E.; writing—review and editing, S.E., H.G. and N.T.K.; visualization,
-S.E.; supervision, S.E.; project administration, S.E. H.G. and N.T.K. served as the two
+Conceptualization, S.E. and K.C.; methodology, S.E.; software, S.E.; formal analysis, S.E.;
+investigation, S.E.; validation, H.G., N.T.K. and K.C.; data curation, S.E.;
+writing—original draft preparation, S.E. and K.C.; writing—review and editing, S.E., H.G.,
+N.T.K. and K.C.; visualization, S.E.; supervision, S.E.; project administration, S.E.
+H.G. and N.T.K. served as the two
 blinded adjudicators of the hallucination screen, were not involved in building the screen
 or in running the agents, and were not shown which arm produced any candidate. All authors
 have read and agreed to the published version of the manuscript.
