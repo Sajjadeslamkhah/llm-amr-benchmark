@@ -84,12 +84,35 @@ def read_breakpoints(path: Path) -> dict[str, dict[str, float]]:
     return out
 
 
+def mic_rows(lab: pd.DataFrame) -> pd.DataFrame:
+    """The laboratory rows whose measurement really is an MIC in mg/L.
+
+    16,830 of the downloaded rows declare measurement_unit mg/L while
+    laboratory_typing_method says disk diffusion; their values run 6 to 45 with a median
+    of 29, which is a zone diameter in millimetres and not an MIC (6 mm is the disk
+    itself). Read as MICs they invert the result, because a wide zone means susceptible
+    while a high MIC means resistant. So the typing method decides which rows are usable,
+    and the stated unit only confirms it.
+    """
+    method = lab["laboratory_typing_method"].fillna("").str.lower()
+    unit = lab["measurement_unit"].fillna("").str.lower()
+    out = lab[unit.str.contains("mg/l|ug/ml|\u00b5g/ml")
+              & method.str.contains("mic|dilution")
+              & ~method.str.contains("disk|diffusion")
+              & lab["measurement_value"].notna()].copy()
+
+    # 113 of the remaining rows carry 1000000 and 30 carry zero or less. Neither is a
+    # measurement, and 1000000 sits above every breakpoint, so leaving them in would
+    # score a placeholder as resistance. The ceiling is set well above the highest real
+    # value in this panel (320 mg/L) so that no measured MIC is caught by it.
+    v = pd.to_numeric(out["measurement_value"], errors="coerce")
+    return out[(v > 0) & (v <= 1024)]
+
+
 def reinterpret(lab: pd.DataFrame, key: pd.DataFrame,
                 bp: dict[str, dict[str, float]], ref: pd.DataFrame) -> pd.DataFrame:
     """Recategorise every pair carrying an MIC, leaving the rest as recorded."""
-    mic = lab[(lab["measurement_unit"].fillna("").str.lower()
-               .str.contains("mg/l|ug/ml|\u00b5g/ml"))
-              & lab["measurement_value"].notna()].copy()
+    mic = mic_rows(lab)
     mic = mic[mic["genome_id"].isin(set(key["genome_id"]))]
     mic["value"] = pd.to_numeric(mic["measurement_value"], errors="coerce")
     mic = mic[mic["value"].notna()]
@@ -98,9 +121,19 @@ def reinterpret(lab: pd.DataFrame, key: pd.DataFrame,
         b = bp.get(str(row["abx"]).lower())
         if b is None:
             return None
-        if row["value"] <= b["s_le"]:
+        v = row["value"]
+        sign = str(row.get("measurement_sign") or "").strip()
+        # Most values are censored at the ends of the dilution series: 18,200 rows carry
+        # <= and 9,699 carry >. Such a value fixes the category only on the side it is
+        # censored towards; on the other side the true MIC is anywhere beyond the
+        # reported one, so the pair is left uncalled rather than read off the limit.
+        if sign in ("<", "<="):
+            return "S" if v <= b["s_le"] else None
+        if sign in (">", ">="):
+            return "R" if v > b["r_gt"] else None
+        if v <= b["s_le"]:
             return "S"
-        if row["value"] > b["r_gt"]:
+        if v > b["r_gt"]:
             return "R"
         return "I"
 
@@ -222,8 +255,7 @@ def main() -> None:
         rows += table(g.drop(columns=["testing_standard"]), f"iv_standard_{s}")
 
     # (iii) scoping only: how many pairs carry an MIC that could be reinterpreted.
-    mic = lab[(lab["measurement_unit"].fillna("").str.lower().str.contains("mg/l|ug/ml|µg/ml"))
-              & lab["measurement_value"].notna()]
+    mic = mic_rows(lab)
     mic = mic[mic["genome_id"].isin(set(key["genome_id"]))][["genome_id", "abx"]].drop_duplicates()
     print(f"\n(iii) pairs with a usable MIC value: {len(mic)} of {len(ref_all)}")
     if not a.breakpoints:
