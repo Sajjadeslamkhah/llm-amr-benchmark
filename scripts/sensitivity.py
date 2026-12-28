@@ -241,11 +241,15 @@ def main() -> None:
         changed = int((recat["pheno"] != recat["pheno_mic"]).sum())
         print(f"    reinterpreted {len(recat)} pairs against the supplied table; "
               f"{changed} change category")
-        for name, m in arms.items():
-            rows += table(m.merge(recat[["genome_id", "abx", "pheno_mic"]],
-                                  on=["genome_id", "abx"])
-                          .drop(columns=["pheno"]).rename(columns={"pheno_mic": "pheno"}),
-                          f"iii_mic_{name}")
+        # Which way the categories move decides whether agreement rises or falls, so the
+        # directions are counted separately; the total alone does not say.
+        flips = recat.groupby(["pheno", "pheno_mic"]).size()
+        print("    " + ", ".join(f"{was}->{now}: {n}" for (was, now), n in flips.items()
+                                 if was != now))
+        # table() scores every arm against the reference it is given, so the
+        # MIC-derived reference is built once and passed once, as in the analyses above.
+        rows += table(recat[["genome_id", "abx", "pheno_mic"]]
+                      .rename(columns={"pheno_mic": "pheno"}), "iii_mic_reinterpreted")
 
     df = pd.DataFrame(rows)
 
