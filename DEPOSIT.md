@@ -69,9 +69,9 @@ alternative of CC BY for the data and text with MIT for the code. The repository
 the same licence in `LICENSE`, so the deposit and the repository agree. Enter
 `Creative Commons Attribution 4.0 International` in Zenodo's licence field.
 
-## After publishing
+## Published
 
-The DOI replaces four `[Pending]` markers in `manuscript/MANUSCRIPT_MDPI.md`:
+Deposited 2026-12-29. Version DOI https://doi.org/10.5281/zenodo.25732871; concept DOI (all versions) https://doi.org/10.5281/zenodo.25732870. The four `[Pending]` markers it was holding open in `manuscript/MANUSCRIPT_MDPI.md` are now written in:
 
 | Section | What the sentence needs |
 |---|---|

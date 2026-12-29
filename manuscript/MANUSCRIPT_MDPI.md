@@ -142,7 +142,7 @@ did not find? And can either answer be made to hold still long enough to be usef
 The protocol was written and frozen before any scored run, with file-content checksums
 recorded. Deviations from it are logged with date, reason, and whether they were made
 before or after outcome data had been seen; the log forms part of the frozen document.
-**[Pending: deposit the frozen package with a third-party timestamp and cite the DOI.]**
+The frozen package is deposited at https://doi.org/10.5281/zenodo.25732871. The deposit was made on 2026-12-29, after the freeze, so its timestamp shows that nothing has changed since that date rather than confirming the November freeze itself; the repository tag protocol-v1.0 carries the protocol's state at the freeze.
 
 ### 2.1. Isolates and Phenotypes
 
@@ -897,7 +897,7 @@ inhibitor combinations were not included, and they are where genotypic predictio
 to collapse: in the same reference study the proportion of resistance unexplained by known
 determinants ranged from 75.1% for amoxicillin–clavulanate to 3.4% for ciprofloxacin [2],
 so the error rates here are an optimistic slice of the β-lactam problem. The
-pre-registration carries no third-party timestamp. **[Pending: deposit with a DOI.]**
+pre-registration carries no third-party timestamp earlier than the archive deposit of 2026-12-29 (https://doi.org/10.5281/zenodo.25732871), which postdates the freeze and so establishes only that the deposited package has not changed since.
 
 ### 4.6. What Would Have to Change
 
@@ -946,7 +946,7 @@ TRIPOD-LLM checklist; Table S4, every deviation from the frozen protocol with it
 whether it was made before or after outcome data had been seen, generated from the log
 itself. The protocol, the deviation log, the analysis code, the agents' predictions and
 command logs, the per-isolate determinant reports and every results table are in the
-project repository with a checksum manifest. **[Pending: archive deposit and DOI.]**
+project repository with a checksum manifest, and are archived at https://doi.org/10.5281/zenodo.25732871.
 
 ## Author Contributions
 
@@ -976,7 +976,7 @@ Not applicable.
 All genomes and susceptibility records are from BV-BRC, a public repository. The analysis
 code, predictions, command logs and results tables are in the project repository. The
 reference phenotype table and the code-to-genome key are held outside that repository while
-agent runs continue and are released with the archive deposit. **[Pending: DOI.]**
+agent runs continued, and are released in the archive deposit at https://doi.org/10.5281/zenodo.25732871.
 
 ## Use of Artificial Intelligence
 
